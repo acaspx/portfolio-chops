@@ -11,7 +11,6 @@ export const work: IndexItem[] = [
     label: "State Affairs",
     meta: "$70M Series C",
     href: "/work/state-affairs",
-    locked: true,
     img: "/work/sa-agent-laptop.jpg",
     alt: "The State Affairs AI agent answering a question about a bill",
     desc: "Led the company's first AI product, from a chatbot to an analyst agent. First enterprise customers: Walmart and DoorDash.",
