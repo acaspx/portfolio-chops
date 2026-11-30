@@ -66,23 +66,18 @@ export default function Custoria() {
         </blockquote>
       </Section>
 
-      <Section id="problem" kicker="The hard problem" title="Proving ownership without exposing it">
+      <Section id="problem" kicker="Problem to solve" title="Proving ownership without exposing it">
         <p>
-          The vault is encrypted and opens with biometrics. Sharing is the hard
-          part. When an owner sends a record to an insurer, appraiser, or buyer,
-          they choose <Hi>which fields to show</Hi>, <Hi>how long the link
-          lasts</Hi>, and <Hi>whether their name is on it</Hi>. You shouldn&apos;t
-          have to say who you are to prove you own something.
+          Owners need to show insurers, appraisers, and buyers what they own
+          without giving up their privacy. Each item has an <Hi>Item Passport</Hi>{" "}
+          they can share, choosing which fields to show, how long the link lasts,
+          and whether their name is on it.
         </p>
         <p>
-          What gets shared is the item&apos;s <Hi>Item Passport</Hi>, its
-          provenance record. Every passport carries a Custoria watermark, and the
-          latest release adds <Hi>3D authentication</Hi>: items verified with a 3D
-          scan earn a Custoria Certified seal. The seal helps the recipient trust
-          the record, and it puts our name in front of the galleries, insurers, and
-          buyers we need to reach, the distribution we lacked the first time.{" "}
-          <Hi>Zero-knowledge encryption</Hi> and a blockchain-backed ownership
-          record sit underneath.
+          Items verified with a <Hi>3D scan</Hi> get a Custoria Certified seal, so
+          the recipient can trust the record. The seal also puts our name in front
+          of the galleries and insurers we need to reach. Underneath, the vault uses
+          zero-knowledge encryption and a blockchain-backed ownership record.
         </p>
         <ShareDemo />
       </Section>
