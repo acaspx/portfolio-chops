@@ -8,7 +8,7 @@ import { PhoneShowcase } from "@/components/PhoneFrame";
 export const metadata: Metadata = {
   title: "Custoria · Founding a Digital Vault | Anton Castro",
   description:
-    "Co-founding Custoria: from MBA Design Strategy thesis to an AI-powered digital vault for people's most valuable possessions, now available on the App Store.",
+    "Co-founding Custoria: from an MBA Design Strategy thesis to an AI-powered digital vault for valuable possessions, now on the App Store.",
 };
 
 export default function Custoria() {
@@ -34,7 +34,7 @@ export default function Custoria() {
       >
 
       <CaseLead
-        hook="Co-founded and built Custoria, a digital vault for what people value most. The hard problem: let owners prove what they hold to an insurer, appraiser, or buyer without exposing their privacy. Designed it end to end, and shipped it to the App Store in Swift."
+        hook="My co-founder and I built Custoria, a digital vault for valuable possessions. The hard problem: letting owners prove what they own to an insurer, appraiser, or buyer without giving up their privacy. I designed it end to end and built the iOS app in Swift."
         stats={[
           { value: "2×", label: "more accurate item records" },
           { value: "~90%", label: "less loss-and-risk exposure" },
@@ -44,20 +44,20 @@ export default function Custoria() {
 
       <Section id="origin" kicker="Origin" title="We killed a product with product-market fit">
         <p>
-          Custoria began as our MBA Design Strategy thesis: a consumer data-privacy
-          app. <Hi>It found product-market fit, and we killed it anyway.</Hi> The
-          real problem was <Hi>distribution</Hi>: privacy is already owned by legacy
-          trust brands, privacy-first challengers, and the platforms that bundle it
-          free. A better product doesn&apos;t win that market. A different market
-          does.
+          Custoria started as our MBA Design Strategy thesis, a consumer
+          data-privacy app. <Hi>It found product-market fit, and we shut it down
+          anyway</Hi>, because we couldn&apos;t win <Hi>distribution</Hi>. Privacy
+          is owned by legacy trust brands, privacy-first startups, and platforms
+          that bundle it free. A better product wouldn&apos;t win that market, so
+          we went looking for a different one.
         </p>
         <p>
-          The wedge came from my co-founder, Yiyi Qin, who works in jewelry and art
-          galleries: <Hi>~20,000 galleries worldwide</Hi>, plus collectors and
+          My co-founder, Yiyi Qin, works with jewelry and art galleries. There are{" "}
+          <Hi>about 20,000 galleries worldwide</Hi>, plus collectors and
           appraisers, carrying real insurance and consignment risk on objects they
-          track with tools never built for it. Our privacy playbook mapped straight
-          on. Custoria became a <Hi>digital vault for the things people value
-          most</Hi>, with privacy as the spine, not a settings page.
+          track with tools never built for it. Our privacy work carried over
+          directly, and Custoria became a <Hi>digital vault for valuable
+          things</Hi>, with privacy built into the core.
         </p>
         <blockquote className="border-l-2 border-accent pl-5 italic text-ink/75">
           &quot;Every time an agent takes that Yayoi Kusama Pumpkin for a client
@@ -71,48 +71,47 @@ export default function Custoria() {
 
       <Section id="problem" kicker="The hard problem" title="Sharing that proves, without exposing">
         <p>
-          The sharing model is the product. The vault is encrypted and
-          biometric-locked; the hard part was the share: proving ownership, value,
-          and authenticity to an insurer, appraiser, or buyer <em>without</em>{" "}
-          compromising privacy. So the owner gets <Hi>three dials</Hi>:
+          The vault is encrypted and locked behind biometrics. The hard part is
+          sharing: proving ownership, value, and authenticity to an insurer,
+          appraiser, or buyer <em>without</em> giving up privacy. The owner controls{" "}
+          <Hi>three things</Hi>:
         </p>
         <KeyPoints
           items={[
-            <><Hi>What</Hi>: field-level control over which facts a share exposes.</>,
-            <><Hi>How long</Hi>: every share is time-boxed.</>,
-            <><Hi>Who</Hi>: named or anonymous, because proving you own something shouldn&apos;t force you to reveal who you are.</>,
+            <><Hi>What</Hi>: which fields a share reveals.</>,
+            <><Hi>How long</Hi>: every share expires.</>,
+            <><Hi>Who</Hi>: named or anonymous, because proving you own something shouldn&apos;t require revealing who you are.</>,
           ]}
         />
         <p>
-          Every share carries a Custoria <Hi>watermark and stamp of
-          authenticity</Hi>: trust for whoever receives it, and our brand in front
-          of the insurers and appraisers we need to reach, the distribution lesson
-          from v1, designed into v2. Underneath, <Hi>zero-knowledge
-          encryption</Hi> and a blockchain-backed chain of ownership do the
-          enforcement the legalese usually pretends to.
+          Every share carries a Custoria <Hi>watermark and authenticity
+          stamp</Hi>. It reassures the recipient and puts our brand in front of the
+          insurers and appraisers we need to reach, which addresses the
+          distribution problem that sank v1. Underneath, <Hi>zero-knowledge
+          encryption</Hi> and a blockchain-backed ownership record enforce the
+          rules.
         </p>
         <ShareDemo />
       </Section>
 
-      <Section id="building" kicker="Building it" title="Designed and coded by the same two hands">
+      <Section id="building" kicker="Building it" title="Designing and coding it myself">
         <p>
-          The whole product is one flow: point a camera at something you own, and
-          seconds later it&apos;s a protected, valued record in your vault.
+          The core flow: photograph something you own, and seconds later it&apos;s
+          a protected, valued record in your vault.
         </p>
         <CaptureJourney />
         <p>
-          I own the design end to end, and the code. Custoria is a native iOS app in
-          Swift, with <Hi>Gemini Flash</Hi> doing the unglamorous work that makes the
-          vault effortless: scan an item and the AI names it, fills the metadata
-          (value, brand, ID), and tags it. No forms, no manual cataloging. Add a
-          receipt or certificate and the record gets stronger.
+          I own the design and the code. Custoria is a native iOS app in Swift.{" "}
+          <Hi>Gemini Flash</Hi> names each scanned item, fills in value, brand, and
+          ID, and tags it, so there are no forms to fill out. Adding a receipt or
+          certificate strengthens the record.
         </p>
-        <p>Coding it changed how I design:</p>
+        <p>Writing the code changed how I design:</p>
         <KeyPoints
           items={[
-            <>Owning the dependencies made me <Hi>think in systems at scale</Hi>.</>,
-            <>Owning the data pipeline taught me it&apos;s a <Hi>differentiator, not plumbing</Hi>.</>,
-            <>It surfaced what a Figma file can&apos;t: <Hi>how fast and how reliably the app feels</Hi>, the things users judge in the first thirty seconds.</>,
+            <>Managing the dependencies made me <Hi>design in systems</Hi>.</>,
+            <>Building the data pipeline showed me it&apos;s <Hi>part of the product</Hi>.</>,
+            <>It exposed what a Figma file can&apos;t: <Hi>how fast and reliable the app feels</Hi> in the first thirty seconds.</>,
           ]}
         />
         <VaultProcess />
@@ -120,47 +119,45 @@ export default function Custoria() {
 
       <Section id="design-language" kicker="The design language" title="A vault that looks like one">
         <p>
-          As the product matured, the brand caught up with the value prop. We
-          rebuilt the design system around the people the vault protects,{" "}
-          <Hi>serious collectors</Hi> and an <Hi>international user base</Hi>, with
-          three moves:
+          As the product matured, we rebuilt the design system for the people using
+          it: <Hi>serious collectors</Hi> and an <Hi>international audience</Hi>.
+          Three changes:
         </p>
         <KeyPoints
           items={[
-            <><Hi>Vault-dark surfaces.</Hi> Near-black interiors that feel like the inside of a safe, and make jewelry photography read like a catalog.</>,
-            <><Hi>Appraisal serifs.</Hi> Values and item names set in serif numerals, so a $2,800 record carries the weight of an appraisal document.</>,
-            <><Hi>A status language, not status text.</Hi> Gold for unverified, green for AI confidence, purple for the brand at work: states that read at a glance in any language.</>,
+            <><Hi>Vault-dark surfaces.</Hi> Near-black backgrounds that feel like the inside of a safe and make jewelry photos read like a catalog.</>,
+            <><Hi>Appraisal serifs.</Hi> Values and item names in serif type, so a $2,800 record looks like an appraisal document.</>,
+            <><Hi>Status by color.</Hi> Gold for unverified, green for AI confidence, purple for the brand, readable at a glance in any language.</>,
           ]}
         />
         <PhoneShowcase
           phones={[
-            { src: "/work/cu2-item.jpg", alt: "Custoria item page: a vintage ring photographed large, serif title, verification banner", step: "Item record", note: "Photography first, serif title, verification up top." },
-            { src: "/work/cu2-vaultanalysis.jpg", alt: "Vault analytics: average value, items and value by category", step: "Analytics", note: "A collection read like a portfolio: value and coverage by category." },
-            { src: "/work/cu2-analyzing.jpg", alt: "AI analysis in progress, reading photos and estimating value", step: "AI at work", note: "Analysis as a concierge moment, not a spinner." },
-            { src: "/work/cu2-result.jpg", alt: "AI analysis result: 80% confidence, processing time, photos used", step: "AI result", note: "Confidence, time, and model, stated plainly." },
-            { src: "/work/cu2-analysis.jpg", alt: "Full analysis: rarity, value estimate and range", step: "Valuation", note: "Estimate, range, and rarity in appraisal serifs." },
-            { src: "/work/cu2-saved.jpg", alt: "Item saved: proof-of-ownership prompt listing accepted documents", step: "Proof", note: "Every item prompts the documents that make it provable." },
+            { src: "/work/cu2-item.jpg", alt: "Custoria item page: a vintage ring photographed large, serif title, verification banner", step: "Item record", note: "Large photo, serif title, verification status up top." },
+            { src: "/work/cu2-vaultanalysis.jpg", alt: "Vault analytics: average value, items and value by category", step: "Analytics", note: "Value and coverage by category." },
+            { src: "/work/cu2-analyzing.jpg", alt: "AI analysis in progress, reading photos and estimating value", step: "AI at work", note: "Shows what the AI is reading instead of a spinner." },
+            { src: "/work/cu2-result.jpg", alt: "AI analysis result: 80% confidence, processing time, photos used", step: "AI result", note: "Confidence, time, and photos used." },
+            { src: "/work/cu2-analysis.jpg", alt: "Full analysis: rarity, value estimate and range", step: "Valuation", note: "Estimate, range, and rarity." },
+            { src: "/work/cu2-saved.jpg", alt: "Item saved: proof-of-ownership prompt listing accepted documents", step: "Proof", note: "Each item asks for the documents that prove ownership." },
           ]}
-          caption="The rebranded system: vault-dark surfaces, appraisal serifs, and a status language that reads at a glance."
+          caption="The rebranded system: dark surfaces, serif values, and color-coded status."
         />
       </Section>
 
       <Section id="status" kicker="Where it stands" title="Piloted, measured, and shipped">
         <p>
-          MVP pilots have run since late 2025, and the early numbers say the workflow
-          replacement is real: records <Hi>2× more accurate</Hi> on details, value,
-          origin, and ownership than manual methods, and a{" "}
-          <Hi>~90% cut in loss-and-risk exposure</Hi>.
+          MVP pilots have run since late 2025. Records are{" "}
+          <Hi>2× more accurate</Hi> than manual methods on details, value, origin,
+          and ownership, with <Hi>about 90% less loss-and-risk exposure</Hi>.
         </p>
         <p>
-          The app is <Hi>live on the App Store, ~150 users in the first 90
-          days</Hi>. Next: converting the gallery pilot network into the first
+          The app is <Hi>live on the App Store, with about 150 users in its first
+          90 days</Hi>. Next: turning the gallery pilot network into the first
           paying customers.
         </p>
         <CaseImage
           src="/work/cu-event.jpg"
           alt="Anton Castro presenting 'How Custoria Labs Works' at a demo day, with co-founder Yiyi Qin beside him and a seated audience"
-          caption="Taking it to the room: presenting Custoria at a gallery-network demo day"
+          caption="Presenting Custoria at a gallery-network demo day"
           width={747}
           height={373}
         />

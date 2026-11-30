@@ -18,7 +18,7 @@ export default function Rocket() {
       <CaseLayout
         tone="charcoal"
         company="Rocket"
-        title="Meeting homeowners where they are: designing Liv, Rocket's conversational AI"
+        title="Designing Liv, Rocket's conversational AI for homeowners"
         meta={[
           { label: "Role", value: "Conversational AI Experience Designer (founding designer on Liv)" },
           { label: "Timeline", value: "Sep 2022 – Aug 2023" },
@@ -33,7 +33,7 @@ export default function Rocket() {
       >
 
       <CaseLead
-        hook="Founding designer on Liv, Rocket's conversational AI for millions of homeowners. The whole game was trust: knowing when the AI should stop talking and hand off to a human."
+        hook="I was the founding designer on Liv, Rocket's conversational AI for millions of homeowners. Most of the work was deciding when Liv should stop talking and hand off to a person."
         stats={[
           { value: "−75%", label: "client onboarding time" },
           { value: "+22%", label: "routing to lending bankers" },
@@ -41,77 +41,74 @@ export default function Rocket() {
         ]}
       />
 
-      <Section id="context" kicker="Context" title="A legacy industry, at the worst possible moment">
+      <Section id="context" kicker="Context" title="Mortgages, during a rate spike">
         <p>
-          A mortgage is the biggest financial decision most people make, and
-          buyers were facing rate spikes, economic uncertainty, and record-low
-          home buying. Research showed <Hi>~32% of customers dropping off during
-          onboarding</Hi>. The mandate: meet them where they are with Liv, a
-          conversational assistant across Rocket&apos;s ecosystem (Homes, Mortgage,
-          Loans, Money) serving <Hi>millions of homeowners</Hi>.
+          A mortgage is most people&apos;s biggest financial decision, and buyers
+          were facing rate spikes and record-low home sales.{" "}
+          <Hi>About 32% of customers dropped off during onboarding</Hi>. The brief:
+          Liv, a conversational assistant across Rocket Homes, Mortgage, Loans, and
+          Money, for <Hi>millions of homeowners</Hi>.
         </p>
       </Section>
 
-      <Section id="parity" kicker="Meeting them where they are" title="Two ways in: the familiar form, or a conversation">
+      <Section id="parity" kicker="Meeting them where they are" title="Two ways in: a form or a conversation">
         <p>
-          Some homeowners trust the familiar form; others would rather just say
-          where they are. So I designed Liv in <Hi>parity with Rocket&apos;s web
-          onboarding</Hi>: same questions, same estimated-credit math, same next
-          step, as a form or as a conversation. <Hi>The choice never costs
-          progress.</Hi>
+          Some people prefer a form; others would rather describe their situation.
+          I designed Liv to <Hi>match Rocket&apos;s web onboarding</Hi>: the same
+          questions, the same credit estimate, the same next step.{" "}
+          <Hi>Switching between form and chat never loses progress.</Hi>
         </p>
         <CaseImage
           src="/work/rk-parity.png"
           alt="Rocket onboarding designed for parity: the same intake as a familiar web form asking when the user plans to purchase, and as a conversation with Liv sharing the same goals"
-          caption="Parity by design: the same onboarding as a familiar web form, or a conversation with Liv, sharing the same goals and the same next step."
+          caption="The same onboarding as a web form or a conversation with Liv, with the same next step."
           width={1324}
           height={898}
         />
         <p>
-          The parity held across devices too: the <Hi>same guided onboarding on
-          mobile</Hi>, with Liv one tap away on every screen. The device changes;
-          the questions and where a person lands do not.
+          Mobile uses the <Hi>same guided onboarding</Hi>, with Liv one tap away on
+          every screen.
         </p>
         <CaseImage
           src="/work/rk-mobile-onboarding.png"
           alt="Rocket's mobile onboarding: home description, property use, a calculating step, and a handoff to a human expert, with Liv's input available on every screen"
-          caption="The same onboarding on mobile, step by step, with Liv available throughout and a clean handoff to a human expert."
+          caption="Mobile onboarding, ending in a handoff to a human expert."
           width={1630}
           height={654}
         />
       </Section>
 
-      <Section id="problem" kicker="The hard problem" title="A chatbot can't fake its way through a mortgage">
+      <Section id="problem" kicker="The hard problem" title="A chatbot can't bluff its way through a mortgage">
         <p>
-          People won&apos;t hand the largest transaction of their lives to a bot
-          that bluffs, and bankers won&apos;t trust a system that sends them the
-          wrong clients. The design question wasn&apos;t &quot;what can Liv
-          say?&quot; but <Hi>when should Liv stop talking</Hi>: when to collect
-          context, when to hand off to a human, and how to do both in
-          Rocket&apos;s voice without pretending to be a person.
+          People won&apos;t trust a bot that bluffs with the largest purchase of
+          their lives, and bankers won&apos;t trust one that sends them the wrong
+          clients. So the main design question was{" "}
+          <Hi>when Liv should stop talking</Hi>: when to gather context, when to hand
+          off to a person, and how to do both in Rocket&apos;s voice without
+          pretending to be human.
         </p>
         <CaseImage
           src="/work/rk-disaster.png"
           alt="Liv guiding a homeowner through natural disaster recovery resources after Hurricane Ian"
-          caption="Beyond mortgage: Liv guiding Hurricane Ian recovery through FEMA and SBA resources"
+          caption="Liv also pointed homeowners to FEMA and SBA resources after Hurricane Ian"
         />
       </Section>
 
-      <Section id="system" kicker="The system" title="A conversation design system, not a script">
+      <Section id="system" kicker="The system" title="Four reusable conversation patterns">
         <p>
-          I owned Liv&apos;s end-to-end journey and visual voice, and built the
+          I owned Liv&apos;s end-to-end journey and visual voice, and broke the
           conversation into <Hi>four reusable patterns</Hi>:
         </p>
         <KeyPoints
           items={[
-            <><Hi>Pitstop</Hi>: pace the conversation so it never overwhelms.</>,
-            <><Hi>Queueing</Hi>: hold context while a human becomes available.</>,
-            <><Hi>Interstitial</Hi>: keep progress visible between steps.</>,
-            <><Hi>Agent Intro</Hi>: hand off to a banker without losing anything.</>,
+            <><Hi>Pitstop</Hi>: pace the questions so the conversation never overwhelms.</>,
+            <><Hi>Queueing</Hi>: hold context while a person becomes available.</>,
+            <><Hi>Interstitial</Hi>: show progress between steps.</>,
+            <><Hi>Agent Intro</Hi>: hand off to a banker with nothing lost.</>,
           ]}
         />
         <p>
-          Rebuilding onboarding around these patterns{" "}
+          Rebuilding onboarding on these patterns{" "}
           <Hi>cut client onboarding time 75%</Hi>.
         </p>
         {/* Detailed system screenshot on larger screens; a clean simplified
@@ -120,7 +117,7 @@ export default function Rocket() {
           <CaseImage
             src="/work/rk-system.png"
             alt="The end-to-end Liv system: multiple entry points feed one personalized Q&A conversation that smart-routes to the right Rocket solution"
-            caption="The end-to-end journey: every entry point flows into one personalized conversation, then smart-routes to the right banker, product, or resource."
+            caption="Every entry point feeds one conversation, which routes to the right banker, product, or resource."
             width={2416}
             height={964}
           />
@@ -129,12 +126,11 @@ export default function Rocket() {
           <RocketSystem />
         </div>
         <p>
-          The craft was in the unhappy path. Liv{" "}
-          <Hi>hands off on low confidence rather than guess</Hi>: it stops talking,
-          summarizes what it has, and queues a human, with the full conversation
-          context attached so the homeowner never restarts from zero. That&apos;s
-          what the 94% really measures: <Hi>how much the banker already knew</Hi>{" "}
-          when the conversation landed in front of them.
+          Most of the effort went into the unhappy path. When Liv&apos;s confidence
+          is low, it <Hi>hands off instead of guessing</Hi>: it summarizes what it
+          knows and queues a person, with the full conversation attached so the
+          homeowner never starts over. The 94% routing score depends on that
+          handoff, because the banker already knows the client&apos;s situation.
         </p>
         <CaseImage
           src="/work/rk-patterns.png"
@@ -143,37 +139,33 @@ export default function Rocket() {
         />
       </Section>
 
-      <Section id="outcome" kicker="Outcome" title="Trusted by users, and by the bankers behind them">
+      <Section id="outcome" kicker="Outcome" title="Trusted by users and by the bankers behind them">
         <p>
           Where Liv ran, <Hi>engagement rose 11%</Hi> and{" "}
-          <Hi>routing to a lending banker rose 22%</Hi>. The number I&apos;m
-          proudest of is the quietest: <Hi>94% of loan bankers said Liv routed
-          them the correct client</Hi>. The human side of the loop trusting the
-          AI side.
+          <Hi>routing to lending bankers rose 22%</Hi>. The result I&apos;m proudest
+          of: <Hi>94% of loan bankers said Liv routed them the right client</Hi>.
         </p>
         <p>
-          What didn&apos;t go to plan: conversion stayed softer than engagement,
-          no conversation design outruns mortgage rates, and bankers needed real
-          training on how client data reached them. Next time,{" "}
-          <Hi>the human&apos;s onboarding gets designed as deliberately as the
-          user&apos;s</Hi>.
+          What didn&apos;t work: conversion lagged engagement, since no conversation
+          design beats mortgage rates, and bankers needed real training on how
+          client data reached them. Next time I&apos;d{" "}
+          <Hi>design the bankers&apos; onboarding as carefully as the
+          customers&apos;</Hi>.
         </p>
         <CaseImage
           src="/work/rk-routing.png"
           alt="Before and after of the banker console with routing accuracy results"
-          caption="Banker-side view: correct-client routing, before and after"
+          caption="The banker console, before and after"
         />
         <p>
-          The payoff is what Liv leaves behind. What a homeowner tells Liv, loan
-          type, timeline, goals, <Hi>personalizes their Rocket dashboard</Hi>: the
-          right next step surfaced first, the services that fit them up top, the
-          rest out of the way. The conversation isn&apos;t a detour from the product;
-          it becomes the product&apos;s memory.
+          What homeowners tell Liv (loan type, timeline, goals){" "}
+          <Hi>personalizes their Rocket dashboard</Hi>, so the right next step and
+          the services that fit them show up first.
         </p>
         <CaseImage
           src="/work/rk-personalization.png"
           alt="A loan-type selection on mobile flowing into a personalized Rocket dashboard, where the services and next steps that match the user's stated goals are surfaced first"
-          caption="The end result: a dashboard personalized by what Liv learned, so the next step and the services that fit surface first."
+          caption="A dashboard personalized by what Liv learned."
           width={2000}
           height={1210}
         />
