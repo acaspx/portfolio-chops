@@ -6,6 +6,7 @@ import BottomNav from "@/components/BottomNav";
 import Footer from "@/components/Footer";
 import CustomCursor from "@/components/CustomCursor";
 import CaseGateOverlay from "@/components/CaseGateOverlay";
+import CaseSheet from "@/components/CaseSheet";
 
 // Geist and Geist Mono were drawn as a pair, so body text and the mono labels
 // (section heads, outcomes column, links, footer) share proportions and stroke
@@ -47,8 +48,9 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        {/* A case study opened from a list, shown over the page (app/@modal). */}
-        {modal}
+        {/* Case studies only ever open here: a sheet over the homepage. The @modal
+            slot holds the case; the sheet stays mounted while cases change. */}
+        <CaseSheet>{modal}</CaseSheet>
       </body>
     </html>
   );

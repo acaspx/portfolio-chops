@@ -1,35 +1,24 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import StateAffairs, { metadata as saMeta } from "@/app/work/state-affairs/page";
-import Augmedix, { metadata as axMeta } from "@/app/work/augmedix/page";
-import Rocket, { metadata as rkMeta } from "@/app/work/rocket/page";
-import Custoria, { metadata as cuMeta } from "@/app/work/custoria/page";
+import { CASES, CASE_SLUGS } from "@/components/cases";
 
 /**
- * Intercepts a client-side visit to /work/<slug> and shows the case in a sheet over
- * the current page. The full page under app/work/<slug> is untouched, and is what a
- * direct visit, refresh, or shared link gets.
+ * A case opened from the site (client-side): the homepage stays mounted underneath,
+ * scroll and all, and the case renders into the sheet in the root layout.
+ * The same content also renders from ../../work/[slug] on a direct visit or refresh.
  */
-const CASES: Record<string, { Page: () => React.JSX.Element; meta: Metadata }> = {
-  "state-affairs": { Page: StateAffairs, meta: saMeta },
-  augmedix: { Page: Augmedix, meta: axMeta },
-  rocket: { Page: Rocket, meta: rkMeta },
-  custoria: { Page: Custoria, meta: cuMeta },
-};
-
 export function generateStaticParams() {
-  return Object.keys(CASES).map((slug) => ({ slug }));
+  return CASE_SLUGS.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  return CASES[slug]?.meta ?? {};
+  return CASES[slug]?.metadata ?? {};
 }
 
-export default async function CaseSheetPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function InterceptedCase({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const c = CASES[slug];
   if (!c) notFound();
-  // The sheet around it lives in ../layout.tsx, so it persists between cases.
-  return <c.Page />;
+  return <c.Content />;
 }
