@@ -8,6 +8,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import CaseGateLink from "@/components/CaseGateLink";
 import { work, more } from "@/lib/projects";
 import type { IndexItem } from "@/components/IndexSection";
+import { setCaseOrigin } from "@/lib/case-origin";
 
 /**
  * Work overlay, opened from the floating nav. The six projects as preview
@@ -49,7 +50,11 @@ function CardLink({
   return (
     <Link
       href={it.href ?? "/"}
-      onClick={onNavigate}
+      scroll={it.external ? undefined : false}
+      onClick={(e) => {
+        if (!it.external) setCaseOrigin(e.currentTarget);
+        onNavigate();
+      }}
       {...(it.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={className}
     >

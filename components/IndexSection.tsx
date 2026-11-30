@@ -8,6 +8,7 @@ import CaseGateLink from "@/components/CaseGateLink";
 import { FluidHoverHighlight } from "@/components/FluidHoverHighlight";
 import { useFluidHover, useRegisterFluidHoverItem } from "@/hooks/use-fluid-hover";
 import { spring } from "@/lib/springs";
+import { setCaseOrigin } from "@/lib/case-origin";
 
 export type IndexItem = {
   label: string;
@@ -59,7 +60,11 @@ function ItemLink({
     return (
       <Link
         href={it.href}
-        {...(it.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        {...(it.external
+          ? { target: "_blank", rel: "noopener noreferrer" }
+          : // Case studies open in a sheet over this page (app/@modal): it grows from
+            // this row, and the page keeps its scroll position underneath.
+            { scroll: false, onClick: (e: React.MouseEvent<HTMLAnchorElement>) => setCaseOrigin(e.currentTarget) })}
         className={className}
       >
         {children}

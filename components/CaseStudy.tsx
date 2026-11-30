@@ -1,9 +1,9 @@
-import Link from "next/link";
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import MaskReveal from "@/components/MaskReveal";
 import FadeImage from "@/components/FadeImage";
 import AppStoreBadge from "@/components/AppStoreBadge";
+import CaseLink from "@/components/CaseLink";
 import type { CSSProperties, ReactNode } from "react";
 
 /** Per-case dark, tinted canvas gradients for in-body case images. */
@@ -434,7 +434,7 @@ export function NextCase({ slug }: { slug: keyof typeof CASES }) {
 
   return (
     <section className="mt-16 border-t border-line">
-      <Link href={`/work/${slug}`} className="group block">
+      <CaseLink href={`/work/${slug}`} className="group block">
         <div
           className={`overflow-hidden px-6 py-9 sm:px-10 sm:py-11 ${
             light ? "text-ink" : "text-paper"
@@ -465,7 +465,7 @@ export function NextCase({ slug }: { slug: keyof typeof CASES }) {
             />
           </div>
         </div>
-      </Link>
+      </CaseLink>
     </section>
   );
 }

@@ -28,7 +28,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+  modal,
+}: Readonly<{ children: React.ReactNode; modal: React.ReactNode }>) {
   return (
     <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
       <body className="min-h-screen flex flex-col">
@@ -46,6 +47,8 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        {/* A case study opened from a list, shown over the page (app/@modal). */}
+        {modal}
       </body>
     </html>
   );
