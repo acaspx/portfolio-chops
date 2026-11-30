@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import type { ReactNode } from "react";
+import { icons, IconTile, type Actor } from "@/components/CustoriaIcons";
 
 /**
  * Custoria's six-step vault flow as a scroll-driven section. On wide screens
@@ -14,11 +16,13 @@ import { motion, useReducedMotion } from "motion/react";
  * layout shift.
  */
 
-type Step = { n: string; title: string; body: string; src: string; alt: string };
+type Step = { n: string; actor: Actor; icon: ReactNode; title: string; body: string; src: string; alt: string };
 
 const STEPS: Step[] = [
   {
     n: "01",
+    actor: "you",
+    icon: icons.capture,
     title: "Capture",
     body: "Point the camera and take a few photos. No forms, no manual cataloging, the shortest path from an object to a record.",
     src: "/work/cu-capture.png",
@@ -26,6 +30,8 @@ const STEPS: Step[] = [
   },
   {
     n: "02",
+    actor: "ai",
+    icon: icons.analyze,
     title: "Analyze",
     body: "One tap hands the photos to Gemini Flash. The unglamorous work happens here so the vault stays effortless.",
     src: "/work/cu-analyze.png",
@@ -33,6 +39,8 @@ const STEPS: Step[] = [
   },
   {
     n: "03",
+    actor: "ai",
+    icon: icons.identify,
     title: "Identify",
     body: "The AI names the piece, prices it, and fills the metadata: value, brand, identification, categories and tags.",
     src: "/work/cu-identify.png",
@@ -40,6 +48,8 @@ const STEPS: Step[] = [
   },
   {
     n: "04",
+    actor: "you",
+    icon: icons.vault,
     title: "Vault",
     body: "Everything you own, valued and searchable, encrypted and biometric-locked. Add a receipt or certificate and the record gets stronger.",
     src: "/work/cu-vault.png",
@@ -47,6 +57,8 @@ const STEPS: Step[] = [
   },
   {
     n: "05",
+    actor: "you",
+    icon: icons.share,
     title: "Share",
     body: "Three dials: which fields a share exposes, how long the link lives, and whether you are named or anonymous.",
     src: "/work/cu-share.png",
@@ -54,6 +66,8 @@ const STEPS: Step[] = [
   },
   {
     n: "06",
+    actor: "you",
+    icon: icons.confirm,
     title: "Prove",
     body: "Appraisal and proof-of-ownership reports on demand, each carrying the Custoria watermark and stamp of authenticity.",
     src: "/work/cu-prove.png",
@@ -154,12 +168,10 @@ export default function VaultProcess() {
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-[11px] tracking-widest text-accent">
-                      {s.n}
-                    </span>
+                    <IconTile actor={s.actor}>{s.icon}</IconTile>
                     <span className="h-px flex-1 bg-line" />
                   </div>
-                  <h3 className="mt-3 text-2xl font-medium tracking-tight">{s.title}</h3>
+                  <h3 className="mt-4 text-2xl font-medium tracking-tight">{s.title}</h3>
                   <p className="mt-2.5 text-[15px] leading-relaxed text-muted">{s.body}</p>
                 </motion.div>
               ))}
@@ -182,7 +194,7 @@ export default function VaultProcess() {
               />
             </div>
             <div className="mt-4 flex items-center gap-3">
-              <span className="font-mono text-[11px] tracking-widest text-accent">{s.n}</span>
+              <IconTile actor={s.actor}>{s.icon}</IconTile>
               <span className="h-px flex-1 bg-line" />
             </div>
             <h3 className="mt-3 text-xl font-medium tracking-tight">{s.title}</h3>
