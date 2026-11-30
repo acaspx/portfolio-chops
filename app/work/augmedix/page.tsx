@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CaseLayout, CaseLead, CaseHero, Section, CaseImage, Hi, KeyPoints, NextCase } from "@/components/CaseStudy";
+import { CaseLayout, CaseLead, CaseHero, Section, CaseImage, Hi, NextCase } from "@/components/CaseStudy";
 import { PhoneShowcase } from "@/components/PhoneFrame";
 export const metadata: Metadata = {
   title: "Augmedix · AI Clinical Documentation | Anton Castro",
@@ -34,7 +34,7 @@ export default function Augmedix() {
       >
 
       <CaseLead
-        hook="I designed Augmedix's AI clinical documentation as it grew from one product to four, through a $139M acquisition. I owned the design system and argued for a modular product over one rigid workflow, which is what let it grow without splintering."
+        hook="Augmedix went from one AI scribe to four products while I was there, and Commure bought it for $139M. I built the design system and pushed for a modular product when the plan was one fixed workflow."
         stats={[
           { value: "+65%", label: "engagement in a year" },
           { value: "1→4", label: "products, web and mobile" },
@@ -42,23 +42,20 @@ export default function Augmedix() {
         ]}
       />
 
-      <Section id="context" kicker="Context" title="Clinicians were paying for AI with their evenings">
+      <Section id="context" kicker="Context" title="Notes written after hours">
         <p>
-          Documentation is a leading cause of clinician burnout. Doctors finish
-          notes at home, hours after the last patient leaves. Augmedix&apos;s AI
-          already drafted notes, but as one rigid product, sold to clinics where
-          every specialty and every clinician works differently.
+          Doctors often finish their notes at home, long after the last patient.
+          Augmedix&apos;s AI drafted those notes, but it shipped as one product
+          with one workflow, and every specialty works differently.
         </p>
       </Section>
 
-      <Section id="problem" kicker="The challenge" title="One agentic system, four products, no room for error">
+      <Section id="problem" kicker="Research" title="What clinicians asked for">
         <p>
-          Growth meant going from one product to four, across web and mobile,
-          emergency and primary care. Research set two constraints:{" "}
-          <Hi>about 40% of clinicians wanted a human in the loop</Hi>, and{" "}
-          <Hi>30% wanted to finish notes on desktop</Hi>, inside the EHR where they
-          already worked. We designed for both: capture on the phone, finish at the
-          desk.
+          In research, <Hi>about 40% of clinicians wanted a person checking the
+          AI&apos;s work</Hi>, and <Hi>30% wanted to finish notes on a
+          desktop</Hi>, inside the EHR. So the phone became the place to capture a
+          visit and the desktop the place to finish the note.
         </p>
         <blockquote className="border-l-2 border-accent pl-5 italic text-ink/75">
           &quot;So far the technology speeds up my workflow, but I still have to
@@ -71,12 +68,12 @@ export default function Augmedix() {
         <CaseImage
           src="/work/ax-platform.png"
           alt="Augmedix platform diagram: visit, documentation, and EHR stages"
-          caption="The platform loop: visit → AI documentation → EHR, with a human reviewing"
+          caption="Visit → AI draft → EHR, with a clinician reviewing"
         />
         <CaseImage
           src="/work/ax-research.png"
           alt="A Sutter Health physician's quote about needing a seamless desktop workflow, beside the Augmedix web app on a laptop and the mobile login"
-          caption="The research behind both decisions"
+          caption="Research from the HCA and Sutter Health pilots"
           width={2400}
           height={930}
           plain
@@ -85,58 +82,49 @@ export default function Augmedix() {
 
       <Section id="decision" kicker="The decision" title="Modular over one-size-fits-all">
         <p>
-          The first product, <Hi>Augmedix Go</Hi>, was a pure-AI scribe. The model
-          kept getting more accurate, but retention stalled near <Hi>43%</Hi>. The
-          problem was fit: clinicians were changing how they worked to suit the
-          tool.
+          Our first product, <Hi>Augmedix Go</Hi>, was AI only. Accuracy kept
+          improving, but retention stalled around <Hi>43%</Hi>. Clinicians were
+          changing how they worked to fit the tool.
         </p>
         <p>
-          Facing a deadline, our PMs wanted one standard workflow, the fastest way
-          to ship. I argued for a modular one, for two reasons:
-        </p>
-        <KeyPoints
-          items={[
-            <><Hi>Rigid workflows would limit the AI.</Hi> Every clinician who adjusts the tool produces the feedback the model learns from.</>,
-            <><Hi>Clinicians weren&apos;t rejecting AI.</Hi> On site at HCA hospitals, they were rejecting being told how to work.</>,
-          ]}
-        />
-        <p>
-          We shipped the modular version (templates, preferences, self-serve
-          settings) on the original timeline, and{" "}
-          <Hi>every later product was built on it</Hi>.
+          With a deadline coming, the PMs wanted one standard workflow. I pushed for
+          templates, preferences, and self-serve settings instead. When I visited
+          HCA hospitals, clinicians weren&apos;t pushing back on the AI. They were
+          pushing back on being told how to work. And every adjustment a clinician
+          makes is feedback the model can learn from. We shipped the modular version
+          on the original timeline, and{" "}
+          <Hi>the products that followed were built on it</Hi>.
         </p>
         <p>
-          To keep four products consistent (Go, Assist, Live, and the MDS console),
-          I built the web and mobile <Hi>design system</Hi>. Nine PMs and AI leads
-          worked from it, which is how we added a new agentic model to the core flow
-          and <Hi>shipped it in four months</Hi>.
+          I built the web and mobile <Hi>design system</Hi> that Go, Assist, Live,
+          and the MDS console shared. Nine PMs and AI leads worked from it, which is
+          how we added a new agentic model to the core flow and{" "}
+          <Hi>shipped it in four months</Hi>.
         </p>
         <p>
-          With an agent drafting notes, a clinician signs their name to the
-          model&apos;s work. So the core interaction is <Hi>review and repair</Hi>:
-          the AI drafts and shows what it flagged, the clinician corrects, and each
-          correction becomes training data. The 40% who wanted a human in the loop
-          were right.
+          Clinicians sign every note, including the parts the AI wrote. So I
+          designed the main flow around <Hi>reviewing and fixing drafts</Hi>: the
+          AI shows what it flagged, the clinician edits, and each edit goes back
+          into training.
         </p>
         <PhoneShowcase
           framed
           frame="light"
           phones={[
-            { src: "/work/ax-app-tracker.png", alt: "Augmedix patient visit tracker: a shift queue of patients with note status and a capture mic", step: "Capture", note: "The shift queue. One tap on the mic starts recording." },
-            { src: "/work/ax-app-record.png", alt: "Live voice transcription waveform during a patient visit", step: "Listen", note: "The transcript builds in the background during the visit." },
-            { src: "/work/ax-app-note.png", alt: "AI-generated clinical note with vitals, HPI, and a re-evaluation action", step: "Note", note: "Seconds later, a structured note to sign or edit." },
+            { src: "/work/ax-app-tracker.png", alt: "Augmedix patient visit tracker: a shift queue of patients with note status and a capture mic", step: "Capture", note: "Tap the mic to start recording a visit." },
+            { src: "/work/ax-app-record.png", alt: "Live voice transcription waveform during a patient visit", step: "Listen", note: "The transcript builds during the visit." },
+            { src: "/work/ax-app-note.png", alt: "AI-generated clinical note with vitals, HPI, and a re-evaluation action", step: "Note", note: "A structured note, ready to sign or edit." },
           ]}
-          caption="The everyday loop on iOS: record the visit, get the note."
+          caption="Recording a visit on iOS"
         />
         <p>
-          One model, the <Hi>Augmedix LCM</Hi>, read and wrote across the mobile
-          app, the web app, and the MDS console, so a correction in one place
-          improved the others.
+          One model, the <Hi>Augmedix LCM</Hi>, sat behind the mobile app, the web
+          app, and the MDS console, so a fix in one place improved the others.
         </p>
         <CaseImage
           src="/work/ax-agentic-lcm.png"
           alt="Architecture diagram: the Augmedix LCM agentic model reading and writing across the iOS app, internal web app, Augmedix web app, and MDS notebuilder"
-          caption="One model across every surface"
+          caption="The Augmedix LCM across every surface"
           width={2000}
           height={1447}
         />
@@ -144,31 +132,26 @@ export default function Augmedix() {
           framed
           frame="light"
           phones={[
-            { src: "/work/ax-app-carecues.png", alt: "AI CareCues surfacing EKG interpretation insights for clinician review", step: "Surface", note: "Clinical insights appear in context, to accept or correct." },
-            { src: "/work/ax-fb-rate.png", alt: "A generated clinical note with a thumbs up or down rating control", step: "Rate", note: "Rate any note in one tap." },
-            { src: "/work/ax-fb-feedback.png", alt: "Structured note feedback chips: inferences, missing content, too verbose, not medically relevant", step: "Repair", note: "Structured feedback turns a correction into labeled training data." },
+            { src: "/work/ax-app-carecues.png", alt: "AI CareCues surfacing EKG interpretation insights for clinician review", step: "Surface", note: "Insights to accept or correct." },
+            { src: "/work/ax-fb-rate.png", alt: "A generated clinical note with a thumbs up or down rating control", step: "Rate", note: "Rate a note in one tap." },
+            { src: "/work/ax-fb-feedback.png", alt: "Structured note feedback chips: inferences, missing content, too verbose, not medically relevant", step: "Repair", note: "Say what was wrong, which labels the data." },
           ]}
-          caption="Review and repair: each correction trains the model."
+          caption="Reviewing and correcting a draft"
         />
       </Section>
 
-      <Section id="pilot" kicker="The pilot" title="1,500 clinicians, and the first AI scribe in the ED">
+      <Section id="pilot" kicker="The pilot" title="The first AI scribe in the ED">
         <p>
-          We piloted with <Hi>HCA Healthcare</Hi>, the largest healthcare provider
-          in the US: <Hi>1,500 clinicians</Hi> across practices, including the
-          emergency department. Augmedix Go ED was the{" "}
-          <Hi>first generative AI scribe deployed in an ED</Hi>.
-        </p>
-        <p>
-          The ED is the hardest place in a hospital to document: fast, constantly
-          interrupted, high acuity. Capture had to survive interruptions, and a note
-          had to be reviewable in seconds. Once it worked there, that became the bar
-          for every other practice.
+          We piloted with <Hi>HCA Healthcare</Hi> across <Hi>1,500
+          clinicians</Hi>, including emergency departments. Augmedix Go ED was the{" "}
+          <Hi>first generative AI scribe used in an ED</Hi>. ED doctors get
+          interrupted constantly, so recording had to survive interruptions and a
+          note had to be reviewable in seconds.
         </p>
         <CaseImage
           src="/work/ax-hca-pilot.jpg"
           alt="Two HCA emergency medicine clinicians at Lake Nona Medical Center reviewing an AI-drafted note on Augmedix Go ED"
-          caption="Augmedix Go ED in use at HCA"
+          caption="Augmedix Go ED at HCA"
           width={2000}
           height={1673}
         />
@@ -176,15 +159,11 @@ export default function Augmedix() {
 
       <Section id="outcome" kicker="Outcome" title="+65% engagement, then an acquisition">
         <p>
-          <Hi>Engagement grew 65% in a year</Hi> as one product became four,
-          measured by note volume, workflow completion, and transcription accuracy.
-        </p>
-        <p>
-          The pilot grew from <Hi>25 clinicians to contracts for thousands</Hi>{" "}
-          across HCA and Sutter Health. In late 2024, Commure{" "}
-          <Hi>acquired Augmedix for $139M</Hi>; the design system and product
-          breadth were part of what it bought. The modular approach I&apos;d argued
-          for became the default all four products were planned around.
+          <Hi>Engagement grew 65% in a year</Hi>, measured by note volume,
+          completed workflows, and transcription accuracy. The pilot grew from{" "}
+          <Hi>25 clinicians to contracts for thousands</Hi> at HCA and Sutter
+          Health. Commure <Hi>bought Augmedix for $139M</Hi> in late 2024. By then,
+          modular was the default for every product on the roadmap.
         </p>
         <CaseImage
           src="/work/ax-acquisition.png"
