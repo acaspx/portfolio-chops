@@ -124,8 +124,7 @@ export default function CaptureJourney() {
               <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-[10px] ${tone(s.actor)}`}>
                 {s.icon}
               </span>
-              <span className="absolute right-4 top-4 font-mono text-[11px] text-muted sm:right-5 sm:top-5">{s.n}</span>
-              <div className="pr-6 sm:mt-4 sm:pr-0">
+              <div className="sm:mt-4">
                 <h3 className="text-base font-medium tracking-tight">{s.title}</h3>
                 <p className="mt-1 text-sm leading-snug text-ink/70">{s.what}</p>
               </div>

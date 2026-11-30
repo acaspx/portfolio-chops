@@ -75,9 +75,12 @@ export default function Custoria() {
           have to say who you are to prove you own something.
         </p>
         <p>
-          Every shared record carries a Custoria watermark and authenticity stamp.
-          It helps the recipient trust the record, and it puts our name in front of
-          insurers and appraisers, the distribution we lacked the first time.{" "}
+          What gets shared is the item&apos;s <Hi>Item Passport</Hi>, its
+          provenance record. Every passport carries a Custoria watermark, and the
+          latest release adds <Hi>3D authentication</Hi>: items verified with a 3D
+          scan earn a Custoria Certified seal. The seal helps the recipient trust
+          the record, and it puts our name in front of the galleries, insurers, and
+          buyers we need to reach, the distribution we lacked the first time.{" "}
           <Hi>Zero-knowledge encryption</Hi> and a blockchain-backed ownership
           record sit underneath.
         </p>
@@ -93,8 +96,9 @@ export default function Custoria() {
         <p>
           I design it and write the code. It&apos;s a native iOS app in Swift.{" "}
           <Hi>Gemini Flash</Hi> identifies each item and fills in the value, brand,
-          and ID, so nobody types into forms. A receipt or certificate makes the
-          record stronger.
+          and ID, so nobody types into forms. Scanning a receipt pulls the price,
+          merchant, and warranty, and the app flags receipts that look fabricated
+          or AI-generated.
         </p>
         <p>
           Writing the code changed how I design. I think about dependencies and
