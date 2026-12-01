@@ -77,16 +77,15 @@ export default function Custoria() {
 
       <Section id="problem" kicker="Problem to solve" title="Proving ownership without exposing it">
         <p>
-          Owners need to show insurers, appraisers, and buyers what they own
-          without giving up their privacy. Each item has an <Hi>Item Passport</Hi>{" "}
-          they can share, choosing which fields to show, how long the link lasts,
-          and whether their name is on it.
+          Owners need to prove what they own without giving up their privacy. Each
+          item&apos;s <Hi>Item Passport</Hi> shares only the fields they pick, for
+          as long as they choose, named or anonymous.
         </p>
         <p>
-          Items verified with a <Hi>3D scan</Hi> get a Custoria Certified seal, so
-          the recipient can trust the record. The seal also puts our name in front
-          of the galleries and insurers we need to reach. Underneath, the vault uses
-          zero-knowledge encryption and a blockchain-backed ownership record.
+          Items verified by <Hi>3D scan</Hi> carry a Custoria Certified seal that
+          recipients can trust, and that puts our name in front of galleries and
+          insurers. Zero-knowledge encryption and a blockchain-backed ownership
+          record sit underneath.
         </p>
         <ShareDemo />
       </Section>
