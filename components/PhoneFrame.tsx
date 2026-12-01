@@ -172,7 +172,12 @@ export function PhoneShowcase({
     <Reveal>
       <figure className="my-12">
         <div className="phone-canvas overflow-hidden rounded-2xl p-5 sm:p-9">
-          <div className="grid grid-cols-2 items-start gap-x-5 gap-y-9 sm:grid-cols-3">
+          {/* Three phones sit in a row; four go two by two, then one row when there's room. */}
+          <div
+            className={`grid grid-cols-2 items-start gap-x-5 gap-y-9 ${
+              phones.length === 4 ? "lg:grid-cols-4 lg:gap-x-4" : "sm:grid-cols-3"
+            }`}
+          >
             {phones.map((p) => (
               <div key={p.src} className="flex flex-col">
                 {framed ? (

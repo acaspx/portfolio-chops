@@ -122,11 +122,12 @@ export default function Custoria() {
         </p>
         <PhoneShowcase
           phones={[
-            { src: "/work/cu2-result.jpg", alt: "AI analysis result: 80% confidence, processing time, photos used", step: "AI result", note: "Confidence, time, and photos used." },
-            { src: "/work/cu2-analysis.jpg", alt: "Full analysis: rarity, value estimate and range", step: "Valuation", note: "Estimate, range, and rarity." },
-            { src: "/work/cu2-saved.jpg", alt: "Item saved: proof-of-ownership prompt listing accepted documents", step: "Proof", note: "Asks for documents that prove ownership." },
+            { src: "/work/cu3-3d-intro.jpg", alt: "3D Object Scan intro: walk around your item to capture a photorealistic 3D model, with tips for lighting, orbiting slowly, and finishing, and a choice of standard or small item", step: "3D scan", note: "Walk around the item to capture a 3D model." },
+            { src: "/work/cu3-3d-capture.jpg", alt: "3D scan in progress over a pair of pearl earrings: move iPhone to start, a shot counter, and Finish Scan", step: "Capture", note: "Guided capture, counted shot by shot." },
+            { src: "/work/cu3-item.jpg", alt: "Item record for a vintage sterling silver vermeil citrine ring: ownership not verified, Get Appraisal, View Item Passport, and Request 3D Certification", step: "Item record", note: "Verification, appraisal, and the Item Passport." },
+            { src: "/work/cu3-vault.jpg", alt: "My Vault: $870 total value, 42% verified, a Needs Docs filter, and items with value and confidence", step: "Vault", note: "Total value and how much is verified." },
           ]}
-          caption="More of the redesigned app"
+          caption="The latest design, including the 3D scan"
         />
       </Section>
 
