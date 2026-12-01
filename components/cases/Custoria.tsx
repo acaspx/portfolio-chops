@@ -38,6 +38,7 @@ export default function Custoria() {
 
       {/* Opens on the product itself, in the first view with the title and stats. */}
       <PhoneShowcase
+        framed
         phones={[
           { src: "/work/cu2-item.jpg", alt: "Custoria item page: a vintage ring photographed large, serif title, verification banner", step: "Item record", note: "Photo, title, and verification status." },
           { src: "/work/cu2-analyzing.jpg", alt: "AI analysis in progress, reading photos and estimating value", step: "AI at work", note: "What the AI is reading, instead of a spinner." },
@@ -121,6 +122,8 @@ export default function Custoria() {
           confidence, purple for the brand) so it reads in any language.
         </p>
         <PhoneShowcase
+          framed
+          layout="fan"
           phones={[
             { src: "/work/cu3-3d-intro.jpg", alt: "3D Object Scan intro: walk around your item to capture a photorealistic 3D model, with tips for lighting, orbiting slowly, and finishing, and a choice of standard or small item", step: "3D scan", note: "Walk around the item to capture a 3D model." },
             { src: "/work/cu3-3d-capture.jpg", alt: "3D scan in progress over a pair of pearl earrings: move iPhone to start, a shot counter, and Finish Scan", step: "Capture", note: "Guided capture, counted shot by shot." },
