@@ -448,8 +448,8 @@ const CASES: Record<
   custoria: {
     title: "Founding Custoria: a digital vault for what people value most",
     company: "Custoria Labs",
-    src: "/work/cu-preview.jpg",
-    alt: "The Custoria iOS app: an item record, vault analytics, and the AI analyzing photos",
+    src: "/work/cu-preview-v2.jpg",
+    alt: "The latest Custoria iOS app: the 3D Object Scan, an item record for a citrine ring, and My Vault",
     tone: "custoria",
   },
 };
