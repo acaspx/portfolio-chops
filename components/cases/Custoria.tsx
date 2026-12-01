@@ -43,7 +43,7 @@ export default function Custoria() {
         phones={[
           { src: "/work/cu3-3d-intro.jpg", alt: "3D Object Scan intro: walk around your item to capture a photorealistic 3D model, with tips for lighting, orbiting slowly, and finishing, and a choice of standard or small item", step: "3D scan", note: "Walk around the item to capture a 3D model." },
           { src: "/work/cu3-3d-capture.jpg", alt: "3D scan in progress over a pair of pearl earrings: move iPhone to start, a shot counter, and Finish Scan", step: "Capture", note: "Guided capture, counted shot by shot." },
-          { src: "/work/cu3-item.jpg", alt: "Item record for a vintage sterling silver vermeil citrine ring: ownership not verified, Get Appraisal, View Item Passport, and Request 3D Certification", step: "Item record", note: "Verification, appraisal, and the Item Passport." },
+          { src: "/work/cu4-item.jpg", alt: "Item record for a vintage sterling silver vermeil citrine ring: ownership not verified, Get Appraisal, View Item Passport, Request 3D Certification, and Get EAMS Certified", step: "Item record", note: "Verification, appraisal, and certification." },
           { src: "/work/cu3-vault.jpg", alt: "My Vault: $870 total value, 42% verified, a Needs Docs filter, and items with value and confidence", step: "Vault", note: "Total value and how much is verified." },
         ]}
         caption="Custoria Vault on iOS: the 3D scan, an item record, and the vault"
@@ -120,6 +120,15 @@ export default function Custoria() {
           read like an appraisal. <Hi>Color-coded</Hi> status reads in any
           language.
         </p>
+        <PhoneShowcase
+          framed
+          phones={[
+            { src: "/work/cu4-ai-analytics.jpg", alt: "AI Analytics: 100% of items analyzed, a confidence distribution in green, gold and red bands, photos stored, and average photos per item", step: "Confidence", note: "AI confidence in color bands: high, medium, low." },
+            { src: "/work/cu4-currency.jpg", alt: "Currency picker: US dollar selected, with euro, pound, Canadian and Australian dollar, yen, Swiss franc, rupee, peso and real", step: "Currency", note: "Values in the owner's own currency." },
+            { src: "/work/cu4-analytics.jpg", alt: "Analytics: $870 total value, 4 items, $218 average value, 0 with docs, and items by category", step: "Analytics", note: "Total and average value, by category." },
+          ]}
+          caption="Built for collectors in many countries: color-coded status, local currency, and value at a glance"
+        />
       </Section>
 
       <Section id="status" kicker="Where it stands" title="Piloted, measured, and shipped">
