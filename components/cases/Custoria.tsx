@@ -20,7 +20,7 @@ export default function Custoria() {
         title="Founding Custoria: a digital vault for what people value most"
         meta={[
           { label: "Role", value: "Co-founder & Founding Design Engineer: design, strategy, and code" },
-          { label: "Timeline", value: "Oct 2025 – Present" },
+          { label: "Timeline", value: "2025 – Present" },
           { label: "Scope", value: "0→1: strategy, capture-to-share flow, design system, security model, iOS build" },
           { label: "Status", value: "Available on the App Store" },
         ]}
@@ -39,12 +39,14 @@ export default function Custoria() {
       {/* Opens on the product itself, in the first view with the title and stats. */}
       <PhoneShowcase
         framed
+        layout="fan"
         phones={[
-          { src: "/work/cu2-item.jpg", alt: "Custoria item page: a vintage ring photographed large, serif title, verification banner", step: "Item record", note: "Photo, title, and verification status." },
-          { src: "/work/cu2-analyzing.jpg", alt: "AI analysis in progress, reading photos and estimating value", step: "AI at work", note: "What the AI is reading, instead of a spinner." },
-          { src: "/work/cu2-vaultanalysis.jpg", alt: "Vault analytics: average value, items and value by category", step: "Analytics", note: "Value and coverage by category." },
+          { src: "/work/cu3-3d-intro.jpg", alt: "3D Object Scan intro: walk around your item to capture a photorealistic 3D model, with tips for lighting, orbiting slowly, and finishing, and a choice of standard or small item", step: "3D scan", note: "Walk around the item to capture a 3D model." },
+          { src: "/work/cu3-3d-capture.jpg", alt: "3D scan in progress over a pair of pearl earrings: move iPhone to start, a shot counter, and Finish Scan", step: "Capture", note: "Guided capture, counted shot by shot." },
+          { src: "/work/cu3-item.jpg", alt: "Item record for a vintage sterling silver vermeil citrine ring: ownership not verified, Get Appraisal, View Item Passport, and Request 3D Certification", step: "Item record", note: "Verification, appraisal, and the Item Passport." },
+          { src: "/work/cu3-vault.jpg", alt: "My Vault: $870 total value, 42% verified, a Needs Docs filter, and items with value and confidence", step: "Vault", note: "Total value and how much is verified." },
         ]}
-        caption="Custoria Vault on iOS"
+        caption="Custoria Vault on iOS: the 3D scan, an item record, and the vault"
       />
 
       <HowBuilt
@@ -118,17 +120,6 @@ export default function Custoria() {
           read like an appraisal. <Hi>Color-coded</Hi> status reads in any
           language.
         </p>
-        <PhoneShowcase
-          framed
-          layout="fan"
-          phones={[
-            { src: "/work/cu3-3d-intro.jpg", alt: "3D Object Scan intro: walk around your item to capture a photorealistic 3D model, with tips for lighting, orbiting slowly, and finishing, and a choice of standard or small item", step: "3D scan", note: "Walk around the item to capture a 3D model." },
-            { src: "/work/cu3-3d-capture.jpg", alt: "3D scan in progress over a pair of pearl earrings: move iPhone to start, a shot counter, and Finish Scan", step: "Capture", note: "Guided capture, counted shot by shot." },
-            { src: "/work/cu3-item.jpg", alt: "Item record for a vintage sterling silver vermeil citrine ring: ownership not verified, Get Appraisal, View Item Passport, and Request 3D Certification", step: "Item record", note: "Verification, appraisal, and the Item Passport." },
-            { src: "/work/cu3-vault.jpg", alt: "My Vault: $870 total value, 42% verified, a Needs Docs filter, and items with value and confidence", step: "Vault", note: "Total value and how much is verified." },
-          ]}
-          caption="The latest design, including the 3D scan"
-        />
       </Section>
 
       <Section id="status" kicker="Where it stands" title="Piloted, measured, and shipped">

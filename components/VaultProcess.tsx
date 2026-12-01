@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 import { icons, IconTile, type Actor } from "@/components/CustoriaIcons";
+import { PhoneChrome, PhoneFrame } from "@/components/PhoneFrame";
 
 /**
  * Custoria's six-step vault flow as a scroll-driven section. On wide screens
@@ -12,8 +13,8 @@ import { icons, IconTile, type Actor } from "@/components/CustoriaIcons";
  * text sliding up past the phone). Invisible full-height triggers behind the
  * stage give the scroll its distance; an IntersectionObserver band across the
  * viewport's middle picks the active step. Below lg it degrades to a plain
- * stacked list. Screens are 600x1301, so they swap on pure opacity with no
- * layout shift.
+ * stacked list. Screens are 600x1301 (9:19.5), shown in the same iPhone chrome as
+ * the rest of the case, and swap on pure opacity with no layout shift.
  */
 
 type Step = { n: string; actor: Actor; icon: ReactNode; title: string; body: string; src: string; alt: string };
@@ -125,8 +126,10 @@ export default function VaultProcess() {
           <div className="grid w-full grid-cols-[minmax(0,300px)_minmax(0,1fr)] items-center gap-12">
             {/* Phone: holds still, screen crossfades */}
             <div>
-              <div className="phone-canvas overflow-hidden rounded-2xl p-4">
-                <div className="relative aspect-[600/1301] w-full overflow-hidden rounded-[1.8rem] border border-line/70 bg-paper shadow-lg">
+              <div className="phone-canvas overflow-hidden rounded-2xl px-5 pb-4 pt-6">
+                {/* The same iPhone chrome as the rest of the case; the screens
+                    cross-fade inside it. */}
+                <PhoneChrome className="max-w-[240px]">
                   {STEPS.map((s, i) => (
                     <motion.img
                       key={s.src}
@@ -136,12 +139,12 @@ export default function VaultProcess() {
                       initial={false}
                       animate={{ opacity: i === active ? 1 : 0 }}
                       transition={{ duration: reduce ? 0 : 0.45, ease: EASE }}
-                      className="absolute inset-0 h-full w-full object-cover"
+                      className="absolute inset-0 h-full w-full object-cover object-top"
                     />
                   ))}
-                </div>
+                </PhoneChrome>
                 {/* Progress meter */}
-                <div className="mt-3.5 flex gap-1" aria-hidden>
+                <div className="mt-6 flex gap-1" aria-hidden>
                   {STEPS.map((s, i) => (
                     <span
                       key={s.n}
@@ -183,14 +186,8 @@ export default function VaultProcess() {
       <ol className="space-y-10 lg:hidden">
         {STEPS.map((s) => (
           <li key={s.n}>
-            <div className="phone-canvas overflow-hidden rounded-2xl p-4">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={s.src}
-                alt={s.alt}
-                loading="lazy"
-                className="mx-auto block w-full max-w-[220px] rounded-[1.5rem] border border-line/70 shadow-md"
-              />
+            <div className="phone-canvas overflow-hidden rounded-2xl px-4 py-6">
+              <PhoneFrame src={s.src} alt={s.alt} className="max-w-[220px]" />
             </div>
             <div className="mt-4 flex items-center gap-3">
               <IconTile actor={s.actor}>{s.icon}</IconTile>

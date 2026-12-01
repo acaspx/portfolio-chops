@@ -17,7 +17,7 @@ export default function Rocket() {
         title="Designing Liv, Rocket's conversational AI for homeowners"
         meta={[
           { label: "Role", value: "Conversational AI Experience Designer (founding designer on Liv)" },
-          { label: "Timeline", value: "Sep 2022 – Aug 2023" },
+          { label: "Timeline", value: "2022 – 2023" },
           { label: "Scope", value: "End-to-end conversation journey, visual voice, conversation design system (B2B2C)" },
           { label: "Outcome", value: "−75% client onboarding time · +22% routing to lending bankers · 94% routing accuracy" },
         ]}

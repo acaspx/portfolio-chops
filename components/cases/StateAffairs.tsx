@@ -20,7 +20,7 @@ export default function StateAffairs() {
         title="From a chatbot that answers to an agent that does the job"
         meta={[
           { label: "Role", value: "Sr. Interaction Designer, first design hire on AI" },
-          { label: "Timeline", value: "Feb 2026 – Oct 2026" },
+          { label: "Timeline", value: "2026" },
           { label: "Scope", value: "360° Views and AI Chat: the agent architecture (about a dozen agents in three layers), voice and tone, interaction patterns" },
           { label: "Outcome", value: "First enterprise contracts: Walmart, DoorDash, trade associations" },
         ]}

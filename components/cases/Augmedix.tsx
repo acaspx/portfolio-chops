@@ -16,7 +16,7 @@ export default function Augmedix() {
         title="Scaling AI clinical documentation from one product to four"
         meta={[
           { label: "Role", value: "Product Designer, AI & Growth" },
-          { label: "Timeline", value: "Oct 2023 – Nov 2024" },
+          { label: "Timeline", value: "2023 – 2024" },
           { label: "Scope", value: "Web and mobile products, design system, agentic AI integration" },
           { label: "Outcome", value: "+65% engagement in a year; acquired by Commure (2024)" },
         ]}
@@ -41,9 +41,9 @@ export default function Augmedix() {
         framed
         frame="light"
         phones={[
-          { src: "/work/ax-app-tracker.png", alt: "Augmedix patient visit tracker: a shift queue of patients with note status and a capture mic", step: "Capture", note: "Tap the mic to start recording a visit." },
-          { src: "/work/ax-app-record.png", alt: "Live voice transcription waveform during a patient visit", step: "Listen", note: "The transcript builds during the visit." },
-          { src: "/work/ax-app-note.png", alt: "AI-generated clinical note with vitals, HPI, and a re-evaluation action", step: "Note", note: "A structured note, ready to sign or edit." },
+          { src: "/work/ax-app-tracker-screen.png", alt: "Augmedix patient visit tracker: a shift queue of patients with note status and a capture mic", step: "Capture", note: "Tap the mic to start recording a visit." },
+          { src: "/work/ax-app-record-screen.png", alt: "Live voice transcription waveform during a patient visit", step: "Listen", note: "The transcript builds during the visit." },
+          { src: "/work/ax-app-note-screen.png", alt: "AI-generated clinical note with vitals, HPI, and a re-evaluation action", step: "Note", note: "A structured note, ready to sign or edit." },
         ]}
         caption="The iOS app: record a visit, get a structured note to sign"
       />
@@ -127,9 +127,9 @@ export default function Augmedix() {
           framed
           frame="light"
           phones={[
-            { src: "/work/ax-app-carecues.png", alt: "AI CareCues surfacing EKG interpretation insights for clinician review", step: "Surface", note: "Insights to accept or correct." },
-            { src: "/work/ax-fb-rate.png", alt: "A generated clinical note with a thumbs up or down rating control", step: "Rate", note: "Rate a note in one tap." },
-            { src: "/work/ax-fb-feedback.png", alt: "Structured note feedback chips: inferences, missing content, too verbose, not medically relevant", step: "Repair", note: "Say what was wrong, which labels the data." },
+            { src: "/work/ax-app-carecues-screen.png", alt: "AI CareCues surfacing EKG interpretation insights for clinician review", step: "Surface", note: "Insights to accept or correct." },
+            { src: "/work/ax-fb-rate-screen.png", alt: "A generated clinical note with a thumbs up or down rating control", step: "Rate", note: "Rate a note in one tap." },
+            { src: "/work/ax-fb-feedback-screen.png", alt: "Structured note feedback chips: inferences, missing content, too verbose, not medically relevant", step: "Repair", note: "Say what was wrong, which labels the data." },
           ]}
           caption="Reviewing and correcting a draft"
         />

@@ -18,7 +18,7 @@ import AsteriskMark from "@/components/AsteriskMark";
 
 const experience: IndexItem[] = [
   { label: "Custoria Labs · Founding Design Engineer", meta: "2025 –", logos: ["custoria"] },
-  { label: "State Affairs · Sr. Interaction Designer", meta: "2026 –", logos: ["state-affairs"] },
+  { label: "State Affairs · Sr. Interaction Designer", meta: "2026", logos: ["state-affairs"] },
   { label: "Augmedix · Product Designer, AI & Growth", meta: "2023 – 24", logos: ["augmedix"] },
   { label: "Rocket · Conversational AI Designer", meta: "2022 – 23", logos: ["rocket"] },
   { label: "Anti-Defamation League · Product Designer", meta: "2021 – 22", logos: ["adl"] },
