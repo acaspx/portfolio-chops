@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 import AboutModal from "@/components/AboutModal";
 import WorkOverlay from "@/components/WorkOverlay";
 import ProfileCard, { Avatar } from "@/components/ProfileCard";
@@ -15,6 +15,48 @@ const items: Item[] = [
   { label: "Work", modal: "work" },
   { label: "About", modal: "about" },
 ];
+
+/**
+ * Magnetic hover (after aaronli.co's nav): while the pointer is over an item, the
+ * item leans a few pixels toward it on a loose spring, so it trembles with the
+ * pointer's small movements, then settles back when the pointer moves on to the
+ * next item. Only the inner layer moves; the element the sliding indicator
+ * measures stays put. Mouse only, and off under reduced motion.
+ */
+const PULL = 0.22; // share of the pointer's offset from the item's centre
+const MAX = 5; // px, so a big item never wanders far
+const LEAN = { stiffness: 320, damping: 14, mass: 0.4 };
+
+function useMagnet(disabled: boolean) {
+  const x = useSpring(useMotionValue(0), LEAN);
+  const y = useSpring(useMotionValue(0), LEAN);
+  const clamp = (v: number) => Math.max(-MAX, Math.min(MAX, v));
+  const onPointerMove = (e: PointerEvent<HTMLElement>) => {
+    if (disabled || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    x.set(clamp((e.clientX - (r.left + r.width / 2)) * PULL));
+    y.set(clamp((e.clientY - (r.top + r.height / 2)) * PULL));
+  };
+  const onPointerLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+  return { style: { x, y }, handlers: { onPointerMove, onPointerLeave } };
+}
+
+/** An item's moving layer: its padding, the hover fill, and the label. */
+function Lean({ magnet, fill, children }: { magnet: ReturnType<typeof useMagnet>; fill: boolean; children: ReactNode }) {
+  return (
+    <motion.span
+      style={magnet.style}
+      className={`block rounded-[14px] px-4 py-2 transition-colors duration-200 ease-out sm:px-5 ${
+        fill ? "group-hover:bg-ink/[0.045] group-focus-visible:bg-ink/[0.045]" : ""
+      }`}
+    >
+      {children}
+    </motion.span>
+  );
+}
 
 /**
  * Compact floating bottom nav (prestonb.xyz pattern, this site's tokens):
@@ -36,6 +78,10 @@ export default function BottomNav() {
   const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
 
   const activeIndex = aboutOpen ? 2 : workOpen || pathname?.startsWith("/work") ? 1 : 0;
+
+  // One magnet per item (hooks can't be called in the map), plus the avatar.
+  const magnets = [useMagnet(!!reduce), useMagnet(!!reduce), useMagnet(!!reduce)];
+  const avatarMagnet = useMagnet(!!reduce);
 
   // Leaving the page (a case study opened from the Work overlay, or through
   // the password gate) closes the overlays behind it.
@@ -125,9 +171,10 @@ export default function BottomNav() {
 
               {items.map((it, idx) => {
                 const active = idx === activeIndex;
-                const cls = `relative z-10 px-4 py-2 text-sm transition-colors duration-150 sm:px-5 ${
+                const cls = `group relative z-10 rounded-[14px] text-sm transition-colors duration-150 ${
                   active ? "font-semibold text-ink" : "font-medium text-muted hover:text-ink"
                 }`;
+                const magnet = magnets[idx];
                 if (it.modal) {
                   return (
                     <button
@@ -143,8 +190,11 @@ export default function BottomNav() {
                         setWorkOpen(it.modal === "work");
                       }}
                       className={cls}
+                      {...magnet.handlers}
                     >
-                      {it.label}
+                      <Lean magnet={magnet} fill={!active}>
+                        {it.label}
+                      </Lean>
                     </button>
                   );
                 }
@@ -157,8 +207,11 @@ export default function BottomNav() {
                     }}
                     onClick={() => setCardOpen(false)}
                     className={cls}
+                    {...magnet.handlers}
                   >
-                    {it.label}
+                    <Lean magnet={magnet} fill={!active}>
+                      {it.label}
+                    </Lean>
                   </Link>
                 );
               })}
@@ -166,19 +219,24 @@ export default function BottomNav() {
 
             <span aria-hidden className="mx-2 h-6 w-px bg-line" />
 
-            <button
-              ref={avatarRef}
-              type="button"
-              onClick={() => setCardOpen((o) => !o)}
-              aria-haspopup="dialog"
-              aria-expanded={cardOpen}
-              aria-label="About Anton Castro, and ways to get in touch"
-              className={`relative size-10 overflow-hidden rounded-full ring-2 transition-[box-shadow,transform] duration-200 hover:scale-[1.04] active:scale-[0.97] ${
-                cardOpen ? "ring-accent" : "ring-line hover:ring-accent/40"
-              }`}
-            >
-              <Avatar className="h-full w-full text-sm" />
-            </button>
+            {/* The avatar leans too; its own scale and ring hover stay as they were. */}
+            <div {...avatarMagnet.handlers}>
+            <motion.div style={avatarMagnet.style}>
+              <button
+                ref={avatarRef}
+                type="button"
+                onClick={() => setCardOpen((o) => !o)}
+                aria-haspopup="dialog"
+                aria-expanded={cardOpen}
+                aria-label="About Anton Castro, and ways to get in touch"
+                className={`relative block size-10 overflow-hidden rounded-full ring-2 transition-[box-shadow,transform] duration-200 hover:scale-[1.04] active:scale-[0.97] ${
+                  cardOpen ? "ring-accent" : "ring-line hover:ring-accent/40"
+                }`}
+              >
+                <Avatar className="h-full w-full text-sm" />
+              </button>
+            </motion.div>
+            </div>
           </div>
         </div>
       </nav>
