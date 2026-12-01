@@ -28,7 +28,7 @@ export default function Custoria() {
       >
 
       <CaseLead
-        hook="Yiyi Qin and I co-founded Custoria, a vault app for valuable things like jewelry and art. Owners need to prove what they have to insurers, appraisers, and buyers without giving up their privacy. I designed the product and built the iOS app in Swift."
+        hook="Yiyi Qin and I co-founded Custoria, a vault app for jewelry, art, and other valuables that lets owners prove what they have without giving up their privacy. I designed it and built the iOS app in Swift."
         stats={[
           { value: "2×", label: "more accurate item records" },
           { value: "~90%", label: "less loss-and-risk exposure" },
@@ -44,26 +44,25 @@ export default function Custoria() {
           { src: "/work/cu2-analyzing.jpg", alt: "AI analysis in progress, reading photos and estimating value", step: "AI at work", note: "What the AI is reading, instead of a spinner." },
           { src: "/work/cu2-vaultanalysis.jpg", alt: "Vault analytics: average value, items and value by category", step: "Analytics", note: "Value and coverage by category." },
         ]}
-        caption="Custoria Vault on iOS: an item record, the AI at work, and the vault by category"
+        caption="Custoria Vault on iOS"
       />
 
       <HowBuilt
-        built="Set up the schema and system design by hand in Swift in Xcode, reviewed agent diffs and tested quality along the way, and carried the design system from Figma into SwiftUI."
+        built="The schema and system design, by hand in Xcode; reviewing agent diffs and testing along the way; and the design system, carried from Figma into SwiftUI."
         stack={["Swift", "SwiftUI", "Xcode", "Gemini Flash", "Figma"]}
       />
 
       <Section id="origin" kicker="Origin" title="We killed a product with product-market fit">
         <p>
           Custoria began as our MBA thesis, a consumer privacy app.{" "}
-          <Hi>It found product-market fit, and we shut it down anyway</Hi>. We
-          couldn&apos;t win distribution against big trust brands, privacy startups,
-          and platforms that give privacy away for free.
+          <Hi>It found product-market fit, and we shut it down anyway</Hi>: we
+          couldn&apos;t out-distribute big trust brands and platforms that give
+          privacy away free.
         </p>
         <p>
-          Yiyi works with jewelry and art galleries. There are{" "}
-          <Hi>about 20,000 of them worldwide</Hi>, plus collectors and appraisers,
-          all carrying insurance and consignment risk on objects they track with
-          tools that weren&apos;t built for it. Our privacy work applied directly,
+          Yiyi works with jewelry and art galleries, <Hi>about 20,000
+          worldwide</Hi>, plus collectors and appraisers, all managing insurance
+          and consignment risk with tools not built for it. Our privacy work fit,
           so we pointed it there.
         </p>
         <blockquote className="border-l-2 border-accent pl-5 italic text-ink/75">
@@ -93,33 +92,31 @@ export default function Custoria() {
 
       <Section id="building" kicker="Building it" title="Designing and coding it myself">
         <p>
-          Take a photo of something you own, and in seconds it&apos;s a valued
-          record in your vault.
+          Photograph something you own, and seconds later it&apos;s a valued record
+          in your vault.
         </p>
         <CaptureJourney />
         <p>
-          I design it and write the code. It&apos;s a native iOS app in Swift.{" "}
-          <Hi>Gemini Flash</Hi> identifies each item and fills in the value, brand,
-          and ID, so nobody types into forms. Scanning a receipt pulls the price,
-          merchant, and warranty, and the app flags receipts that look fabricated
-          or AI-generated.
+          It&apos;s a native iOS app I design and code. <Hi>Gemini Flash</Hi>{" "}
+          identifies each item and fills in value, brand, and ID, so there are no
+          forms. Receipt scans pull price, merchant, and warranty, and flag receipts
+          that look fabricated.
         </p>
         <p>
-          Writing the code changed how I design. I think about dependencies and
-          data from the start, and I notice <Hi>speed and reliability</Hi>, which
-          no Figma file shows and users judge in the first thirty seconds.
+          Coding it changed how I design: I plan dependencies and data from the
+          start, and tune <Hi>speed and reliability</Hi>, which no Figma file
+          shows.
         </p>
         <VaultProcess />
       </Section>
 
       <Section id="design-language" kicker="The design language" title="A vault that looks like one">
         <p>
-          Our users are serious collectors in many countries, so we redesigned
-          around them. Surfaces are <Hi>near-black</Hi>, like the inside of a safe,
-          which also makes jewelry photos look like a catalog. Values and item names
-          are set in a <Hi>serif</Hi>, so a $2,800 record reads like an appraisal.
-          Status is <Hi>color-coded</Hi> (gold for unverified, green for AI
-          confidence, purple for the brand) so it reads in any language.
+          We redesigned for serious collectors in many countries.{" "}
+          <Hi>Near-black</Hi> surfaces feel like the inside of a safe and make
+          jewelry read like a catalog. <Hi>Serif</Hi> values make a $2,800 record
+          read like an appraisal. <Hi>Color-coded</Hi> status reads in any
+          language.
         </p>
         <PhoneShowcase
           framed
@@ -136,11 +133,11 @@ export default function Custoria() {
 
       <Section id="status" kicker="Where it stands" title="Piloted, measured, and shipped">
         <p>
-          Pilots have run since late 2025. Compared with manual methods, records are{" "}
-          <Hi>2× more accurate</Hi> on details, value, origin, and ownership, and
-          loss-and-risk exposure is <Hi>down about 90%</Hi>. The app had{" "}
-          <Hi>about 150 users in its first 90 days</Hi> on the App Store. Next,
-          we&apos;re turning the gallery pilots into paying customers.
+          Pilots have run since late 2025. Records are <Hi>2× more accurate</Hi>{" "}
+          than manual methods, and loss-and-risk exposure is{" "}
+          <Hi>down about 90%</Hi>. The app reached{" "}
+          <Hi>about 150 users in its first 90 days</Hi>. Next: turning gallery
+          pilots into paying customers.
         </p>
         <CaseImage
           src="/work/cu-event.jpg"
