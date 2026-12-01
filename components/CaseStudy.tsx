@@ -306,25 +306,22 @@ export function CaseLead({
 }
 
 /**
- * "How it's built": the 10-second answer to "did he build it, with what, and how far
- * did it reach?" Sits right under the opening screen. Rows without facts are left
+ * "How it's built": the 10-second answer to "did he build it, and with what?"
+ * Sits right under the opening screen. Rows without facts are left
  * out rather than padded; `clip` takes a short screen recording when there is one.
  */
 export function HowBuilt({
   built,
   stack,
-  reach,
   clip,
 }: {
   built: ReactNode;
   stack?: string[];
-  reach?: ReactNode;
   clip?: { src: string; poster: string; label: string };
 }) {
   const rows: { k: string; v: ReactNode }[] = [
     { k: "I built", v: built },
     ...(stack?.length ? [{ k: "Stack", v: stack.join(" · ") }] : []),
-    ...(reach ? [{ k: "Reach", v: reach }] : []),
   ];
   return (
     <Reveal>

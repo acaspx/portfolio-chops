@@ -53,7 +53,6 @@ export default function StateAffairs() {
       <HowBuilt
         built="Prototyped interactions in production React and TypeScript and shipped them with product engineers, from research through implementation."
         stack={["React", "TypeScript"]}
-        reach="Set the rules State Affairs now ships AI by: clear layer boundaries, a citation on every claim, and agents that execute while people decide."
       />
 
       <Section id="context" kicker="Context" title="High stakes, dense data, skeptical buyers">

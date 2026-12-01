@@ -49,7 +49,6 @@ export default function Rocket() {
 
       <HowBuilt
         built="Implemented Liv's chat widget, and broke the conversation into four reusable patterns: Pitstop, Queueing, Interstitial, and Agent Intro."
-        reach="Liv ran across four Rocket businesses: Homes, Mortgage, Loans, and Money."
       />
 
       <Section id="context" kicker="Context" title="Mortgages, during a rate spike">

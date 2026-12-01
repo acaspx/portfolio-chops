@@ -50,7 +50,6 @@ export default function Augmedix() {
 
       <HowBuilt
         built="The web and mobile design system behind all four products: Go, Assist, Live, and the MDS console."
-        reach="Nine PMs and AI leads worked from it. The modular approach I argued for became the default for every product on the roadmap."
       />
 
       <Section id="context" kicker="Context" title="Notes written after hours">
