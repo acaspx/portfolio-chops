@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CaseLayout, CaseLead, CaseHero, Section, CaseImage, Hi, NextCase } from "@/components/CaseStudy";
+import { CaseLayout, CaseLead, Section, CaseImage, Hi, NextCase, HowBuilt } from "@/components/CaseStudy";
 import ShareDemo from "@/components/ShareDemo";
 import CaptureJourney from "@/components/CaptureJourney";
 import VaultProcess from "@/components/VaultProcess";
@@ -14,12 +14,6 @@ export const metadata: Metadata = {
 export default function Custoria() {
   return (
     <article>
-      <CaseHero
-        src="/work/cu-hero-desk.jpg"
-        alt="The Custoria Labs web vault on a MacBook in a jewelry studio: a private, secure catalog of rings, earrings, and loose stones"
-        width={2000}
-        height={1103}
-      />
       <CaseLayout
         tone="custoria"
         company="Custoria Labs · co-founded with Yiyi Qin"
@@ -40,6 +34,22 @@ export default function Custoria() {
           { value: "~90%", label: "less loss-and-risk exposure" },
           { value: "~150", label: "users in 90 days on the App Store" },
         ]}
+      />
+
+      {/* Opens on the product itself, in the first view with the title and stats. */}
+      <PhoneShowcase
+        phones={[
+          { src: "/work/cu2-item.jpg", alt: "Custoria item page: a vintage ring photographed large, serif title, verification banner", step: "Item record", note: "Photo, title, and verification status." },
+          { src: "/work/cu2-analyzing.jpg", alt: "AI analysis in progress, reading photos and estimating value", step: "AI at work", note: "What the AI is reading, instead of a spinner." },
+          { src: "/work/cu2-vaultanalysis.jpg", alt: "Vault analytics: average value, items and value by category", step: "Analytics", note: "Value and coverage by category." },
+        ]}
+        caption="Custoria Vault on iOS: an item record, the AI at work, and the vault by category"
+      />
+
+      <HowBuilt
+        built="Set up the schema and system design by hand in Swift in Xcode, reviewed agent diffs and tested quality along the way, and carried the design system from Figma into SwiftUI."
+        stack={["Swift", "SwiftUI", "Xcode", "Gemini Flash", "Figma"]}
+        reach="Co-founder: product strategy with Yiyi Qin, and the pitch to gallery networks at demo days."
       />
 
       <Section id="origin" kicker="Origin" title="We killed a product with product-market fit">
@@ -114,14 +124,11 @@ export default function Custoria() {
         </p>
         <PhoneShowcase
           phones={[
-            { src: "/work/cu2-item.jpg", alt: "Custoria item page: a vintage ring photographed large, serif title, verification banner", step: "Item record", note: "Photo, title, and verification status." },
-            { src: "/work/cu2-vaultanalysis.jpg", alt: "Vault analytics: average value, items and value by category", step: "Analytics", note: "Value and coverage by category." },
-            { src: "/work/cu2-analyzing.jpg", alt: "AI analysis in progress, reading photos and estimating value", step: "AI at work", note: "What the AI is reading, instead of a spinner." },
             { src: "/work/cu2-result.jpg", alt: "AI analysis result: 80% confidence, processing time, photos used", step: "AI result", note: "Confidence, time, and photos used." },
             { src: "/work/cu2-analysis.jpg", alt: "Full analysis: rarity, value estimate and range", step: "Valuation", note: "Estimate, range, and rarity." },
             { src: "/work/cu2-saved.jpg", alt: "Item saved: proof-of-ownership prompt listing accepted documents", step: "Proof", note: "Asks for documents that prove ownership." },
           ]}
-          caption="The redesigned app"
+          caption="More of the redesigned app"
         />
       </Section>
 

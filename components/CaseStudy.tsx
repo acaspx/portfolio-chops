@@ -85,35 +85,6 @@ export function Hi({ children }: { children: ReactNode }) {
   return <span className="font-semibold text-accent">{children}</span>;
 }
 
-/** Full-bleed hero image at the top of a case study. */
-export function CaseHero({
-  src,
-  alt,
-  width = 2600,
-  height = 870,
-}: {
-  src: string;
-  alt: string;
-  width?: number;
-  height?: number;
-}) {
-  return (
-    <div className="mx-auto max-w-5xl px-4 pt-6 sm:px-6">
-      <Image
-        src={src}
-        alt={alt}
-        width={width}
-        height={height}
-        priority
-        // Without sizes, next/image serves a fixed 1x/2x pair, so phones pulled
-        // the 2x of a 2600px-wide hero. With it, they get a file for their width.
-        sizes="(max-width: 1056px) 100vw, 1024px"
-        className="w-full rounded-2xl border border-line object-cover"
-      />
-    </div>
-  );
-}
-
 /**
  * Real case study image (file must exist in public/). Defaults to a 16:9 box;
  * pass the image's real width/height for any non-16:9 export so it renders at
@@ -127,12 +98,15 @@ export function CaseImage({
   height = 1080,
   plain = false,
   href,
+  priority = false,
 }: {
   src: string;
   alt: string;
   caption: string;
   width?: number;
   height?: number;
+  /** The case's opening screen: load it right away, not when scrolled to. */
+  priority?: boolean;
   /** Makes the image a link out (e.g. a news preview opening the article). */
   href?: string;
   /** Transparent-background art: no card chrome (ring/shadow), sits directly on the canvas. */
@@ -144,6 +118,7 @@ export function CaseImage({
           alt={alt}
           width={width}
           height={height}
+          priority={priority}
           sizes="(max-width: 832px) 100vw, 768px"
           className={
             plain
@@ -202,7 +177,8 @@ function DetailsList({ meta }: { meta: Meta[] }) {
 /**
  * Two-column case body: scrolling content on the left, a persistent details
  * rail on the right that sticks through the whole read. Below lg the rail
- * collapses into a static block beneath the title. CaseHero sits above this.
+ * collapses into a static block beneath the title. Each case opens on a product
+ * screen right after its lead, so title, stats and product share the first view.
  */
 export function CaseLayout({
   company,
@@ -233,7 +209,7 @@ export function CaseLayout({
     >
       {/* Main scrolling column */}
       <div className="min-w-0">
-        <header className="pt-16 pb-8">
+        <header className="pt-10 pb-7">
           <MaskReveal>
             <p className="font-mono text-xs uppercase tracking-widest text-muted">{company}</p>
           </MaskReveal>
@@ -242,8 +218,16 @@ export function CaseLayout({
               {title}
             </h1>
           </MaskReveal>
-          {/* Mobile-only details: stacked under the title */}
-          <div className="mt-8 border-t border-line pt-6 lg:hidden">
+          {/* Mobile-only details, folded into one line under the title so the hook,
+              stats and opening product screen still reach the first view. */}
+          <details className="group mt-6 border-y border-line lg:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between py-3 font-mono text-[11px] uppercase tracking-widest text-muted [&::-webkit-details-marker]:hidden">
+              Role, timeline &amp; scope
+              <svg viewBox="0 0 24 24" aria-hidden className="h-4 w-4 transition-transform duration-200 ease-out group-open:rotate-180">
+                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </summary>
+            <div className="pb-6 pt-2">
             <DetailsList meta={meta} />
             {appStore && (
               <div className="mt-7">
@@ -255,13 +239,14 @@ export function CaseLayout({
                 <LiveSiteLink site={liveSite} />
               </div>
             )}
-          </div>
+            </div>
+          </details>
         </header>
         {children}
       </div>
 
       {/* Persistent details rail (lg+) */}
-      <aside className="hidden lg:block pt-16">
+      <aside className="hidden lg:block pt-10">
         <div className="sticky top-28 border-l border-line pl-6">
           <p className="mb-5 font-mono text-[11px] uppercase tracking-widest text-accent">
             Details
@@ -302,19 +287,71 @@ export function CaseLead({
           {hook}
         </p>
       </MaskReveal>
-      <Reveal delay={0.15} className="mt-7 flex flex-wrap gap-x-10 gap-y-5">
+      {/* Three across at every width: stacked on a phone they pushed the opening
+          product screen out of the first view. */}
+      <Reveal delay={0.15} className="mt-7 grid grid-cols-3 gap-x-4 sm:flex sm:flex-wrap sm:gap-x-10 sm:gap-y-5">
         {stats.map((s) => (
-          <div key={s.label}>
-            <div className="text-3xl font-medium leading-none tracking-tight text-accent sm:text-[2.5rem]">
+          <div key={s.label} className="min-w-0">
+            <div className="text-[1.6rem] font-medium leading-none tracking-tight text-accent sm:text-[2.5rem]">
               {s.value}
             </div>
-            <div className="mt-1.5 max-w-[12rem] font-mono text-[11px] uppercase tracking-widest text-muted">
+            <div className="mt-1.5 max-w-[12rem] font-mono text-[10px] uppercase tracking-wider text-muted sm:text-[11px] sm:tracking-widest">
               {s.label}
             </div>
           </div>
         ))}
       </Reveal>
     </div>
+  );
+}
+
+/**
+ * "How it's built": the 10-second answer to "did he build it, with what, and how far
+ * did it reach?" Sits right under the opening screen. Rows without facts are left
+ * out rather than padded; `clip` takes a short screen recording when there is one.
+ */
+export function HowBuilt({
+  built,
+  stack,
+  reach,
+  clip,
+}: {
+  built: ReactNode;
+  stack?: string[];
+  reach?: ReactNode;
+  clip?: { src: string; poster: string; label: string };
+}) {
+  const rows: { k: string; v: ReactNode }[] = [
+    { k: "I built", v: built },
+    ...(stack?.length ? [{ k: "Stack", v: stack.join(" · ") }] : []),
+    ...(reach ? [{ k: "Reach", v: reach }] : []),
+  ];
+  return (
+    <Reveal>
+      <section aria-label="How it's built" className="my-8 max-w-[44rem] rounded-xl border border-line bg-ink/[0.02] p-5 sm:p-6">
+        <p className="font-mono text-[11px] uppercase tracking-widest text-accent">How it&apos;s built</p>
+        <dl className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-[6rem_minmax(0,1fr)]">
+          {rows.map((r) => (
+            <div key={r.k} className="contents">
+              <dt className="font-mono text-[11px] uppercase tracking-widest text-muted sm:pt-[3px]">{r.k}</dt>
+              <dd className="-mt-2 text-[15px] leading-relaxed text-ink/85 sm:mt-0">{r.v}</dd>
+            </div>
+          ))}
+        </dl>
+        {clip && (
+          <video
+            src={clip.src}
+            poster={clip.poster}
+            aria-label={clip.label}
+            className="mt-5 w-full rounded-lg ring-1 ring-ink/10"
+            autoPlay
+            muted
+            loop
+            playsInline
+          />
+        )}
+      </section>
+    </Reveal>
   );
 }
 
@@ -393,29 +430,29 @@ const CASES: Record<
   "state-affairs": {
     title: "From a chatbot that answers to an agent that does the job",
     company: "State Affairs",
-    src: "/work/sa-hero.png",
-    alt: "A policy professional reviewing the State Affairs intelligence dashboard on a laptop",
+    src: "/work/sa-360-overview.png",
+    alt: "A generated 360° View: a briefing, an active-states map, and insight cards",
     tone: "sage",
   },
   augmedix: {
     title: "Scaling AI clinical documentation from one product to four",
     company: "Augmedix",
-    src: "/work/ax-mobile.png",
-    alt: "Augmedix Assist: a phone showing an AI-drafted clinical note",
+    src: "/work/ax-hca-pilot.jpg",
+    alt: "Two HCA emergency clinicians reviewing an AI-drafted note on Augmedix Go ED",
     tone: "indigo",
   },
   rocket: {
     title: "Designing Liv, Rocket's conversational AI",
     company: "Rocket",
-    src: "/work/rk-hero.png",
-    alt: "Rocket Mortgage homepage with the Liv chat assistant open",
+    src: "/work/rk-parity.png",
+    alt: "Rocket onboarding as a web form and as a conversation with Liv",
     tone: "charcoal",
   },
   custoria: {
     title: "Founding Custoria: a digital vault for what people value most",
     company: "Custoria Labs",
-    src: "/work/cu-hero-desk.jpg",
-    alt: "The Custoria web vault on a MacBook in a jewelry studio",
+    src: "/work/cu-preview.jpg",
+    alt: "The Custoria iOS app: an item record, vault analytics, and the AI analyzing photos",
     tone: "custoria",
   },
 };

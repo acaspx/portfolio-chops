@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CaseLayout, CaseLead, CaseHero, Section, CaseImage, Hi, KeyPoints, NextCase } from "@/components/CaseStudy";
+import { CaseLayout, CaseLead, Section, CaseImage, Hi, KeyPoints, NextCase, HowBuilt } from "@/components/CaseStudy";
 import RocketSystem from "@/components/RocketSystem";
 
 export const metadata: Metadata = {
@@ -11,10 +11,6 @@ export const metadata: Metadata = {
 export default function Rocket() {
   return (
     <article>
-      <CaseHero
-        src="/work/rk-hero.png"
-        alt="Rocket Mortgage homepage with the Liv chat assistant open"
-      />
       <CaseLayout
         tone="charcoal"
         company="Rocket"
@@ -41,6 +37,21 @@ export default function Rocket() {
         ]}
       />
 
+      {/* Opens on the product itself, in the first view with the title and stats. */}
+      <CaseImage
+        src="/work/rk-parity.png"
+        alt="Rocket onboarding designed for parity: the same intake as a familiar web form asking when the user plans to purchase, and as a conversation with Liv sharing the same goals"
+        caption="Liv: the same onboarding as a web form or a conversation, with the same next step"
+        width={1324}
+        height={898}
+        priority
+      />
+
+      <HowBuilt
+        built="Implemented Liv's chat widget, and broke the conversation into four reusable patterns: Pitstop, Queueing, Interstitial, and Agent Intro."
+        reach="Liv ran across four Rocket businesses: Homes, Mortgage, Loans, and Money."
+      />
+
       <Section id="context" kicker="Context" title="Mortgages, during a rate spike">
         <p>
           A mortgage is most people&apos;s biggest financial decision, and buyers
@@ -58,13 +69,6 @@ export default function Rocket() {
           questions, the same credit estimate, the same next step.{" "}
           <Hi>Switching between form and chat never loses progress.</Hi>
         </p>
-        <CaseImage
-          src="/work/rk-parity.png"
-          alt="Rocket onboarding designed for parity: the same intake as a familiar web form asking when the user plans to purchase, and as a conversation with Liv sharing the same goals"
-          caption="The same onboarding as a web form or a conversation with Liv, with the same next step."
-          width={1324}
-          height={898}
-        />
         <p>
           Mobile uses the <Hi>same guided onboarding</Hi>, with Liv one tap away on
           every screen.

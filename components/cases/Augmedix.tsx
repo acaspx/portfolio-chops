@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CaseLayout, CaseLead, CaseHero, Section, CaseImage, Hi, NextCase } from "@/components/CaseStudy";
+import { CaseLayout, CaseLead, Section, CaseImage, Hi, NextCase, HowBuilt } from "@/components/CaseStudy";
 import { PhoneShowcase } from "@/components/PhoneFrame";
 export const metadata: Metadata = {
   title: "Augmedix · AI Clinical Documentation | Anton Castro",
@@ -10,12 +10,6 @@ export const metadata: Metadata = {
 export default function Augmedix() {
   return (
     <article>
-      <CaseHero
-        src="/work/ax-mobile.png"
-        alt="Augmedix Assist marketing hero: phone showing an AI-drafted clinical note, with HCA, AdventHealth, CommonSpirit, and Sutter Health logos"
-        width={1920}
-        height={1080}
-      />
       <CaseLayout
         tone="indigo"
         company="Augmedix (acquired by Commure, $139M)"
@@ -40,6 +34,23 @@ export default function Augmedix() {
           { value: "1→4", label: "products, web and mobile" },
           { value: "$139M", label: "acquisition by Commure" },
         ]}
+      />
+
+      {/* Opens on the product itself, in the first view with the title and stats. */}
+      <PhoneShowcase
+        framed
+        frame="light"
+        phones={[
+          { src: "/work/ax-app-tracker.png", alt: "Augmedix patient visit tracker: a shift queue of patients with note status and a capture mic", step: "Capture", note: "Tap the mic to start recording a visit." },
+          { src: "/work/ax-app-record.png", alt: "Live voice transcription waveform during a patient visit", step: "Listen", note: "The transcript builds during the visit." },
+          { src: "/work/ax-app-note.png", alt: "AI-generated clinical note with vitals, HPI, and a re-evaluation action", step: "Note", note: "A structured note, ready to sign or edit." },
+        ]}
+        caption="The iOS app: record a visit, get a structured note to sign"
+      />
+
+      <HowBuilt
+        built="The web and mobile design system behind all four products: Go, Assist, Live, and the MDS console."
+        reach="Nine PMs and AI leads worked from it. The modular approach I argued for became the default for every product on the roadmap."
       />
 
       <Section id="context" kicker="Context" title="Notes written after hours">
@@ -82,41 +93,26 @@ export default function Augmedix() {
 
       <Section id="decision" kicker="The decision" title="Modular over one-size-fits-all">
         <p>
-          Our first product, <Hi>Augmedix Go</Hi>, was AI only. Accuracy kept
-          improving, but retention stalled around <Hi>43%</Hi>. Clinicians were
-          changing how they worked to fit the tool.
+          <Hi>Augmedix Go</Hi>, our first product, was AI only. Accuracy kept
+          improving, but retention stalled around <Hi>43%</Hi>: clinicians were
+          bending their work to fit the tool.
         </p>
         <p>
-          With a deadline coming, the PMs wanted one standard workflow. I pushed for
-          templates, preferences, and self-serve settings instead. When I visited
-          HCA hospitals, clinicians weren&apos;t pushing back on the AI. They were
-          pushing back on being told how to work. And every adjustment a clinician
-          makes is feedback the model can learn from. We shipped the modular version
-          on the original timeline, and{" "}
-          <Hi>the products that followed were built on it</Hi>.
+          The PMs wanted one standard workflow to hit the deadline. On site at HCA,
+          I saw clinicians resisting being told how to work, not the AI, so I
+          pushed for templates, preferences, and self-serve settings. We shipped on
+          time, and <Hi>every later product was built on it</Hi>.
         </p>
         <p>
-          I built the web and mobile <Hi>design system</Hi> that Go, Assist, Live,
-          and the MDS console shared. Nine PMs and AI leads worked from it, which is
-          how we added a new agentic model to the core flow and{" "}
-          <Hi>shipped it in four months</Hi>.
+          My web and mobile <Hi>design system</Hi>, shared by Go, Assist, Live, and
+          the MDS console, let nine PMs and AI leads add a new agentic model to the
+          core flow in <Hi>four months</Hi>.
         </p>
         <p>
-          Clinicians sign every note, including the parts the AI wrote. So I
-          designed the main flow around <Hi>reviewing and fixing drafts</Hi>: the
-          AI shows what it flagged, the clinician edits, and each edit goes back
-          into training.
+          Clinicians sign every note, so the main flow is{" "}
+          <Hi>review and repair</Hi>: the AI shows what it flagged, the clinician
+          edits, and each edit trains the model.
         </p>
-        <PhoneShowcase
-          framed
-          frame="light"
-          phones={[
-            { src: "/work/ax-app-tracker.png", alt: "Augmedix patient visit tracker: a shift queue of patients with note status and a capture mic", step: "Capture", note: "Tap the mic to start recording a visit." },
-            { src: "/work/ax-app-record.png", alt: "Live voice transcription waveform during a patient visit", step: "Listen", note: "The transcript builds during the visit." },
-            { src: "/work/ax-app-note.png", alt: "AI-generated clinical note with vitals, HPI, and a re-evaluation action", step: "Note", note: "A structured note, ready to sign or edit." },
-          ]}
-          caption="Recording a visit on iOS"
-        />
         <p>
           One model, the <Hi>Augmedix LCM</Hi>, sat behind the mobile app, the web
           app, and the MDS console, so a fix in one place improved the others.

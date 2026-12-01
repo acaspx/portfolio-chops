@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CaseLayout, CaseLead, CaseHero, Section, CaseImage, Hi, KeyPoints, NextCase } from "@/components/CaseStudy";
+import { CaseLayout, CaseLead, Section, CaseImage, Hi, KeyPoints, NextCase, HowBuilt } from "@/components/CaseStudy";
 import AgentStack from "@/components/AgentStack";
 import CaseVideo from "@/components/CaseVideo";
 import LegislativeLadder from "@/components/LegislativeLadder";
@@ -14,10 +14,6 @@ export const metadata: Metadata = {
 export default function StateAffairs() {
   return (
     <article>
-      <CaseHero
-        src="/work/sa-hero.png"
-        alt="A policy professional reviewing the State Affairs intelligence dashboard on a laptop"
-      />
       <CaseLayout
         tone="sage"
         company="State Affairs · Policy Intelligence"
@@ -42,6 +38,22 @@ export default function StateAffairs() {
           { value: "12", label: "custom agents, 3 layers" },
           { value: "First", label: "enterprise contracts" },
         ]}
+      />
+
+      {/* Opens on the product itself, in the first view with the title and stats. */}
+      <CaseImage
+        src="/work/sa-360-overview.png"
+        alt="360° View overview: a briefing of what needs attention today, an active-states map, and insight cards for progress, attention, reach, relevance, momentum and passage forecast"
+        width={2400}
+        height={1553}
+        caption="A generated 360° View: what needs attention today, across every state you track"
+        priority
+      />
+
+      <HowBuilt
+        built="Prototyped interactions in production React and TypeScript and shipped them with product engineers, from research through implementation."
+        stack={["React", "TypeScript"]}
+        reach="Set the rules State Affairs now ships AI by: clear layer boundaries, a citation on every claim, and agents that execute while people decide."
       />
 
       <Section id="context" kicker="Context" title="High stakes, dense data, skeptical buyers">
@@ -165,13 +177,6 @@ export default function StateAffairs() {
           src="/work/sa-whats-changed.png"
           alt="What's Changed panel: the most important items since your last visit, ranked high to medium priority, each clickable"
           caption="What's Changed, ranked by priority"
-        />
-        <CaseImage
-          src="/work/sa-360-overview.png"
-          alt="360° View overview: a briefing of what needs attention today, an active-states map, and insight cards for progress, attention, reach, relevance, momentum and passage forecast"
-          width={2400}
-          height={1553}
-          caption="A generated 360° View. Any update links to its data point."
         />
       </Section>
 
