@@ -167,12 +167,11 @@ export default function VaultProcess() {
                     i === active ? "" : "pointer-events-none"
                   }`}
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3.5">
                     <IconTile actor={s.actor}>{s.icon}</IconTile>
-                    <span className="h-px flex-1 bg-line" />
+                    <h3 className="text-2xl font-medium tracking-tight">{s.title}</h3>
                   </div>
-                  <h3 className="mt-4 text-2xl font-medium tracking-tight">{s.title}</h3>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-muted">{s.body}</p>
+                  <p className="mt-3.5 text-[15px] leading-relaxed text-muted">{s.body}</p>
                 </motion.div>
               ))}
             </div>
@@ -195,10 +194,9 @@ export default function VaultProcess() {
             </div>
             <div className="mt-4 flex items-center gap-3">
               <IconTile actor={s.actor}>{s.icon}</IconTile>
-              <span className="h-px flex-1 bg-line" />
+              <h3 className="text-xl font-medium tracking-tight">{s.title}</h3>
             </div>
-            <h3 className="mt-3 text-xl font-medium tracking-tight">{s.title}</h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.body}</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-muted">{s.body}</p>
           </li>
         ))}
       </ol>
