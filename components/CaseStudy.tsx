@@ -422,7 +422,15 @@ export function ImageSlot({ caption }: { caption: string }) {
  */
 const CASES: Record<
   string,
-  { title: string; company: string; src: string; alt: string; tone: CaseTone }
+  {
+    title: string;
+    company: string;
+    src: string;
+    alt: string;
+    tone: CaseTone;
+    /** Art already composed on the case canvas (no card edge or shadow around it). */
+    plain?: boolean;
+  }
 > = {
   "state-affairs": {
     title: "From a chatbot that answers to an agent that does the job",
@@ -448,9 +456,11 @@ const CASES: Record<
   custoria: {
     title: "Founding Custoria: a digital vault for what people value most",
     company: "Custoria Labs",
-    src: "/work/cu-preview-v2.jpg",
+    // Transparent background, so the phones sit straight on the case canvas.
+    src: "/work/cu-preview-v2-clear.png",
     alt: "The latest Custoria iOS app: the 3D Object Scan, an item record for a citrine ring, and My Vault",
     tone: "custoria",
+    plain: true,
   },
 };
 
@@ -495,7 +505,9 @@ export function NextCase({ slug }: { slug: keyof typeof CASES }) {
               width={1920}
               height={1080}
               sizes="(max-width: 704px) 100vw, 672px"
-              className="mx-auto mt-8 h-auto w-full max-w-2xl rounded-lg shadow-2xl ring-1 ring-black/25 transition-transform duration-500 ease-out group-hover:scale-[1.012] sm:mt-9"
+              className={`mx-auto mt-8 h-auto w-full max-w-2xl transition-transform duration-500 ease-out group-hover:scale-[1.012] sm:mt-9 ${
+                c.plain ? "" : "rounded-lg shadow-2xl ring-1 ring-black/25"
+              }`}
             />
           </div>
         </div>
