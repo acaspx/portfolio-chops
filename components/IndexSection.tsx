@@ -22,6 +22,9 @@ export type IndexItem = {
   img?: string;
   /** A still frame of an animated `img`, shown instead when motion is reduced. */
   still?: string;
+  /** A short silent clip that plays in the hover preview instead of `img` (which
+   *  stays as the poster, and as the preview under reduced motion). */
+  video?: string;
   alt?: string;
   /** Company logo icons (slugs in /public/logos) shown before the label. */
   logos?: string[];
@@ -34,6 +37,31 @@ export type IndexItem = {
 const pick = (src: string, still: string | undefined, reduce: boolean | null) => (reduce && still ? still : src);
 /** next/image won't optimize SVG, and an animated one must reach the browser untouched. */
 const isSvg = (src: string) => src.endsWith(".svg");
+
+/**
+ * Silent looping clip for the hover preview. Muted is set as a property too: React
+ * can miss the attribute, and without it browsers block the autoplay.
+ */
+function PreviewVideo({ src, poster }: { src: string; poster: string }) {
+  return (
+    <video
+      ref={(el) => {
+        if (!el) return;
+        el.muted = true;
+        el.play().catch(() => {});
+      }}
+      src={src}
+      poster={poster}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="auto"
+      aria-hidden
+      className="absolute inset-0 h-full w-full object-cover"
+    />
+  );
+}
 
 /** The item's link, whichever kind it is: gated case, page, external, or none. */
 function ItemLink({
@@ -292,21 +320,25 @@ export default function IndexSection({
                 <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[3px]">
                   <AnimatePresence initial={false}>
                     <motion.div
-                      key={pick(shown.img, shown.still, reduce)}
+                      key={shown.video && !reduce ? shown.video : pick(shown.img, shown.still, reduce)}
                       className="absolute inset-0"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.16 }}
                     >
-                      <Image
-                        src={pick(shown.img, shown.still, reduce)}
-                        alt={shown.alt ?? ""}
-                        fill
-                        unoptimized={isSvg(pick(shown.img, shown.still, reduce))}
-                        sizes="260px"
-                        className="object-cover object-top"
-                      />
+                      {shown.video && !reduce ? (
+                        <PreviewVideo src={shown.video} poster={shown.img} />
+                      ) : (
+                        <Image
+                          src={pick(shown.img, shown.still, reduce)}
+                          alt={shown.alt ?? ""}
+                          fill
+                          unoptimized={isSvg(pick(shown.img, shown.still, reduce))}
+                          sizes="260px"
+                          className="object-cover object-top"
+                        />
+                      )}
                     </motion.div>
                   </AnimatePresence>
                 </div>

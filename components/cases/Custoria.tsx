@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CaseLayout, CaseLead, Section, CaseImage, Hi, NextCase, HowBuilt } from "@/components/CaseStudy";
 import ShareDemo from "@/components/ShareDemo";
+import CaseVideo from "@/components/CaseVideo";
 import CaptureJourney from "@/components/CaptureJourney";
 import VaultProcess from "@/components/VaultProcess";
 import { PhoneShowcase } from "@/components/PhoneFrame";
@@ -36,7 +37,14 @@ export default function Custoria() {
         ]}
       />
 
-      {/* Opens on the product itself, in the first view with the title and stats. */}
+      {/* Opens on the launch film, in the first view with the title and stats. */}
+      <CaseVideo
+        src="/work/cu-launch.mp4"
+        poster="/work/cu-launch-poster.jpg"
+        label="Custoria Vault launch film: a 3D scan of a gold ring captured from every angle, identified, valued, and issued a certificate of ownership record"
+        caption="The 3D scanning launch film"
+      />
+
       <PhoneShowcase
         framed
         layout="fan"

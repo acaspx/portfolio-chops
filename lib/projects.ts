@@ -26,6 +26,8 @@ export const work: IndexItem[] = [
     meta: "~150 users in 90 days",
     href: "/work/custoria",
     img: "/work/cu-preview-v2.jpg",
+    // The launch film (a silent cut) plays in the homepage hover preview.
+    video: "/work/cu-launch-preview.mp4",
     alt: "The latest Custoria iOS app: the 3D Object Scan, an item record, and My Vault",
     desc: "Co-founded and built an AI vault for valuables, designed end to end and shipped to the App Store in Swift.",
     gallery: [
