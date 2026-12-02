@@ -57,18 +57,19 @@ function Lean({ magnet, active, children }: { magnet: ReturnType<typeof useMagne
 }
 
 /**
- * The current page reads bold and a touch larger. A hidden copy in that heaviest
- * style reserves the width, so changing pages never nudges the other items.
+ * Every item is 14px. The current page is bold in ink; the others are medium in
+ * muted and turn ink on hover. A hidden bold copy reserves the width, so changing
+ * pages never nudges the other items.
  */
 function Label({ active, children }: { active: boolean; children: ReactNode }) {
   return (
     <span className="inline-grid text-center leading-5">
-      <span aria-hidden className="invisible col-start-1 row-start-1 text-[15px] font-bold">
+      <span aria-hidden className="invisible col-start-1 row-start-1 text-sm font-bold">
         {children}
       </span>
       <span
-        className={`col-start-1 row-start-1 transition-[font-size,font-weight] duration-200 ease-out ${
-          active ? "text-[15px] font-bold" : "text-sm font-medium"
+        className={`col-start-1 row-start-1 text-sm transition-[font-weight] duration-200 ease-out ${
+          active ? "font-bold text-ink" : "font-medium"
         }`}
       >
         {children}
@@ -153,8 +154,8 @@ export default function BottomNav() {
           >
             {/* iOS-notification corners: 22px on the bar, and the hover fill
                 inset 8px inside it at 14px, so the two curves stay concentric.
-                The current page has no fill of its own: it's just bolder and a
-                touch larger, and every item, current one included, takes the
+                The current page has no fill of its own: it's just bold, and every
+                item, current one included, takes the
                 hover lean and fill. */}
             <div className="relative flex items-center">
 
