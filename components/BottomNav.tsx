@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 import AboutModal from "@/components/AboutModal";
@@ -45,23 +45,42 @@ function useMagnet(disabled: boolean) {
 }
 
 /** An item's moving layer: its padding, the hover fill, and the label. */
-function Lean({ magnet, fill, children }: { magnet: ReturnType<typeof useMagnet>; fill: boolean; children: ReactNode }) {
+function Lean({ magnet, active, children }: { magnet: ReturnType<typeof useMagnet>; active: boolean; children: ReactNode }) {
   return (
     <motion.span
       style={magnet.style}
-      className={`block rounded-[14px] px-4 py-2 transition-colors duration-200 ease-out sm:px-5 ${
-        fill ? "group-hover:bg-ink/[0.045] group-focus-visible:bg-ink/[0.045]" : ""
-      }`}
+      className="block rounded-[14px] px-4 py-2 transition-colors duration-200 ease-out group-hover:bg-ink/[0.045] group-focus-visible:bg-ink/[0.045] sm:px-5"
     >
-      {children}
+      <Label active={active}>{children}</Label>
     </motion.span>
   );
 }
 
 /**
+ * The current page reads bold and a touch larger. A hidden copy in that heaviest
+ * style reserves the width, so changing pages never nudges the other items.
+ */
+function Label({ active, children }: { active: boolean; children: ReactNode }) {
+  return (
+    <span className="inline-grid text-center leading-5">
+      <span aria-hidden className="invisible col-start-1 row-start-1 text-[15px] font-bold">
+        {children}
+      </span>
+      <span
+        className={`col-start-1 row-start-1 transition-[font-size,font-weight] duration-200 ease-out ${
+          active ? "text-[15px] font-bold" : "text-sm font-medium"
+        }`}
+      >
+        {children}
+      </span>
+    </span>
+  );
+}
+
+/**
  * Compact floating bottom nav (prestonb.xyz pattern, this site's tokens):
- * a pill of links with a sliding active indicator, a hairline divider, and an
- * avatar button that opens the profile card upward. Replaces the old top bar
+ * a pill of links (the current one bold), a hairline divider, and an avatar
+ * button that opens the profile card upward. Replaces the old top bar
  * at every breakpoint.
  */
 export default function BottomNav() {
@@ -71,11 +90,6 @@ export default function BottomNav() {
   const [workOpen, setWorkOpen] = useState(false);
   const [cardOpen, setCardOpen] = useState(false);
   const avatarRef = useRef<HTMLButtonElement>(null);
-
-  // Sliding indicator: measured off the active item so it tracks real widths.
-  const listRef = useRef<HTMLDivElement>(null);
-  const itemRefs = useRef<(HTMLElement | null)[]>([]);
-  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
 
   const activeIndex = aboutOpen ? 2 : workOpen || pathname?.startsWith("/work") ? 1 : 0;
 
@@ -89,21 +103,6 @@ export default function BottomNav() {
     setWorkOpen(false);
     setAboutOpen(false);
   }, [pathname]);
-
-  const measure = useCallback(() => {
-    const el = itemRefs.current[activeIndex];
-    const list = listRef.current;
-    if (!el || !list) return;
-    const a = el.getBoundingClientRect();
-    const b = list.getBoundingClientRect();
-    setPill({ left: a.left - b.left, width: a.width });
-  }, [activeIndex]);
-
-  useLayoutEffect(measure, [measure]);
-  useEffect(() => {
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [measure]);
 
   return (
     <>
@@ -152,27 +151,17 @@ export default function BottomNav() {
           <div
             className="relative z-10 flex items-center gap-1 rounded-[22px] bg-paper p-2 backdrop-blur-xl shadow-[0_10px_30px_-10px_rgba(22,20,15,0.28),0_2px_6px_-2px_rgba(22,20,15,0.12),inset_0_1px_0_rgba(255,255,255,0.9),0_0_0_1px_rgba(22,20,15,0.09)]"
           >
-            {/* iOS-notification corners: 22px on the bar, and the highlight
-                inset 8px inside it at 14px, so the two curves stay concentric */}
-            <div ref={listRef} className="relative flex items-center">
-              {pill && (
-                <motion.span
-                  aria-hidden
-                  className="absolute h-10 rounded-[14px] bg-accent/[0.07]"
-                  initial={false}
-                  animate={{ left: pill.left, width: pill.width }}
-                  transition={
-                    reduce
-                      ? { duration: 0 }
-                      : { type: "spring", stiffness: 420, damping: 36 }
-                  }
-                />
-              )}
+            {/* iOS-notification corners: 22px on the bar, and the hover fill
+                inset 8px inside it at 14px, so the two curves stay concentric.
+                The current page has no fill of its own: it's just bolder and a
+                touch larger, and every item, current one included, takes the
+                hover lean and fill. */}
+            <div className="relative flex items-center">
 
               {items.map((it, idx) => {
                 const active = idx === activeIndex;
-                const cls = `group relative z-10 rounded-[14px] text-sm transition-colors duration-150 ${
-                  active ? "font-semibold text-ink" : "font-medium text-muted hover:text-ink"
+                const cls = `group relative z-10 rounded-[14px] transition-colors duration-150 ${
+                  active ? "text-ink" : "text-muted hover:text-ink"
                 }`;
                 const magnet = magnets[idx];
                 if (it.modal) {
@@ -180,9 +169,6 @@ export default function BottomNav() {
                     <button
                       key={it.label}
                       type="button"
-                      ref={(el) => {
-                        itemRefs.current[idx] = el;
-                      }}
                       aria-haspopup="dialog"
                       onClick={() => {
                         setCardOpen(false);
@@ -192,7 +178,7 @@ export default function BottomNav() {
                       className={cls}
                       {...magnet.handlers}
                     >
-                      <Lean magnet={magnet} fill={!active}>
+                      <Lean magnet={magnet} active={active}>
                         {it.label}
                       </Lean>
                     </button>
@@ -202,14 +188,11 @@ export default function BottomNav() {
                   <Link
                     key={it.label}
                     href={it.href!}
-                    ref={(el) => {
-                      itemRefs.current[idx] = el;
-                    }}
                     onClick={() => setCardOpen(false)}
                     className={cls}
                     {...magnet.handlers}
                   >
-                    <Lean magnet={magnet} fill={!active}>
+                    <Lean magnet={magnet} active={active}>
                       {it.label}
                     </Lean>
                   </Link>
