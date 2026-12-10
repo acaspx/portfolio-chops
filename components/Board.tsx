@@ -170,7 +170,7 @@ const Shell = memo(function Shell({ activity }: { activity: Activity | null }) {
         </div>
       </main>
 
-      <p className="hint" id="hint"><b>Hover</b> to peek · <b>Click</b> to open</p>
+      <p className="hint" id="hint"><b>Hover</b> to peek · <b>Click</b> for more</p>
 
       <button className="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu" aria-label="Menu">
         <span className="d4" aria-hidden="true"><i /><i /><i /><i /></span>

@@ -383,10 +383,15 @@ a { color: inherit; text-decoration: none; }
 .proc { padding: 14px 34px 44px; opacity: 0; transform: translateY(14px); transition: opacity .35s var(--out), transform .5s var(--out); }
 .proc-open .proc { opacity: 1; transform: none; transition: opacity .5s var(--out) .2s, transform .7s var(--out) .2s; }
 .plead { padding: 18px 0 26px; } .plead h2 { margin-top: 10px; } .plead p { max-width: 62ch; font-size: 15px; }
-.phow { padding: 22px 0 0; border-top: 1px solid var(--line); } .phow > p:first-of-type { max-width: 62ch; margin-top: 10px; font-size: 15px; color: var(--ink); }
+.phow { padding: 22px 0 0; } .phow > p:first-of-type { max-width: 62ch; margin-top: 10px; font-size: 15px; color: var(--ink); }
 .proc .pflow { margin-top: 16px; font-size: 11px; display: flex; flex-wrap: wrap; gap: 10px; color: var(--ink); max-width: none; } .pflow i { font-style: normal; color: var(--muted); }
 .psteps { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 34px; }
-.psteps > li { padding: 18px 0 22px; border-top: 1px solid var(--line); }
+/* Dotted rules between the areas: round dots, the same mark as the menu and the tile buttons */
+.psteps > li, .phow { background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 38%, transparent) .9px, transparent 1.15px) 0 0 / 7px 2px repeat-x; }
+/* Each area carries a glyph, set the same way as the points in a case study */
+.psteps > li { padding: 20px 0 22px; display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 14px; align-content: start; }
+.psteps > li > * { grid-column: 2; } .psteps > li > .gly { grid-column: 1; grid-row: 1 / 3; width: 22px; height: 22px; margin-top: -3px; fill: var(--ink); transition: transform .5s var(--out); }
+.psteps > li:hover > .gly { transform: scale(1.12) rotate(-6deg); }
 .psteps .pts { margin-top: 6px; } .psteps .pts li:first-child { border-top: 0; }
 .psteps h3 { font-size: 19px; font-weight: 600; letter-spacing: -.02em; line-height: 1.22; margin: 10px 0 0; max-width: 24ch; text-wrap: balance; }
 .psteps p { max-width: 46ch; } .psteps .stats { margin-top: 14px; } .psteps .stats.two .stat b { font-size: 30px; }
