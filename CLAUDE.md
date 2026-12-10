@@ -24,6 +24,7 @@ The whole site is one board of tiles. Tiles peek on hover (CSS) and open into a 
 - `app/board.css` holds every style. Its class names are short and global (`.cell`, `.m`, `.lab`); do not reuse them elsewhere, and do not name a board class after a Tailwind utility (`.grid` once broke the 404 page).
 - Case content is the `cases` array in the engine: one step per picture, each with a kicker, a headline, one line, and either points or numbers. The first step of each case also carries the details list.
 - While the page is idle the work tiles take turns opening (class `.demo`, same look as hover but the other tiles barely dim). Any pointer move, key or scroll hands the board back; it resumes after five quiet seconds. Desktop only, and off under reduced motion.
+- The What's more card has a "My AI process" button. It makes the card taller, shrinks the projects into a strip that stays at the top, and shows the write-up (`PROCESS` in the engine) scrolling beneath. Every claim in `PROCESS` must come from the projects themselves.
 - `/work/<slug>` is the board with that card open. `app/work/[slug]/page.tsx` only supplies metadata and the 404; the engine reads the address, and uses `history.pushState` when a card opens and `history.back()` when it closes.
 - `lib/github.ts` reads the public contributions page once a day. If that fails the tile becomes a plain link. Never hard-code activity data.
 - Images and the film are in `public/board`, referenced by key from the `A` map at the top of the engine.

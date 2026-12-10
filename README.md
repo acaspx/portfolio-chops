@@ -7,6 +7,7 @@ The source for [studioacas.com](https://studioacas.com): the portfolio of Anton 
 - **The whole site is one board.** A small cluster of tiles steps down the page from left to right: a nameplate, four pieces of work, side projects, experience, GitHub, the time in San Francisco, résumé and email. Each tile is quiet at rest, grows out of its place on hover to show more, and opens into a larger card on click.
 - **Case studies live inside their cards.** State Affairs, Custoria, Augmedix and Rocket each open on a headline, one number and a short list of facts. Scrolling moves through the story one picture at a time, and the arrow steps to the next case in the same card. `/work/<slug>` opens the board with that card already open, and back and forward follow along.
 - **A nameplate made of lights.** In dark mode the name is spelled on a wall of small lights drawn on a canvas; in Paper mode it is the tile mosaic.
+- **How I build with AI.** The side-projects card opens into a short write-up of the process: rules in the repo, a contract agents can read, evals as proof, and checks in a real browser.
 - **Small working pieces:** the Custoria 3D-scan film, a drag-to-spin 3D Golden Gate Bridge in the San Francisco tile with lights that come on after dark there, a live year of GitHub activity, a slow carousel of side projects, and a menu that lists every card.
 
 Every animation respects `prefers-reduced-motion`.

@@ -352,6 +352,40 @@ a { color: inherit; text-decoration: none; }
 .pcard img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px; display: block; } .pcard img.ps { object-fit: contain; background: #141418; }
 .pcard div { padding: 12px 9px 9px; } .pcard h3 { font-size: 15px; font-weight: 600; letter-spacing: -.01em; } .pcard p { font-size: 12.5px; margin-top: 3px; }
 .pcard .k { display: block; margin-top: 10px; color: var(--ink); }
+
+/* What's more, and the AI process beneath it. Opening the process makes the card taller,
+   shrinks the projects into a strip that sticks to the top, and lets the write-up scroll under it. */
+.morev { min-height: 100%; }
+.mtop { position: sticky; top: 0; z-index: 2; display: flex; flex-direction: column; padding: 34px 34px 16px; background: var(--tile); transition: padding .55s var(--out); }
+.mtop::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 22px; background: linear-gradient(var(--tile), transparent); pointer-events: none; opacity: 0; transition: opacity .4s var(--out); }
+.mtop h2 { transition: font-size .55s var(--out), margin .55s var(--out); }
+.morev .cards { flex: none; grid-template-columns: repeat(3, minmax(0, 1fr)); transition: margin .55s var(--out); }
+.morev .pcard img { aspect-ratio: auto; height: 196px; transition: height .55s var(--out); }
+.morev .pcard p { max-height: 60px; overflow: hidden; transition: max-height .45s var(--out), opacity .3s var(--out), margin .45s var(--out); }
+.morev .pcard div, .morev .pcard .k { transition: padding .45s var(--out), margin .45s var(--out); }
+.procbtn { margin-top: 12px; height: 46px; padding: 0 18px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line); display: flex; align-items: center; justify-content: space-between; font-size: 11px;
+           transition: background-color .3s var(--out), color .3s var(--out), transform .16s var(--out), margin .55s var(--out); }
+.procbtn:hover { background: var(--pill); color: var(--pill-ink); } .procbtn:active { transform: scale(.985); }
+.procbtn b { font-weight: 400; transition: transform .5s var(--out); }
+.proc-open .mtop { padding: 22px 34px 14px; } .proc-open .mtop::after { opacity: 1; }
+.proc-open .mtop h2 { font-size: 16px; margin: 6px 0 0; }
+.proc-open .morev .cards { margin-top: 12px; }
+.proc-open .morev .pcard img { height: 64px; }
+.proc-open .morev .pcard p { max-height: 0; opacity: 0; margin-top: 0; }
+.proc-open .morev .pcard div { padding: 8px 9px 6px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 8px; }
+.proc-open .morev .pcard h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.proc-open .morev .pcard p { grid-column: 1 / -1; grid-row: 2; } .proc-open .morev .pcard .k { grid-column: 2; grid-row: 1; margin-top: 0; white-space: nowrap; }
+.proc-open .procbtn b { transform: rotate(180deg); }
+.proc { padding: 14px 34px 44px; opacity: 0; transform: translateY(14px); transition: opacity .35s var(--out), transform .5s var(--out); }
+.proc-open .proc { opacity: 1; transform: none; transition: opacity .5s var(--out) .2s, transform .7s var(--out) .2s; }
+.plead { padding: 18px 0 26px; } .plead h2 { margin-top: 0; } .plead p { max-width: 62ch; font-size: 15px; }
+.psteps { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 34px; }
+.psteps li { padding: 20px 0 24px; border-top: 1px solid var(--line); }
+.psteps h3 { font-size: 19px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; margin: 10px 0 8px; }
+.psteps p { max-width: 46ch; } .psteps .stats { margin-top: 18px; } .psteps .stats.two .stat b { font-size: 30px; }
+.psteps .out { margin-top: 14px; font-size: 13px; color: var(--ink); } .psteps .out .k { display: block; margin-bottom: 4px; }
+.proc .pflow { margin-top: 8px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11px; display: flex; flex-wrap: wrap; gap: 10px; color: var(--ink); max-width: none; }
+.pflow i { font-style: normal; color: var(--muted); }
 .roles { margin-top: 22px; list-style: none; }
 .roles li { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: center; padding: 11px 6px; border-top: 1px solid var(--line); font-size: 14px; border-radius: 4px; transition: padding .4s var(--out), background-color .25s var(--out); }
 .roles li:hover { padding-left: 14px; background: var(--tile-2); }
@@ -376,7 +410,10 @@ a { color: inherit; text-decoration: none; }
   .story { grid-template-columns: 1fr; } .pane { height: 232px; z-index: 3; box-shadow: 0 0 0 9px var(--tile); } .inner.snap { scroll-padding-top: 248px; }
   .seg { min-height: calc(var(--sh) - 248px); padding: 16px 20px 92px; } .meta { margin-top: 18px; padding-top: 14px; gap: 6px 14px; font-size: 12.5px; } .stats { margin-top: 20px; } .hud { width: 100%; padding: 36px 20px 16px; } .sheet h2 { font-size: 23px; }
   .pull p { font-size: 24px; } .stats.two .stat b { font-size: 30px; } .stat b { font-size: 38px; }
-  .cards { grid-template-columns: 1fr; } .pad { padding: 20px; } .hint { display: none; } .tgl { right: 14px; bottom: 14px; }
+  .cards { grid-template-columns: 1fr; } .pad { padding: 20px; }
+  .mtop { padding: 20px 20px 14px; } .proc-open .mtop { padding: 16px 20px 12px; } .morev .pcard img { height: 150px; }
+  .morev .cards { grid-template-columns: minmax(0, 1fr); } .proc-open .morev .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .proc-open .morev .pcard img { height: 48px; } .proc-open .morev .pcard .k { display: none; } .proc-open .morev .pcard h3 { font-size: 12px; }
+  .proc { padding: 10px 20px 40px; } .psteps { grid-template-columns: 1fr; } .hint { display: none; } .tgl { right: 14px; bottom: 14px; }
   [data-theme="paper"] .name { --ph: calc((100vw - 24px) / 4); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation: none !important; } }
