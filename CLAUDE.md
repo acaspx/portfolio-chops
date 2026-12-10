@@ -6,7 +6,7 @@ Career goal: Senior/Staff Design Engineer and AI product design roles now; desig
 ## Repo
 
 Remote: `github.com/acaspx/portfolio-chops`, the only repo for the portfolio code. Do NOT push portfolio code to `acaspx/CLabs`.
-Anton runs git himself: hand him the commands. Bump the version with `npm version patch --no-git-tag-version`. Never run `npm audit fix --force`.
+Anton runs git himself: hand him the commands. Bump the version with `npm version patch --no-git-tag-version`. Never run `npm audit fix --force`. `package.json` has an override that makes Next use the project's patched `postcss` instead of its own pinned copy; remove the override when moving to Next 16.
 
 ## Stack
 
