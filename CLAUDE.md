@@ -32,10 +32,10 @@ The whole site is one board of tiles. Tiles peek on hover (CSS) and open into a 
 ## Content rules (credibility)
 
 1. **Canonical facts only.** Never invent metrics, dates or titles; never reuse a metric across companies; never extend a date range. Dates are years only (e.g. "2023 – 2024").
-   - Custoria Labs (co-founder, Founding Design Engineer): 2025 – Present. 2× more accurate records, ~90% less loss-and-risk exposure, ~150 users in 90 days.
-   - State Affairs: 2026 (role ended Oct 2026). First enterprise contracts (Walmart, DoorDash, trade associations); $70M Series C.
-   - Augmedix: 2023 – 2024. +65% engagement in a year; 1→4 products; agentic AI shipped in 4 months; $139M acquisition by Commure (2024).
-   - Rocket: 2022 – 2023. −75% client onboarding time, +22% routing to lending bankers, 94% routing accuracy.
+   - Custoria Labs (co-founder, Founding Design Engineer): 2025 – Present. 2× more accurate records, ~90% less loss-and-risk exposure, ~150 users in 90 days. iOS, B2C. Tools: Swift, SwiftUI, Xcode, GitHub CI/CD, Figma, Claude, Codex.
+   - State Affairs: 2026 (role ended Oct 2026). First enterprise contracts (Walmart, DoorDash, trade associations); $70M Series C. Web and mobile, B2B.
+   - Augmedix: 2023 – 2024. +65% engagement in a year; 1→4 products; agentic AI shipped in 4 months; $139M acquisition by Commure (2024). Web and iPhone, B2B.
+   - Rocket: 2022 – 2023. −75% client onboarding time, +22% routing to lending bankers, 94% routing accuracy, +40% engagement, ~38% onboarding drop-off before Liv. Web and mobile, B2B.
 2. Confirm client names are cleared before they go live. No model-stack disclosure at employers (Custoria is Anton's own company).
 3. Voice: first person, active, plain, concise. No em dashes in prose. Cut slogans and "X, not Y" endings; captions label, they don't repeat the paragraph.
 
