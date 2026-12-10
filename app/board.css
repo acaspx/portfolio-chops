@@ -71,11 +71,12 @@ a { color: inherit; text-decoration: none; }
 
 @media (hover: hover) and (min-width: 861px) {
   .cell:hover .lit::before { opacity: 1; }
-  .cell.grow:is(:hover, .peeked) { z-index: 20; }
-  .cell.grow:is(:hover, .peeked) .m { width: var(--hw, 100%); height: var(--hh, 100%); transition-duration: .5s; transition-delay: .06s;
+  .cell.grow:is(:hover, .peeked, .demo) { z-index: 20; }
+  .cell.grow:is(:hover, .peeked, .demo) .m { width: var(--hw, 100%); height: var(--hh, 100%); transition-duration: .5s; transition-delay: .06s;
                         box-shadow: 0 28px 70px -18px rgba(0,0,0,.75), 0 0 0 1px var(--line); }
-  .cell.grow:is(:hover, .peeked) .peek { opacity: 1; transition: opacity .45s var(--out) .16s; }
+  .cell.grow:is(:hover, .peeked, .demo) .peek { opacity: 1; transition: opacity .45s var(--out) .16s; }
   .board:has(.cell.grow:is(:hover, .peeked)) .cell:not(:hover, .peeked) { opacity: .3; }
+  .board:has(.cell.demo) .cell:not(.demo, :hover) { opacity: .68; }                        /* a tile opening by itself only nudges the others back */
 }
 
 /* ---------- Work tiles: gradient at rest, product on hover ---------- */
@@ -95,8 +96,8 @@ a { color: inherit; text-decoration: none; }
               transform: scale(.6) rotate(-45deg); transition: transform .5s var(--out) .12s; }
 .work .frame { transform: translateY(18px) scale(.96); transition: transform .7s var(--out) .08s; }
 @media (hover: hover) and (min-width: 861px) {
-  .work:hover .plus { opacity: 0; transform: rotate(90deg) scale(.5); }
-  .work:hover .more, .work:hover .open, .work:hover .frame { transform: none; }
+  .work:is(:hover, .demo) .plus { opacity: 0; transform: rotate(90deg) scale(.5); }
+  .work:is(:hover, .demo) :is(.more, .open, .frame) { transform: none; }
 }
 /* iPhone: a thin titanium rail, a thin black bezel, the island and the side buttons. Everything scales with the phone's width. */
 .phone { position: absolute; left: 50%; top: 46px; width: 132px; margin-left: -66px; aspect-ratio: 71.5 / 149.6; container-type: inline-size; }
