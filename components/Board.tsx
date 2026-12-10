@@ -150,14 +150,7 @@ const Shell = memo(function Shell({ activity }: { activity: Activity | null }) {
           </div>
 
           <div className="cell email" style={at([6, 13, 8, 16])}>
-            <a
-              className="m"
-              id="mail"
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=ac.design.px%40gmail.com"
-              target="_blank"
-              rel="noopener"
-              aria-label="Email Anton: opens a new message in Gmail"
-            >
+            <a className="m" id="mail" href="mailto:ac.design.px@gmail.com" aria-label="Email Anton">
               <span className="roll a"><span>Email me</span></span>
             </a>
           </div>
