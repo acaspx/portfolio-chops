@@ -1,0 +1,303 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #16140f;
+  --color-paper: #ffffff; /* the page and the floating nav: plain white */
+  --color-muted: #76716a;
+  --color-line: #e3dfd7;
+  --color-accent: #1e2a44;
+  --color-violet: #8b5cf6;
+  /* State Affairs sage, sampled from the product screenshots (#4a6b5c) and
+     lifted slightly so it reads as an accent in line art. */
+  --color-sage: #4a7a62;
+  --color-cta: #3548a0;
+  --font-sans: var(--font-geist), -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Corner-radius scale: tightened a step for a more architectural feel, with
+     a consistent nesting ratio (container > nested > control). rounded-full
+     stays full for pills/circles. */
+  --radius-md: 0.3125rem; /* 5px  - chips, small controls */
+  --radius-lg: 0.5rem;    /* 8px  - nested elements, image borders */
+  --radius-xl: 0.625rem;  /* 10px - panels */
+  --radius-2xl: 0.75rem;  /* 12px - cards (was 16px) */
+  --radius-3xl: 1rem;     /* 16px - large surfaces (was 24px) */
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-paper);
+}
+
+/* Reduced motion: kill transforms/animations site-wide */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Underline-on-hover link treatment */
+.link-line {
+  position: relative;
+  text-decoration: none;
+}
+.link-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-line:hover::after,
+.link-line:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* While the asterisk cursor is active, hide the native one everywhere */
+html.asterisk-cursor,
+html.asterisk-cursor * {
+  cursor: none !important;
+}
+
+/* Social icons: a fanned deck (LinkedIn on top) that fans into a row on hover.
+   Touch devices (no hover) get a plain spaced row so every icon is reachable. */
+.social-stack > li {
+  position: relative;
+  transition:
+    margin 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+.social-stack > li:not(:last-child) {
+  margin-right: 0.4rem; /* default: spaced row (touch) */
+}
+@media (hover: hover) {
+  /* Idle: fully collapsed, only the front icon visible - one clean mark that
+     blooms into the full row on hover (no half-clipped icons peeking out). */
+  .social-stack > li:not(:last-child) {
+    margin-right: -2.25rem;
+  }
+  .social-stack > li:last-child {
+    z-index: 3;
+  }
+  .social-stack > li:nth-last-child(2) {
+    z-index: 2;
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  .social-stack > li:nth-last-child(3) {
+    z-index: 1;
+    transform: scale(0.75);
+    opacity: 0;
+  }
+  .social-stack:hover > li {
+    transform: none;
+    opacity: 1;
+  }
+  .social-stack:hover > li:not(:last-child) {
+    margin-right: 0.4rem; /* fanned-out row */
+  }
+}
+
+/* Pixel-heart LEDs: dim red when off, a bright trail sweeps through (staggered
+   per-cell animation-delay sets the path). Off = light red, on = bright + glow. */
+@keyframes led-trail {
+  0% {
+    background-color: #ff4f43;
+    box-shadow: 0 0 8px 1px rgba(255, 79, 67, 0.6);
+  }
+  10% {
+    background-color: #e2403a;
+    box-shadow: 0 0 4px 0 rgba(226, 64, 58, 0.4);
+  }
+  20%,
+  100% {
+    background-color: #f1c8c4;
+    box-shadow: 0 0 0 0 rgba(226, 64, 58, 0);
+  }
+}
+.led-trail {
+  animation: led-trail 4s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .led-trail {
+    animation: none;
+  }
+}
+
+/* Landing backdrop: plain white, matching the rest of the site */
+.bg-landing {
+  background: var(--color-paper);
+}
+
+/* Subtle embossed/raised edge for cards and buttons. Restrained on purpose:
+   a crisp top highlight + faint bottom shade + hairline ring (the "outline"). */
+.emboss {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(22, 20, 15, 0.04),
+    0 1px 2px rgba(22, 20, 15, 0.05),
+    0 0 0 1px rgba(22, 20, 15, 0.06);
+}
+.emboss-hover {
+  transition: box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.emboss-hover:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(22, 20, 15, 0.05),
+    0 4px 12px rgba(22, 20, 15, 0.08),
+    0 0 0 1px rgba(36, 71, 255, 0.18);
+}
+/* Same outline as the card hover, held persistently (e.g., a selected tab). */
+.emboss-active {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(22, 20, 15, 0.05),
+    0 4px 12px rgba(22, 20, 15, 0.08),
+    0 0 0 1px rgba(36, 71, 255, 0.18);
+}
+/* Embossed pill for the dark CTA buttons: top inner highlight, bottom inner
+   shade, soft drop — reads as a raised, pressable surface. */
+.emboss-cta {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.22),
+    0 1px 3px rgba(22, 20, 15, 0.2);
+}
+
+/* Tag chips: soft accent tint + a fine metallic grain (sharper corners set inline). */
+.chip-soft {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-accent) 14%, transparent),
+    color-mix(in srgb, var(--color-accent) 5%, transparent) 55%,
+    transparent
+  );
+}
+.chip-soft::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.1;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* Main primary CTAs: full brushed-metal accent fill + grain, white text. */
+.cta-metal {
+  position: relative;
+  overflow: hidden;
+  color: #f2f8f9;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 72%, #000);
+  background: linear-gradient(
+    140deg,
+    color-mix(in srgb, var(--color-accent) 75%, #ffffff) 0%,
+    var(--color-accent) 46%,
+    color-mix(in srgb, var(--color-accent) 68%, #000) 100%
+  );
+}
+.cta-metal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.2;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* Checker accent strip (ShareDemo watermark) — colored via `color` on the element */
+.checker {
+  background-image: repeating-conic-gradient(
+    currentColor 0% 25%,
+    transparent 0% 50%
+  );
+  background-size: 24px 24px;
+  opacity: 0.45;
+}
+
+/* Company marquee */
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee-scroll 30s linear infinite;
+}
+
+/* Case-study image canvas: a dark, subtly grainy mat the screenshot floats on,
+   tinted per case via --case-canvas (set on the CaseLayout root). The light UI
+   screenshot on a dark textured field reads with strong contrast. */
+.case-canvas {
+  position: relative;
+  background: var(
+    --case-canvas,
+    radial-gradient(120% 120% at 18% 0%, #26324f, #16203a 55%, #0f1626)
+  );
+}
+.case-canvas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.68' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* Softer, light gradient mat for phone showcases, tinted per case via
+   --phone-canvas. A faint grain keeps it from looking flat. */
+.phone-canvas {
+  position: relative;
+  background: var(
+    --phone-canvas,
+    linear-gradient(135deg, #eef1f7, #e9eef6 55%, #efedf5)
+  );
+}
+.phone-canvas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}

@@ -7,30 +7,5 @@ out
 next-env.d.ts
 source-images
 
-# Off-the-clock: keep only the normalized 1-4.jpg, ignore camera originals (HEIC, big JPGs)
-/public/enjoy/*/*
-!/public/enjoy/*/1.jpg
-!/public/enjoy/*/2.jpg
-!/public/enjoy/*/3.jpg
-!/public/enjoy/*/4.jpg
-
-# Raw drop with spaces in the name; the optimized rk-system.png is committed instead
-/public/work/Rocket system design.png
-
-# Heavy source PNGs for case canvases; the optimized .jpg versions are committed
-/public/textures/*.png
-
-# Raw drop with a colon in the name; rk-parity.png is committed instead
-/public/work/rk-chat:web parity.png
-public/work/rk-personalization-dashboard.pdf
-public/work/rk - mobile parity-onboarding.png
-public/work/Augmedix pilot test.png
-public/work/augmedix acquisition.png
-public/work/cu2-vaultanalysis.png
-public/work/cu2-metadata.jpg
-public/work/cu2-scandata.jpg
-components/CustoriaBento.tsx
-
-# mosaic generator previews
-scripts/out/
-__pycache__/
+# build artifact
+tsconfig.tsbuildinfo

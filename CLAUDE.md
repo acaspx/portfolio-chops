@@ -30,7 +30,7 @@ The whole site is one board of tiles. Tiles peek on hover (CSS) and open into a 
 - `/work/<slug>` is the board with that card open. `app/work/[slug]/page.tsx` only supplies metadata and the 404; the engine reads the address, and uses `history.pushState` when a card opens and `history.back()` when it closes.
 - `lib/github.ts` reads the public contributions page once a day. If that fails the tile becomes a plain link. Never hard-code activity data.
 - Images and the film are in `public/board`, referenced by key from the `A` map at the top of the engine.
-- The earlier index-style site (`components/cases/*`, `CaseSheet`, `BottomNav`, etc.) is no longer rendered. Nothing imports it; treat it as reference for the case-study content until it is removed.
+- The earlier index-style site is kept in `archive/v3-index`, a runnable copy of the `v3-index` tag with its own `package.json` and images. It is a record for reference and screen recording: do not edit it, import from it, or let the build see it (`tsconfig.json` excludes it, `app/globals.css` has `@source not`, `.vercelignore` keeps it out of deploys). `archive/README.md` lists the commit for each earlier stage of the site.
 - To add a case: add its tile to `WORK` in `Board.tsx`, its entry to `cases` in the engine (with a `slug`), a gradient class in `board.css`, its images to `public/board` and the `A` map, and its slug to `lib/board/meta.ts` and `app/sitemap.ts`.
 
 ## Content rules (credibility)
@@ -54,4 +54,4 @@ The whole site is one board of tiles. Tiles peek on hover (CSS) and open into a 
 
 ## Verifying
 
-Run the type check and a production build. For visual checks, render the site in a headless browser at 1440×900 and 390×844 and look at: the board at rest, each tile's hover, a case card (first view, scrolling a step, next case, close), a direct `/work/<slug>` link, the menu, Paper mode, and a missing URL for the 404.
+Run the type check and a production build. Everything in `app/`, `components/` and `lib/` is live code: if a file stops being imported, delete it rather than leaving it beside the board. For visual checks, render the site in a headless browser at 1440×900 and 390×844 and look at: the board at rest, each tile's hover, a case card (first view, scrolling a step, next case, close), a direct `/work/<slug>` link, the menu, Paper mode, and a missing URL for the 404.

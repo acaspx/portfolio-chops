@@ -45,10 +45,13 @@ lib/
   board/meta.ts              Page titles and descriptions for /work/<slug>
   github.ts                  Reads a year of GitHub activity, refreshed daily; falls back to a plain link
 public/board/                Images and the film used by the board
+archive/
+  README.md                  How to run earlier versions, and the commit for each stage of the year
+  v3-index/                  The previous index-style site, complete and runnable on its own
 ```
 
-The earlier index-style site (floating nav, long-form case studies and their components) is still in `components/` and `lib/` but is no longer rendered. It is kept for now as a reference for the case-study content.
+`archive/` is a record. It is not built, type-checked or deployed with the site.
 
 ## Credits
 
-The idea of a personal site as a grid of live widgets owes a debt to [dousanmiao.com](https://dousanmiao.com). In the earlier site, the fluid hover highlight and motion tokens were adapted from [Fluid Functionalism](https://www.fluidfunctionalism.com) by @micka_design.
+The idea of a personal site as a grid of live widgets owes a debt to [dousanmiao.com](https://dousanmiao.com). In the earlier site (`archive/v3-index`), the fluid hover highlight and motion tokens were adapted from [Fluid Functionalism](https://www.fluidfunctionalism.com) by @micka_design.

@@ -4,7 +4,6 @@ import MaskReveal from "@/components/MaskReveal";
 import FadeImage from "@/components/FadeImage";
 import AppStoreBadge from "@/components/AppStoreBadge";
 import CaseLink from "@/components/CaseLink";
-import { ToolIcons, type ToolName } from "@/components/ToolIcons";
 import type { CSSProperties, ReactNode } from "react";
 
 /** Per-case dark, tinted canvas gradients for in-body case images. */
@@ -317,17 +316,16 @@ export function HowBuilt({
   clip,
 }: {
   built: ReactNode;
-  /** Tools, shown as app icons. */
-  stack?: ToolName[];
+  stack?: string[];
   clip?: { src: string; poster: string; label: string };
 }) {
   const rows: { k: string; v: ReactNode }[] = [
     { k: "I built", v: built },
-    ...(stack?.length ? [{ k: "Stack", v: <ToolIcons tools={stack} /> }] : []),
+    ...(stack?.length ? [{ k: "Stack", v: stack.join(" · ") }] : []),
   ];
   return (
     <Reveal>
-      <section aria-label="How it's built" className="my-8 max-w-[44rem] rounded-xl bg-ink/[0.02] p-5 sm:p-6">
+      <section aria-label="How it's built" className="my-8 max-w-[44rem] rounded-xl border border-line bg-ink/[0.02] p-5 sm:p-6">
         <p className="font-mono text-[11px] uppercase tracking-widest text-accent">How it&apos;s built</p>
         <dl className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-[6rem_minmax(0,1fr)]">
           {rows.map((r) => (
