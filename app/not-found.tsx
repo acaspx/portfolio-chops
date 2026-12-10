@@ -2,7 +2,8 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="mx-auto grid max-w-5xl place-items-center px-6 py-40 text-center">
+    // The board sits in the root layout, so a missing page covers it instead of sharing the screen.
+    <div className="fixed inset-0 z-[100] grid place-items-center bg-paper px-6 text-center text-ink">
       <div>
         <p className="font-mono text-xs uppercase tracking-widest text-muted">404</p>
         <h1 className="mt-4 font-serif text-4xl sm:text-5xl font-medium tracking-tight">

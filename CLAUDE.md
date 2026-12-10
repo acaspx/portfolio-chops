@@ -10,22 +10,24 @@ Anton runs git himself: hand him the commands. Bump the version with `npm versio
 
 ## Stack
 
-Next.js 15 (App Router) · React 19 · Tailwind CSS 4 (`@theme` tokens in `app/globals.css`) · Motion (`motion/react`) · TypeScript strict.
+Next.js 15 (App Router) · React 19 · TypeScript strict · plain CSS for the board (`app/board.css`) · Tailwind CSS 4 for the 404 page and tokens (`app/globals.css`) · three.js (pinned to 0.149.0; the bridge's lighting depends on it).
 
 - `npm run dev` / `npm run build`. The production build must always pass.
-- Fonts: Geist + Geist Mono via `next/font/google` (needs network at build), Fraunces via @fontsource; Special Elite (Manifesto) and Allura (About). The Michelangelus font must never be served.
+- Fonts: Geist + Geist Mono via `next/font/google` (needs network at build), Fraunces via @fontsource. The Michelangelus font must never be served.
 
-## How the case studies work
+## How the site works
 
-Case studies only ever open in a sheet over the homepage, never as a full page.
+The whole site is one board of tiles. Tiles peek on hover (CSS) and open into a sheet on click.
 
-- `components/cases/<Case>.tsx` holds each case's content and metadata; `components/cases/index.ts` maps slug to content.
-- `app/layout.tsx` wraps the `@modal` slot in `components/CaseSheet.tsx`, which stays mounted for the whole visit and is open whenever the URL is `/work/<slug>`.
-- Clicked from the site: `app/@modal/(.)work/[slug]` (intercepting route) fills the sheet and the homepage keeps its scroll.
-- Direct link or refresh: `app/work/[slug]/page.tsx` renders the homepage and `app/@modal/work/[slug]` fills the sheet. The two routes must keep the same `[slug]` shape for the slot to match.
-- Links between cases use `CaseLink`, which asks the sheet to swap content in place (history is replaced, so closing returns home).
-- Homepage links to cases record their origin (`lib/case-origin.ts`) so the sheet grows from the clicked row.
-- To add a case: add the content file, register it in `components/cases/index.ts`, add its row in `lib/projects.ts`, and its entry in the `NextCase` map in `CaseStudy.tsx`.
+- `components/Board.tsx` is the markup, rendered on the server from the root layout. It lives in the layout so it never remounts.
+- `lib/board/engine.js` is the behaviour, mounted once from `Board`. It is plain DOM code: the sheet (it grows from the clicked tile), the scrolling case stories, the menu, the LED nameplate, the film, the carousel and the 3D bridge. three.js is imported only when the SF tile is about to be used.
+- `app/board.css` holds every style. Its class names are short and global (`.cell`, `.m`, `.lab`); do not reuse them elsewhere, and do not name a board class after a Tailwind utility (`.grid` once broke the 404 page).
+- Case content is the `cases` array in the engine: one step per picture, each with a kicker, a headline, one line, and either points or numbers. The first step of each case also carries the details list.
+- `/work/<slug>` is the board with that card open. `app/work/[slug]/page.tsx` only supplies metadata and the 404; the engine reads the address, and uses `history.pushState` when a card opens and `history.back()` when it closes.
+- `lib/github.ts` reads the public contributions page once a day. If that fails the tile becomes a plain link. Never hard-code activity data.
+- Images and the film are in `public/board`, referenced by key from the `A` map at the top of the engine.
+- The earlier index-style site (`components/cases/*`, `CaseSheet`, `BottomNav`, etc.) is no longer rendered. Nothing imports it; treat it as reference for the case-study content until it is removed.
+- To add a case: add its tile to `WORK` in `Board.tsx`, its entry to `cases` in the engine (with a `slug`), a gradient class in `board.css`, its images to `public/board` and the `A` map, and its slug to `lib/board/meta.ts` and `app/sitemap.ts`.
 
 ## Content rules (credibility)
 
@@ -39,12 +41,12 @@ Case studies only ever open in a sheet over the homepage, never as a full page.
 
 ## Visual and motion rules
 
-- Few, precise moves; Emil Kowalski's rules: ease-out curves, scale from ~0.96 (never 0), exits faster than entrances, transform and opacity only.
-- Springs and tokens live in `lib/springs.ts`; shared hover in `hooks/use-fluid-hover.ts`.
+- Few, precise moves: ease-out curves, scale from ~0.96 (never 0), exits faster than entrances. Transform and opacity only, with one exception: a tile's hover growth animates width and height on a contained, absolutely positioned element so its contents can reflow.
 - Every animation respects `prefers-reduced-motion`. Keep focus states and semantic HTML.
-- Phone captures go in `PhoneFrame` (`PhoneChrome`, dark or silver finish; 9:19.5 screens). Crop any capture with baked margins or shadows to the screen first.
-- Images in `public/work`; exports go to `source-images/` (gitignored).
+- Small muted labels must keep at least 4.5:1 contrast against their tile in both themes.
+- Phone captures go in the `.phone > .rail > .screen` frame (titanium rail, thin bezel, island). Crop any capture with baked margins or shadows to the screen first.
+- Board images go in `public/board`; exports go to `source-images/` (gitignored).
 
 ## Verifying
 
-Run the type check and a production build. For visual checks, render pages in a headless browser at 1440×900 and 390×844 and look at the case first view, the sheet open/close, and the homepage hover.
+Run the type check and a production build. For visual checks, render the site in a headless browser at 1440×900 and 390×844 and look at: the board at rest, each tile's hover, a case card (first view, scrolling a step, next case, close), a direct `/work/<slug>` link, the menu, Paper mode, and a missing URL for the 404.

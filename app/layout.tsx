@@ -2,15 +2,13 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "@fontsource-variable/fraunces/full.css";
 import "./globals.css";
-import BottomNav from "@/components/BottomNav";
-import Footer from "@/components/Footer";
-import CustomCursor from "@/components/CustomCursor";
-import CaseGateOverlay from "@/components/CaseGateOverlay";
-import CaseSheet from "@/components/CaseSheet";
+import "./board.css";
+import Board from "@/components/Board";
+import { getActivity } from "@/lib/github";
 
-// Geist and Geist Mono were drawn as a pair, so body text and the mono labels
-// (section heads, outcomes column, links, footer) share proportions and stroke
-// weight. next/font self-hosts both at build time; no runtime Google request.
+// Geist and Geist Mono were drawn as a pair, so the headlines and the mono labels
+// share proportions and stroke weight. next/font self-hosts both at build time;
+// no runtime Google request.
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
@@ -27,30 +25,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-  modal,
-}: Readonly<{ children: React.ReactNode; modal: React.ReactNode }>) {
+/**
+ * The board is the whole site, so it lives here and never remounts. The pages under
+ * it (/ and /work/<slug>) render nothing of their own: the address only decides
+ * which card is open, and the board's engine reads that from the URL.
+ */
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const activity = await getActivity();
   return (
     <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
-      <body className="min-h-screen flex flex-col">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:text-paper focus:px-4 focus:py-2 focus:rounded"
-        >
-          Skip to content
-        </a>
-        <CustomCursor />
-        <CaseGateOverlay />
-        <BottomNav />
-        {/* The nav floats at the bottom now, so the page starts at the top edge. */}
-        <main id="main" className="flex-1 pt-8 sm:pt-10">
-          {children}
-        </main>
-        <Footer />
-        {/* Case studies only ever open here: a sheet over the homepage. The @modal
-            slot holds the case; the sheet stays mounted while cases change. */}
-        <CaseSheet>{modal}</CaseSheet>
+      <body data-theme="dark">
+        <Board activity={activity} />
+        {children}
       </body>
     </html>
   );

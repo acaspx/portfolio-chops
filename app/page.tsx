@@ -1,76 +1,7 @@
-import MosaicName from "@/components/MosaicName";
-import Manifesto from "@/components/Manifesto";
-import HeroLede from "@/components/HeroLede";
-import IndexSection, { type IndexItem } from "@/components/IndexSection";
-import { work, more } from "@/lib/projects";
-import AsteriskMark from "@/components/AsteriskMark";
-
 /**
- * Index-format landing (yangjames.com pattern): one narrow centred column,
- * the mosaic nameplate at the top, then quiet sections of label-left /
- * meta-right rows. The floating nav stays anchored at the bottom centre.
- *
- * The one real adaptation: the right column carries the OUTCOME, not a date.
- * A list of dates reads as a resume; a list of outcomes reads as a record.
- * Case study pages are untouched and still carry the depth.
+ * The homepage. The board itself is rendered by the root layout (components/Board.tsx),
+ * so there is nothing to add here.
  */
-
-
-const experience: IndexItem[] = [
-  { label: "Custoria Labs · Founding Design Engineer", meta: "2025 –", logos: ["custoria"] },
-  { label: "State Affairs · Sr. Interaction Designer", meta: "2026", logos: ["state-affairs"] },
-  { label: "Augmedix · Product Designer, AI & Growth", meta: "2023 – 24", logos: ["augmedix"] },
-  { label: "Rocket · Conversational AI Designer", meta: "2022 – 23", logos: ["rocket"] },
-  { label: "Anti-Defamation League · Product Designer", meta: "2021 – 22", logos: ["adl"] },
-  { label: "Intuit & Electronic Arts · Product Designer", meta: "2019 – 20", logos: ["intuit", "ea"] },
-];
-
-
-const links = [
-  { label: "email", href: "mailto:ac.design.px@gmail.com" },
-  { label: "github", href: "https://github.com/acaspx" },
-  { label: "linkedin", href: "https://www.linkedin.com/in/antoncastroe/" },
-];
-
 export default function Home() {
-  return (
-    <>
-      <div aria-hidden className="bg-landing pointer-events-none fixed inset-0 -z-10" />
-
-      <div className="mx-auto w-full max-w-[35rem] px-5 pb-44 pt-12 sm:pt-16">
-        {/* clicking the nameplate opens the manifesto card */}
-        <Manifesto>
-          <MosaicName />
-        </Manifesto>
-
-        <p className="mt-5 text-[15px] text-muted">Design Engineer at Custoria Labs</p>
-        <HeroLede leadClassName="mt-4 text-[15px] leading-relaxed text-balance" />
-
-        <ul className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[12px] text-muted">
-          {links.map((l, i) => (
-            // The asterisk rides with the link after it, so a wrapped line
-            // never starts or ends on a stray separator.
-            <li key={l.label} className="flex items-center gap-3">
-              {i > 0 && <AsteriskMark dense={false} className="h-[7px] w-[7px] text-accent" />}
-              <a
-                href={l.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-line transition-colors hover:text-ink"
-              >
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        {/* On phones Work and What's more become image showcases, so the
-            text-only Experience list moves to the end instead of splitting them. */}
-        <div className="mt-14 flex flex-col">
-          <IndexSection title="Work" items={work} />
-          <IndexSection title="What's more?" items={more} />
-          <IndexSection title="Experience" items={experience} />        </div>
-      </div>
-    </>
-  );
+  return null;
 }

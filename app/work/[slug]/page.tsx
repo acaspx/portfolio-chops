@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Home from "@/app/page";
-import { CASES, CASE_SLUGS } from "@/components/cases";
+import { CASE_META, CASE_SLUGS } from "@/lib/board/meta";
 
 /**
- * A direct visit or refresh of /work/<slug>. Case studies only ever open in the
- * sheet over the homepage, so this renders the homepage, and the case itself renders
- * into the sheet from the matching @modal route (app/@modal/work/[slug]). The two
- * routes have to share the same shape ([slug]) for the slot to match.
+ * /work/<slug> is the board with that case's card open. The board is rendered by the
+ * root layout and its engine opens the card from the address, so this route only
+ * supplies the page title and description, and a 404 for slugs that don't exist.
  */
 export function generateStaticParams() {
   return CASE_SLUGS.map((slug) => ({ slug }));
@@ -15,11 +13,11 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  return CASES[slug]?.metadata ?? {};
+  return CASE_META[slug] ?? {};
 }
 
 export default async function CaseUrl({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  if (!CASES[slug]) notFound();
-  return <Home />;
+  if (!CASE_META[slug]) notFound();
+  return null;
 }

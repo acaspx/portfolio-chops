@@ -59,7 +59,7 @@ export default function Custoria() {
 
       <HowBuilt
         built="The schema and system design, by hand in Xcode; reviewing agent diffs and testing along the way; and the design system, carried from Figma into SwiftUI."
-        stack={["Swift", "SwiftUI", "Xcode", "Gemini Flash", "Figma"]}
+        stack={["swift", "swiftui", "xcode", "gemini", "figma"]}
       />
 
       <Section id="origin" kicker="Origin" title="We killed a product with product-market fit">
