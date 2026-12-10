@@ -378,14 +378,15 @@ a { color: inherit; text-decoration: none; }
 .proc-open .procbtn b { transform: rotate(180deg); }
 .proc { padding: 14px 34px 44px; opacity: 0; transform: translateY(14px); transition: opacity .35s var(--out), transform .5s var(--out); }
 .proc-open .proc { opacity: 1; transform: none; transition: opacity .5s var(--out) .2s, transform .7s var(--out) .2s; }
-.plead { padding: 18px 0 26px; } .plead h2 { margin-top: 0; } .plead p { max-width: 62ch; font-size: 15px; }
+.plead { padding: 18px 0 26px; } .plead h2 { margin-top: 10px; } .plead p { max-width: 62ch; font-size: 15px; }
+.phow { padding: 22px 0 0; border-top: 1px solid var(--line); } .phow > p:first-of-type { max-width: 62ch; margin-top: 10px; font-size: 15px; color: var(--ink); }
+.proc .pflow { margin-top: 16px; font-size: 11px; display: flex; flex-wrap: wrap; gap: 10px; color: var(--ink); max-width: none; } .pflow i { font-style: normal; color: var(--muted); }
 .psteps { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 34px; }
-.psteps li { padding: 20px 0 24px; border-top: 1px solid var(--line); }
-.psteps h3 { font-size: 19px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; margin: 10px 0 8px; }
-.psteps p { max-width: 46ch; } .psteps .stats { margin-top: 18px; } .psteps .stats.two .stat b { font-size: 30px; }
-.psteps .out { margin-top: 14px; font-size: 13px; color: var(--ink); } .psteps .out .k { display: block; margin-bottom: 4px; }
-.proc .pflow { margin-top: 8px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11px; display: flex; flex-wrap: wrap; gap: 10px; color: var(--ink); max-width: none; }
-.pflow i { font-style: normal; color: var(--muted); }
+.psteps > li { padding: 18px 0 22px; border-top: 1px solid var(--line); }
+.psteps .pts { margin-top: 6px; } .psteps .pts li:first-child { border-top: 0; }
+.psteps h3 { font-size: 19px; font-weight: 600; letter-spacing: -.02em; line-height: 1.22; margin: 10px 0 0; max-width: 24ch; text-wrap: balance; }
+.psteps p { max-width: 46ch; } .psteps .stats { margin-top: 14px; } .psteps .stats.two .stat b { font-size: 30px; }
+.psteps .out { margin-top: 12px; font-size: 13px; color: var(--ink); } .psteps .out .k { display: block; margin-bottom: 4px; }
 .roles { margin-top: 22px; list-style: none; }
 .roles li { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: center; padding: 11px 6px; border-top: 1px solid var(--line); font-size: 14px; border-radius: 4px; transition: padding .4s var(--out), background-color .25s var(--out); }
 .roles li:hover { padding-left: 14px; background: var(--tile-2); }
