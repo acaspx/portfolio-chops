@@ -108,7 +108,7 @@ const Shell = memo(function Shell({ activity }: { activity: Activity | null }) {
                 <span className="peek gh">
                   <span className="months">
                     {activity.months.map((m) => (
-                      <span key={m.col} style={{ left: m.col * 7 }}>{m.label}</span>
+                      <span key={m.col} style={{ "--col": m.col } as CSSProperties}>{m.label}</span>
                     ))}
                   </span>
                   <span className="graph">
