@@ -380,9 +380,7 @@ a { color: inherit; text-decoration: none; }
 /* What's more, and the AI process beneath it. Opening the process makes the card taller,
    shrinks the projects into a strip that sticks to the top, and lets the write-up scroll under it. */
 .morev { min-height: 100%; }
-.mtop { position: sticky; top: 0; z-index: 2; display: flex; flex-direction: column; padding: 34px 34px 16px; background: var(--tile); transition: padding .55s var(--out); }
-.mtop::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 22px; background: linear-gradient(var(--tile), transparent); pointer-events: none; opacity: 0; transition: opacity .4s var(--out); }
-.mtop h2 { transition: font-size .55s var(--out), margin .55s var(--out); }
+.mtop { position: relative; display: flex; flex-direction: column; padding: 34px 34px 16px; background: var(--tile); }
 .morev .cards { flex: none; grid-template-columns: repeat(3, minmax(0, 1fr)); transition: margin .55s var(--out); }
 .morev .pcard img { aspect-ratio: auto; height: 196px; transition: height .55s var(--out); }
 .morev .pcard p { max-height: 60px; overflow: hidden; transition: max-height .45s var(--out), opacity .3s var(--out), margin .45s var(--out); }
@@ -391,15 +389,23 @@ a { color: inherit; text-decoration: none; }
            transition: background-color .3s var(--out), color .3s var(--out), transform .16s var(--out), margin .55s var(--out); }
 .procbtn:hover { background: var(--pill); color: var(--pill-ink); } .procbtn:active { transform: scale(.985); }
 .procbtn b { font-weight: 400; transition: transform .5s var(--out); }
-.proc-open .mtop { padding: 22px 34px 14px; } .proc-open .mtop::after { opacity: 1; }
-.proc-open .mtop h2 { font-size: 16px; margin: 6px 0 0; }
-.proc-open .morev .cards { margin-top: 12px; }
-.proc-open .morev .pcard img { height: 64px; }
-.proc-open .morev .pcard p { max-height: 0; opacity: 0; margin-top: 0; }
-.proc-open .morev .pcard div { padding: 8px 9px 6px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 8px; }
-.proc-open .morev .pcard h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.proc-open .morev .pcard p { grid-column: 1 / -1; grid-row: 2; } .proc-open .morev .pcard .k { grid-column: 2; grid-row: 1; margin-top: 0; white-space: nowrap; }
 .proc-open .procbtn b { transform: rotate(180deg); }
+/* About: one line opens the bio. Closed it takes no room; open it is the part of the card that scrolls. */
+.aboutv { height: 100%; min-height: 0; } .aboutv .procbtn { margin-top: 18px; flex: none; } .bio-open .procbtn b { transform: rotate(180deg); }
+.bio { flex: 0 1 0px; min-height: 0; overflow: hidden; opacity: 0; transform: translateY(10px); transition: opacity .25s var(--out), transform .4s var(--out); }
+.bio-open .bio { flex-grow: 1; overflow-y: auto; opacity: 1; transform: none; margin-top: 16px; transition: opacity .5s var(--out) .18s, transform .6s var(--out) .18s;
+                 -webkit-mask-image: linear-gradient(#000 calc(100% - 34px), transparent); mask-image: linear-gradient(#000 calc(100% - 34px), transparent); scrollbar-width: thin; scrollbar-color: var(--tile-2) transparent; }
+.sheet .bio p { font-size: 16px; line-height: 1.62; max-width: 50ch; color: color-mix(in srgb, var(--ink) 74%, transparent); padding-top: 14px; margin-top: 14px; background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 38%, transparent) .9px, transparent 1.15px) 0 0 / 7px 2px repeat-x; }
+.sheet .bio p:first-child { background: none; margin-top: 0; padding-top: 2px; } .sheet .bio p:last-child { padding-bottom: 34px; }
+/* A word with something behind it: ink, a dotted rule in the accent, and a picture that follows the pointer */
+.hv { font: inherit; color: var(--ink); cursor: help; border-radius: 3px; padding-bottom: 2px; background: radial-gradient(circle at 1px 1px, var(--navy) .9px, transparent 1.15px) 0 100% / 5px 2px repeat-x; transition: color .2s var(--out); }
+.hv:hover, .hv.on { color: var(--navy); }
+.tip { position: fixed; left: 0; top: 0; z-index: 90; width: 220px; border-radius: 16px; overflow: hidden; background: var(--tile-2); box-shadow: 0 0 0 1px var(--line), 0 24px 50px -18px rgba(0,0,0,.6); pointer-events: none;
+       opacity: 0; scale: .94; transform-origin: 0 100%; transition: opacity .16s var(--out), scale .22s var(--out); }
+.tip.on { opacity: 1; scale: 1; transition: opacity .2s var(--out), scale .34s var(--out); }
+.tip img { display: block; width: 100%; aspect-ratio: 22 / 15; object-fit: cover; background: #141418; }
+.tip div { padding: 9px 12px 11px; } .tip b { display: block; font-size: 13px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+.tip span { display: block; margin-top: 2px; font: 400 9.5px/1.35 var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .proc { padding: 14px 34px 44px; opacity: 0; transform: translateY(14px); transition: opacity .35s var(--out), transform .5s var(--out); }
 .proc-open .proc { opacity: 1; transform: none; transition: opacity .5s var(--out) .2s, transform .7s var(--out) .2s; }
 .plead { padding: 18px 0 26px; } .plead h2 { margin-top: 10px; } .plead p { max-width: 62ch; font-size: 15px; }
@@ -407,7 +413,11 @@ a { color: inherit; text-decoration: none; }
 .proc .pflow { margin-top: 16px; font-size: 11px; display: flex; flex-wrap: wrap; gap: 10px; color: var(--ink); max-width: none; } .pflow i { font-style: normal; color: var(--muted); }
 .psteps { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 34px; }
 /* Dotted rules between the areas: round dots, the same mark as the menu and the tile buttons */
-.psteps > li, .phow { background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 38%, transparent) .9px, transparent 1.15px) 0 0 / 7px 2px repeat-x; }
+/* One dotted rule per row, drawn from the left item across both columns, so the two halves never drift out of step */
+.proc { --dots: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 38%, transparent) .9px, transparent 1.15px) 0 0 / 7px 2px repeat-x; }
+.phow { background: var(--dots); }
+.psteps > li { position: relative; }
+.psteps > li:nth-child(odd)::before { content: ""; position: absolute; left: 0; top: 0; width: calc(200% + 34px); height: 2px; background: var(--dots); pointer-events: none; }
 /* Each area carries a glyph, set the same way as the points in a case study */
 .psteps > li { padding: 20px 0 22px; display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 18px; align-content: start; }
 .psteps > li > * { grid-column: 2; } .psteps > li > .dots { grid-column: 1; grid-row: 1 / 4; width: 56px; height: 56px; margin-top: -3px; }
@@ -419,7 +429,6 @@ a { color: inherit; text-decoration: none; }
 .psteps .pts { margin-top: 6px; } .psteps .pts li:first-child { border-top: 0; }
 .psteps h3 { font-size: 19px; font-weight: 600; letter-spacing: -.02em; line-height: 1.22; margin: 10px 0 0; max-width: 24ch; text-wrap: balance; }
 .psteps p { max-width: 46ch; } .psteps .stats { margin-top: 14px; } .psteps .stats.two .stat b { font-size: 30px; }
-.psteps .out { margin-top: 12px; font-size: 13px; color: var(--ink); } .psteps .out .k { display: block; margin-bottom: 4px; }
 .roles { margin-top: 22px; list-style: none; }
 .roles li { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: center; padding: 11px 6px; border-top: 1px solid var(--line); font-size: 14px; border-radius: 4px; transition: padding .4s var(--out), background-color .25s var(--out); }
 .roles li:hover { padding-left: 14px; background: var(--tile-2); }
@@ -473,9 +482,9 @@ a { color: inherit; text-decoration: none; }
   .seg { min-height: calc(var(--sh) - 248px); padding: 16px 20px 92px; } .meta { margin-top: 18px; padding-top: 14px; gap: 6px 14px; font-size: 12.5px; } .stats { margin-top: 20px; } .hud { width: 100%; padding: 36px 20px 16px; } .sheet h2 { font-size: 23px; }
   .pull p { font-size: 24px; } .stats.two .stat b { font-size: 30px; } .stat b { font-size: 38px; }
   .cards { grid-template-columns: 1fr; } .pad { padding: 20px; }
-  .mtop { padding: 20px 20px 14px; } .proc-open .mtop { padding: 16px 20px 12px; } .morev .pcard img { height: 150px; }
-  .morev .cards { grid-template-columns: minmax(0, 1fr); } .proc-open .morev .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .proc-open .morev .pcard img { height: 48px; } .proc-open .morev .pcard .k { display: none; } .proc-open .morev .pcard h3 { font-size: 12px; }
-  .proc { padding: 10px 20px 40px; } .psteps { grid-template-columns: 1fr; } .hint { display: none; } .tgl { right: 14px; bottom: 14px; }
+  .mtop { padding: 20px 20px 14px; } .morev .pcard img { height: 150px; }
+  .morev .cards { grid-template-columns: minmax(0, 1fr); }
+  .proc { padding: 10px 20px 40px; } .psteps { grid-template-columns: 1fr; } .psteps > li:nth-child(n)::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 2px; background: var(--dots); pointer-events: none; } .hint { display: none; } .tgl { right: 14px; bottom: 14px; }
   [data-theme="paper"] .name { --ph: calc((100vw - 24px) / 4); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation: none !important; } }
