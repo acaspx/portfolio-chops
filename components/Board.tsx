@@ -27,7 +27,7 @@ function at(area: Area, vars: Record<string, string> = {}): CSSProperties {
 
 const WORK = [
   { tone: "g-sa", area: [2, 7, 5, 10] as Area, label: "State Affairs", big: "$70M", small: "Series C", line: "Led the company's first AI product, from chatbot to analyst agent.", media: "browser", src: "sa_a" },
-  { tone: "g-cu", area: [6, 7, 9, 10] as Area, label: "Custoria", big: "~150 users", small: "in 90 days", line: "Co-founded. An AI vault for valuables, shipped to the App Store in Swift.", media: "film", anchor: "tr", wide: true },
+  { tone: "g-cu", area: [6, 7, 9, 10] as Area, label: "Custoria", big: "+300 users", small: "to date", line: "Co-founded. An AI vault for valuables, shipped to the App Store in Swift.", media: "film", anchor: "tr", wide: true },
   { tone: "g-ax", area: [5, 10, 8, 13] as Area, label: "Augmedix", big: "$139M", small: "acquisition", line: "AI clinical documentation, scaled from one product to four.", media: "phone", src: "ax_a" },
   { tone: "g-rk", area: [8, 14, 11, 17] as Area, label: "Rocket", big: "−75%", small: "onboarding", line: "Founding designer on Liv, Rocket's conversational AI for homeowners.", media: "phone", src: "rk_a", anchor: "br" },
 ] as const;
