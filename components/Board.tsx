@@ -90,8 +90,7 @@ const Shell = memo(function Shell({ activity }: { activity: Activity | null }) {
           <div className="cell name" style={at([1, 1, 5, 7])} data-open="about">
             <button className="m" aria-label="Anton Castro, about">
               <span className="plate">
-                <img data-src="mosaic" alt="Anton Castro, set in a subway tile mosaic" />
-                <canvas id="led" role="img" aria-label="Anton Castro, spelled in LED lights" />
+                <canvas id="led" role="img" aria-label="Anton Castro, spelled in a grid of dots" />
               </span>
               <span className="txt">
                 <small><i className="dot" />Custoria Labs · Founding Design Engineer</small>
