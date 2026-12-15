@@ -95,7 +95,7 @@ const Shell = memo(function Shell({ activity }: { activity: Activity | null }) {
               </span>
               <span className="txt">
                 <small><i className="dot" />Custoria Labs · Founding Design Engineer</small>
-                <span>Designing products for high-stakes work, where the real challenge is building <em>trust</em>.</span>
+                <span>Designing products for <span style={{ whiteSpace: "nowrap" }}>high-stakes</span> work, that build <em>trust</em>.</span>
               </span>
             </button>
           </div>
