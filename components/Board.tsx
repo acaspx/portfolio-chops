@@ -127,7 +127,7 @@ const Shell = memo(function Shell({ activity }: { activity: Activity | null }) {
           <div className="cell clock grow" style={at([5, 4, 6, 7], { "--hw": "264px", "--hh": "226px" })} data-a="tr">
             <div className="m lit" aria-label="San Francisco: local time, with a 3D model of the Golden Gate Bridge you can drag to spin">
               <span className="peek" id="bridge" />
-              <span className="lab">SF</span>
+              <span className="lab">SF, CA</span>
               <span className="t" id="time" suppressHydrationWarning>--:--</span>
             </div>
           </div>
