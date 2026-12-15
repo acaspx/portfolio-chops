@@ -18,7 +18,7 @@
   color-scheme: dark;
 }
 [data-theme="paper"] {
-  --bg: #f3f1ec; --tile: #ffffff; --tile-2: #ebe8e1; --line: rgba(22,20,15,.15);
+  --bg: #ffffff; --tile: #f3f1ec; --tile-2: #e5e1d9; --line: rgba(22,20,15,.15);   /* a white page; the cards and buttons are the paper */
   --ink: #16140f; --muted: #6b665f; --pill: #16140f; --pill-ink: #f3f1ec; --navy: #1e2a44;
   color-scheme: light;
 }
@@ -160,8 +160,9 @@ a { color: inherit; text-decoration: none; }
             background: linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,.2)); backdrop-filter: blur(22px) saturate(1.6); -webkit-backdrop-filter: blur(22px) saturate(1.6);
             box-shadow: inset 0 0 0 1px rgba(255,255,255,.42), inset 0 1px 0 rgba(255,255,255,.7), inset 0 -10px 18px -12px rgba(255,255,255,.35);
             transition: background-color .3s var(--out), box-shadow .3s var(--out), transform .16s var(--out); }
-[data-theme="paper"] .email .m { color: var(--ink); background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.5));
-            box-shadow: inset 0 0 0 1px rgba(255,255,255,.9), 0 0 0 1px rgba(22,20,15,.07), 0 10px 26px -14px rgba(22,20,15,.3); }
+[data-theme="paper"] .email .m { color: var(--ink); background: linear-gradient(180deg, #f7f5f1, #ece9e2);
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 0 0 1px rgba(22,20,15,.07), 0 10px 26px -14px rgba(22,20,15,.3); }
+[data-theme="paper"] .resume .m { background: var(--tile); box-shadow: inset 0 0 0 1px rgba(22,20,15,.08); }
 .email .m .roll span { display: inline-flex; align-items: center; transition: letter-spacing .5s var(--out); }
 .email .m .roll span::after { content: "↗"; width: 0; opacity: 0; overflow: hidden; transition: width .5s var(--out), opacity .3s var(--out), margin .5s var(--out); }
 .resume .m span { display: inline-flex; align-items: center; transition: letter-spacing .5s var(--out); }
@@ -256,7 +257,7 @@ a { color: inherit; text-decoration: none; }
 @media (hover: hover) and (min-width: 861px) {
   .tag:is(:hover, .peeked) .gh-mark { color: var(--ink); opacity: 1; transition-delay: .15s; }
   .tag:is(:hover, .peeked) .graph i { opacity: 1; transform: none; transition: opacity .3s var(--out), transform .5s var(--out); transition-delay: calc(.16s + var(--c) * 8ms); }
-  .resume .m:hover { background: var(--pill); color: var(--pill-ink); } .resume .m:hover span::after { width: 1em; opacity: 1; margin-left: .35em; }
+  .resume .m:hover, [data-theme="paper"] .resume .m:hover { background: var(--pill); color: var(--pill-ink); } .resume .m:hover span::after { width: 1em; opacity: 1; margin-left: .35em; }
   .email .m:hover { background-color: rgba(255,255,255,.14); } .email .m:hover .roll span { letter-spacing: .06em; } .email .m:hover .roll span::after { width: 1em; opacity: 1; margin-left: .3em; }
   .exp:hover .tri { transform: rotate(180deg); }
   .exp:hover li { opacity: 1; transform: none; transition: opacity .4s var(--out), transform .5s var(--out); transition-delay: calc(.14s + var(--n) * 35ms); }
@@ -272,7 +273,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- Expanded sheet: the tile grows into it, and shrinks back ---------- */
 .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.6); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); opacity: 0; pointer-events: none; transition: opacity .45s var(--out); z-index: 40; }
-[data-theme="paper"] .scrim { background: rgba(243,241,236,.7); }
+[data-theme="paper"] .scrim { background: rgba(255,255,255,.72); }
 .scrim.on { opacity: 1; pointer-events: auto; }
 .sheet { position: fixed; z-index: 50; background: var(--tile); border-radius: var(--r); overflow: hidden; display: none;
          box-shadow: 0 50px 120px -30px rgba(0,0,0,.85), 0 0 0 1px var(--line);
