@@ -29,6 +29,9 @@
 .g-cu { --g0: #170f2b; --g1: #6f41d6; --g2: #d48d32; --g3: #b24f86; }
 .g-ax { --g0: #0d1836; --g1: #2e63ea; --g2: #84c8f6; --g3: #5548cc; }
 .g-rk { --g0: #26090f; --g1: #b9182f; --g2: #e89078; --g3: #641236; }
+/* Icon colours per case: a line colour and a tint, lifted from its gradient so they read on the dark card; Paper uses deeper ones */
+.g-sa { --i1: #3fbf8a; --i2: #d9b46f; } .g-cu { --i1: #9a74ff; --i2: #f0a440; } .g-ax { --i1: #5b8dff; --i2: #9ad4ff; } .g-rk { --i1: #ff5a6e; --i2: #f2a08a; }
+[data-theme="paper"] .g-sa { --i1: #1b8257; --i2: #b98a3a; } [data-theme="paper"] .g-cu { --i1: #6f41d6; --i2: #d48d32; } [data-theme="paper"] .g-ax { --i1: #2e63ea; --i2: #4f9fe0; } [data-theme="paper"] .g-rk { --i1: #c9243a; --i2: #e0765c; }
 .grad { background:
     radial-gradient(95% 85% at var(--px, 22%) var(--py, 14%), var(--g1), transparent 62%),
     radial-gradient(90% 80% at calc(100% - var(--px, 22%)) calc(108% - var(--py, 14%)), var(--g2), transparent 60%),
@@ -184,9 +187,15 @@ a { color: inherit; text-decoration: none; }
 .menu button:hover, .menu button:focus-visible { color: var(--ink); } .menu button:hover span { transform: translateX(5px); } .menu button:active span { transform: translateX(5px) scale(.98); }
 /* While the menu is open the board steps back; the card you point at in the list lights up */
 .menu-open .board { pointer-events: none; }
-.menu-open .cell { opacity: .14; } .menu-open .cell.hl { opacity: 1; }
+.menu-open .cell { opacity: .15; transition: opacity .46s var(--out); }                 /* leaving a card fades slowly, so a short trail follows the pointer down the list */
+.menu-open .cell.hl { opacity: 1; z-index: 3; transition: opacity .11s var(--out); }     /* arriving is quick */
+.menu-open .cell.hl .m { transform: scale(1.03); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 46%, transparent), 0 18px 44px -22px rgba(0,0,0,.7); transition-duration: .22s; }
+.menu button:hover small, .menu button:focus-visible small { color: var(--ink); opacity: 1; }
+/* On a small laptop the list and the board do not fit side by side, so the board slides over to make room */
+.board { transition: transform .22s var(--out); }
+@media (min-width: 1181px) and (max-width: 1300px) { .menu-open .board { transform: translateX(calc(276px - (100vw - 888px) / 2)); transition: transform .55s var(--out); } }
 .menu-bg { position: fixed; inset: 0; z-index: 34; background: var(--bg); opacity: 0; pointer-events: none; transition: opacity .4s var(--out); }
-@media (max-width: 1300px) { .menu-open .menu-bg { opacity: .86; } }
+@media (max-width: 1180px) { .menu-open .menu-bg { opacity: .86; } }
 
 /* Theme switch, bottom right: the knob sits on the current mode */
 .tgl { position: fixed; right: 24px; bottom: 22px; z-index: 30; width: 64px; height: 34px; border-radius: 99px; background: var(--tile); box-shadow: inset 0 0 0 1px var(--line);
@@ -296,8 +305,9 @@ a { color: inherit; text-decoration: none; }
 .pts b { font: 400 10.5px/1.3 var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase; letter-spacing: .045em; }
 .pts span { font-size: 13.5px; line-height: 1.4; color: var(--muted); }
 /* A filled glyph beside each point, in the text colour, the same weight as the labels */
-.pts.icons li { grid-template-columns: 22px 1fr; column-gap: 14px; align-items: start; padding: 11px 0; }
-.pts.icons .gly { grid-row: 1 / 3; width: 22px; height: 22px; margin-top: 1px; fill: var(--ink); transition: transform .5s var(--out); }
+.pts.icons li { grid-template-columns: 26px 1fr; column-gap: 14px; align-items: start; padding: 11px 0; }
+.pts.icons .gly { grid-row: 1 / 3; width: 26px; height: 26px; margin-top: -1px; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--i1, var(--ink)) 38%, transparent)); transition: transform .5s var(--out); }
+.gly .g1 { fill: var(--i1, var(--ink)); } .gly .g2 { fill: var(--i2, var(--ink)); opacity: .5; }   /* two tones, in the colours of the case it sits in */
 .pts.icons li:hover .gly { transform: scale(1.12) rotate(-6deg); }
 .stats { display: flex; gap: 28px; margin-top: 26px; } .stats .stat { margin-top: 0; } .stats.two .stat b { font-size: 36px; }
 .stat .k { display: block; max-width: 24ch; line-height: 1.4; }
@@ -399,9 +409,13 @@ a { color: inherit; text-decoration: none; }
 /* Dotted rules between the areas: round dots, the same mark as the menu and the tile buttons */
 .psteps > li, .phow { background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 38%, transparent) .9px, transparent 1.15px) 0 0 / 7px 2px repeat-x; }
 /* Each area carries a glyph, set the same way as the points in a case study */
-.psteps > li { padding: 20px 0 22px; display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 14px; align-content: start; }
-.psteps > li > * { grid-column: 2; } .psteps > li > .gly { grid-column: 1; grid-row: 1 / 3; width: 22px; height: 22px; margin-top: -3px; fill: var(--ink); transition: transform .5s var(--out); }
-.psteps > li:hover > .gly { transform: scale(1.12) rotate(-6deg); }
+.psteps > li { padding: 20px 0 22px; display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 18px; align-content: start; }
+.psteps > li > * { grid-column: 2; } .psteps > li > .dots { grid-column: 1; grid-row: 1 / 4; width: 56px; height: 56px; margin-top: -3px; }
+/* Each area's mark is a small panel of dots. The lit ones arrive as a ring spreading from the middle, and brighten the same way under the pointer. */
+.dots circle { fill: var(--ink); opacity: .085; }
+.dots circle.on { transform-box: fill-box; transform-origin: center; transform: scale(.5); transition: opacity .5s var(--out) calc(var(--k) * 28ms), transform .5s var(--out) calc(var(--k) * 28ms); }
+.proc-open .dots circle.on { opacity: .86; transform: none; transition-delay: calc(.3s + var(--k) * 45ms); }
+.proc-open .psteps > li:hover .dots circle.on { opacity: 1; transition-delay: calc(var(--k) * 28ms); }
 .psteps .pts { margin-top: 6px; } .psteps .pts li:first-child { border-top: 0; }
 .psteps h3 { font-size: 19px; font-weight: 600; letter-spacing: -.02em; line-height: 1.22; margin: 10px 0 0; max-width: 24ch; text-wrap: balance; }
 .psteps p { max-width: 46ch; } .psteps .stats { margin-top: 14px; } .psteps .stats.two .stat b { font-size: 30px; }
