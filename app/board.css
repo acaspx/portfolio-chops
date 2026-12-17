@@ -36,6 +36,17 @@
     radial-gradient(95% 85% at var(--px, 22%) var(--py, 14%), var(--g1), transparent 62%),
     radial-gradient(90% 80% at calc(100% - var(--px, 22%)) calc(108% - var(--py, 14%)), var(--g2), transparent 60%),
     radial-gradient(60% 55% at 84% 16%, var(--g3), transparent 66%), var(--g0); }
+/* Paper: the same pattern in each product's own colours, made light. The main colour stays; the base is a tint of it; the glow is the product's second colour, pale. */
+[data-theme="paper"] .g-sa { --g0: #b4dcc4; --g1: #1f6a4a; --g2: #f0d896; --g3: #9aa86a; }
+[data-theme="paper"] .g-cu { --g0: #cdbcf6; --g1: #6f41d6; --g2: #f8c98a; --g3: #cf78a8; }
+[data-theme="paper"] .g-ax { --g0: #b9cffa; --g1: #2759e3; --g2: #c4e8fd; --g3: #7b70e0; }   /* the blue is a shade deeper than dark mode's so the white label clears 4.5:1 */
+[data-theme="paper"] .g-rk { --g0: #f4b8bf; --g1: #b9182f; --g2: #f9cdbd; --g3: #b5405a; }
+/* Paper tiles: the bloom follows the pointer, so a fixed patch of the main colour stays under the white label */
+[data-theme="paper"] .work .grad { background:
+    radial-gradient(98% 40% at 13% 3%, var(--g1) 0 62%, transparent 100%),
+    radial-gradient(95% 85% at var(--px, 22%) var(--py, 14%), var(--g1), transparent 62%),
+    radial-gradient(90% 80% at calc(100% - var(--px, 22%)) calc(108% - var(--py, 14%)), var(--g2), transparent 60%),
+    radial-gradient(60% 55% at 84% 16%, var(--g3), transparent 66%), var(--g0); }
 .grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .22; mix-blend-mode: overlay; z-index: 1;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
@@ -91,6 +102,8 @@ a { color: inherit; text-decoration: none; }
 .plus::before { content: ""; width: 3.5px; height: 3.5px; border-radius: 9px; box-shadow: 0 -6.5px 0 #fff, -6.5px 0 0 #fff, 6.5px 0 0 #fff, 0 6.5px 0 #fff; }   /* four dots, the same mark as the menu */
 .val { position: absolute; left: 16px; bottom: 14px; z-index: 3; white-space: nowrap; font-size: 10px; line-height: 1.45; }
 .val i { display: block; font-style: normal; opacity: .6; }
+[data-theme="paper"] .work .val { color: var(--ink); transition: color .3s var(--out); } [data-theme="paper"] .work .val i { opacity: .86; }   /* Paper: the figure sits on the pale base, so it is ink; it turns white when the media covers it */
+[data-theme="paper"] .work.focus .val { color: #fff; } [data-theme="paper"] .work.focus .val i { opacity: .6; }
 .work .media { position: absolute; inset: 0; }
 .work .media::after { content: ""; position: absolute; inset: auto 0 0 0; height: 58%; background: linear-gradient(transparent, rgba(0,0,0,.82) 58%); z-index: 2; }
 .work .more { position: absolute; left: 16px; right: 16px; bottom: 52px; z-index: 3; font: 12px/1.4 var(--font-geist), ui-sans-serif, -apple-system, system-ui, sans-serif; text-transform: none; letter-spacing: 0; color: rgba(255,255,255,.78); white-space: normal;
@@ -101,6 +114,7 @@ a { color: inherit; text-decoration: none; }
 @media (hover: hover) and (min-width: 861px) {
   .work:is(:hover, .demo) .plus { opacity: 0; transform: rotate(90deg) scale(.5); }
   .work:is(:hover, .demo) :is(.more, .open, .frame) { transform: none; }
+  [data-theme="paper"] .work:is(:hover, .peeked, .demo) .val { color: #fff; } [data-theme="paper"] .work:is(:hover, .peeked, .demo) .val i { opacity: .6; }
 }
 /* iPhone: a thin titanium rail, a thin black bezel, the island and the side buttons. Everything scales with the phone's width. */
 .phone { position: absolute; left: 50%; top: 46px; width: 132px; margin-left: -66px; aspect-ratio: 71.5 / 149.6; container-type: inline-size; }
@@ -161,9 +175,19 @@ a { color: inherit; text-decoration: none; }
             background: linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,.2)); backdrop-filter: blur(22px) saturate(1.6); -webkit-backdrop-filter: blur(22px) saturate(1.6);
             box-shadow: inset 0 0 0 1px rgba(255,255,255,.42), inset 0 1px 0 rgba(255,255,255,.7), inset 0 -10px 18px -12px rgba(255,255,255,.35);
             transition: background-color .3s var(--out), box-shadow .3s var(--out), transform .16s var(--out); }
-[data-theme="paper"] .email .m { color: var(--ink); background: linear-gradient(180deg, #f7f5f1, #ece9e2);
-            box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 0 0 1px rgba(22,20,15,.07), 0 10px 26px -14px rgba(22,20,15,.3); }
-[data-theme="paper"] .resume .m { background: var(--tile); box-shadow: inset 0 0 0 1px rgba(22,20,15,.08); }
+/* Paper: both buttons are clear glass. A bright rim and top edge, light pooling at the bottom, a hairline and a soft shadow so it holds on the white page. */
+[data-theme="paper"] .email .m, [data-theme="paper"] .resume .m { color: var(--ink);
+            background: linear-gradient(180deg, rgba(255,255,255,.66), rgba(255,255,255,.2) 48%, rgba(243,241,236,.36));
+            backdrop-filter: blur(10px) saturate(1.8); -webkit-backdrop-filter: blur(10px) saturate(1.8);
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,.8), inset 0 1.5px .5px #fff, inset 0 -1.5px 1px rgba(22,20,15,.1),
+                        inset 0 12px 16px -12px rgba(22,20,15,.09), inset 0 -16px 20px -14px #fff,
+                        0 0 0 1px rgba(22,20,15,.07), 0 1px 2px rgba(22,20,15,.07), 0 16px 30px -16px rgba(22,20,15,.34);
+            transition: background-color .3s var(--out), box-shadow .3s var(--out), transform .16s var(--out); }
+[data-theme="paper"] .email .m::before, [data-theme="paper"] .resume .m::before { content: ""; position: absolute; left: 9%; right: 9%; top: 3px; height: 40%; border-radius: 999px; pointer-events: none;
+            background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,0)); opacity: .75; }   /* the highlight along the top */
+[data-theme="paper"] .resume .m::before { top: 2px; height: 44%; }
+[data-theme="paper"] .resume .m span { position: relative; }
+@media (prefers-reduced-transparency: reduce) { [data-theme="paper"] .email .m, [data-theme="paper"] .resume .m { background: var(--tile); backdrop-filter: none; -webkit-backdrop-filter: none; } }
 .email .m .roll span { display: inline-flex; align-items: center; transition: letter-spacing .5s var(--out); }
 .email .m .roll span::after { content: "↗"; width: 0; opacity: 0; overflow: hidden; transition: width .5s var(--out), opacity .3s var(--out), margin .5s var(--out); }
 .resume .m span { display: inline-flex; align-items: center; transition: letter-spacing .5s var(--out); }
@@ -200,17 +224,13 @@ a { color: inherit; text-decoration: none; }
 .menu-bg { position: fixed; inset: 0; z-index: 34; background: var(--bg); opacity: 0; pointer-events: none; transition: opacity .4s var(--out); }
 @media (max-width: 1180px) { .menu-open .menu-bg { opacity: .86; } }
 
-/* Theme switch, bottom right: the knob sits on the current mode */
-.tgl { position: fixed; right: 24px; bottom: 22px; z-index: 30; width: 64px; height: 34px; border-radius: 99px; background: var(--tile);
-       display: grid; grid-template-columns: 1fr 1fr; place-items: center; padding: 0 3px; transition: background-color .5s var(--out), transform .16s var(--out); animation: in 1s var(--out) 1.1s backwards; }
-.tgl:active { transform: scale(.95); }
-.tgl .knob { position: absolute; left: 3px; top: 3px; width: 28px; height: 28px; border-radius: 99px; background: var(--tile-2); transform: translateX(30px);
-             transition: transform .5s var(--inout), background-color .5s var(--out), box-shadow .5s var(--out), width .2s var(--out); }
-.tgl:active .knob { width: 32px; } [data-theme="dark"] .tgl:active .knob { transform: translateX(26px); }
-[data-theme="paper"] .tgl .knob { transform: none; background: #fff; box-shadow: 0 1px 3px rgba(22,20,15,.18), 0 0 0 .5px rgba(22,20,15,.08); }
-.tgl svg { position: relative; width: 15px; height: 15px; color: var(--muted); transition: color .4s var(--out), transform .6s var(--out); }
-[data-theme="paper"] .tgl .sun, [data-theme="dark"] .tgl .moon { color: var(--ink); }
-[data-theme="paper"] .tgl .sun { transform: rotate(90deg); } [data-theme="dark"] .tgl .moon { transform: rotate(-20deg); }
+/* Theme switch, bottom right: one half-filled circle. It has no track or knob; the circle turns over when the mode changes. */
+.tgl { position: fixed; right: 20px; bottom: 18px; z-index: 30; width: 40px; height: 40px; border-radius: 99px; background: transparent; color: var(--ink);
+       display: grid; place-items: center; transition: background-color .3s var(--out), color .5s var(--out), transform .16s var(--out); animation: in 1s var(--out) 1.1s backwards; }
+.tgl:active { transform: scale(.92); }
+.tgl svg { width: 18px; height: 18px; transition: transform .6s var(--out); }
+[data-theme="dark"] .tgl svg { transform: rotate(180deg); }   /* filled half on the left in dark, on the right in Paper */
+@media (hover: hover) { .tgl:hover { background: var(--tile); } }
 
 .exp .tri { position: absolute; right: 16px; top: 17px; font-size: 8px; transition: transform .45s var(--out); }
 .exp ul { list-style: none; position: absolute; left: 6px; right: 6px; top: 44px; }
@@ -256,7 +276,11 @@ a { color: inherit; text-decoration: none; }
 @media (hover: hover) and (min-width: 861px) {
   .tag:is(:hover, .peeked) .gh-mark { color: var(--ink); opacity: 1; transition-delay: .15s; }
   .tag:is(:hover, .peeked) .graph i { opacity: 1; transform: none; transition: opacity .3s var(--out), transform .5s var(--out); transition-delay: calc(.16s + var(--c) * 8ms); }
-  .resume .m:hover, [data-theme="paper"] .resume .m:hover { background: var(--pill); color: var(--pill-ink); } .resume .m:hover span::after { width: 1em; opacity: 1; margin-left: .35em; }
+  .resume .m:hover { background: var(--pill); color: var(--pill-ink); } .resume .m:hover span::after { width: 1em; opacity: 1; margin-left: .35em; }
+  [data-theme="paper"] .resume .m:hover, [data-theme="paper"] .email .m:hover { color: var(--ink);   /* Paper: the glass stays glass, a little brighter and lifted */
+    background: linear-gradient(180deg, rgba(255,255,255,.8), rgba(255,255,255,.34) 48%, rgba(243,241,236,.5));
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.8), inset 0 1.5px .5px #fff, inset 0 -1.5px 1px rgba(22,20,15,.1), inset 0 12px 16px -12px rgba(22,20,15,.09), inset 0 -16px 20px -14px #fff,
+                0 0 0 1px rgba(22,20,15,.08), 0 1px 2px rgba(22,20,15,.07), 0 20px 34px -16px rgba(22,20,15,.4); }
   .email .m:hover { background-color: rgba(255,255,255,.14); } .email .m:hover .roll span { letter-spacing: .06em; } .email .m:hover .roll span::after { width: 1em; opacity: 1; margin-left: .3em; }
   .exp:hover .tri { transform: rotate(180deg); }
   .exp:hover li { opacity: 1; transform: none; transition: opacity .4s var(--out), transform .5s var(--out); transition-delay: calc(.14s + var(--n) * 35ms); }
@@ -461,6 +485,7 @@ a { color: inherit; text-decoration: none; }
   .work.focus .plus { opacity: 0; transform: rotate(90deg) scale(.5); }
   .work.focus :is(.more, .open, .frame) { transform: none; }
   .board.has-focus .cell.work:not(.focus) { opacity: .74; }
+  [data-theme="paper"] .board.has-focus .cell.work:not(.focus) { opacity: .92; }   /* Paper: fading a light tile toward the white page would wash out its white label */
   .work .media::after { height: 64%; background: linear-gradient(transparent, rgba(0,0,0,.9) 48%, rgba(0,0,0,.95)); } .work .more { color: rgba(255,255,255,.9); }   /* the caption sits on a phone screen here, so the shade is heavier */
   /* Design Engineer: the year of activity is always there, and lights up as a wave when reached */
   .cell.tag.grow { height: 150px; } .tag .gh-mark { opacity: 1; } .tag .peek { opacity: 1; }
@@ -487,6 +512,6 @@ a { color: inherit; text-decoration: none; }
   .cards { grid-template-columns: 1fr; } .pad { padding: 20px; }
   .mtop { padding: 20px 20px 14px; } .morev .pcard img { height: 150px; }
   .morev .cards { grid-template-columns: minmax(0, 1fr); }
-  .proc { padding: 10px 20px 40px; } .psteps { grid-template-columns: 1fr; } .psteps > li:nth-child(n)::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 2px; background: var(--dots); pointer-events: none; } .hint { display: none; } .tgl { right: 14px; bottom: 14px; }
+  .proc { padding: 10px 20px 40px; } .psteps { grid-template-columns: 1fr; } .psteps > li:nth-child(n)::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 2px; background: var(--dots); pointer-events: none; } .hint { display: none; } .tgl { right: 12px; bottom: 12px; width: 44px; height: 44px; background: var(--tile); }   /* it floats over the cards here, so it keeps a backing */
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation: none !important; } }

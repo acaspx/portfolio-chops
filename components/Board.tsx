@@ -178,13 +178,10 @@ const Shell = memo(function Shell({ activity }: { activity: Activity | null }) {
       <div className="menu-bg" />
 
       <button className="tgl" id="tgl" role="switch" aria-checked="true" aria-label="Dark mode">
-        <span className="knob" />
-        <svg className="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-          <circle cx="8" cy="8" r="2.8" />
-          <path d="M8 1.4v1.4M8 13.2v1.4M1.4 8h1.4M13.2 8h1.4M3.3 3.3l1 1M11.7 11.7l1 1M3.3 12.7l1-1M11.7 4.3l1-1" />
-        </svg>
-        <svg className="moon" viewBox="0 0 16 16" fill="currentColor">
-          <path d="M13.6 9.9A6 6 0 0 1 6.1 2.4a.5.5 0 0 0-.66-.6 6.4 6.4 0 1 0 8.76 8.76.5.5 0 0 0-.6-.66Z" />
+        {/* one circle, half filled: the filled half is on the right in Paper and turns to the left in dark */}
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
+          <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" />
         </svg>
       </button>
 
