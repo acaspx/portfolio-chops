@@ -392,11 +392,35 @@ a { color: inherit; text-decoration: none; }
 .pane .pull { position: absolute; inset: 0; display: grid; align-content: center; padding: 0 12%; color: #fff; }
 .pull p { font: italic 400 34px/1.14 "Fraunces Variable", Georgia, serif; color: #fff; max-width: none; text-wrap: balance; }
 .pull cite { display: block; margin-top: 18px; font: 400 10.5px/1 var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase; letter-spacing: .045em; opacity: .7; }
-.pane .stackd { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 64%; display: grid; gap: 8px; color: #fff; }
-.stackd em { font: 400 10.5px/1 var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase; letter-spacing: .045em; opacity: .75; margin-bottom: 6px; }
-.stackd div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 18px 20px; border-radius: 14px; background: rgba(0,0,0,.34);
-              backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.13); }
-.stackd b { font: 400 12px/1 var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase; letter-spacing: .045em; } .stackd span { font-size: 12.5px; opacity: .72; }
+/* The agent layers: three square tiles in a row. Each holds an animated cube and one word, and its phrase sits under it on the pane.
+   Dark: opaque paper tiles, ink, a forest green figure. Paper: dark glass tiles, white, a mint figure. */
+.pane .layers { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 80%; color: var(--out);
+                --card: #f3f1ec; --on: #16140f; --out: #fff; --cube: rgba(22,20,15,.9); --fig: #1f6a4a; --tile: 0 14px 30px -18px rgba(0,0,0,.6), inset 0 1px 0 #fff; }
+[data-theme="paper"] .pane .layers { --card: rgba(22,20,15,.62); --on: #fff; --out: var(--ink); --cube: rgba(255,255,255,.92); --fig: #4fcf96; --tile: inset 0 0 0 1px rgba(255,255,255,.13); }
+.layers em { display: block; font: 400 10.5px/1 var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase; letter-spacing: .045em; opacity: .8; margin-bottom: 14px; }
+.layers .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.layers .it { display: grid; gap: 12px; align-content: start; }
+.layers .sq { aspect-ratio: 1; display: grid; place-items: center; align-content: center; gap: 14px; border-radius: 16px; background: var(--card); color: var(--on); box-shadow: var(--tile); }
+[data-theme="paper"] .layers .sq { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.layers .sq .si { width: 58%; height: auto; }
+.layers b { font: 400 11.5px/1 var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase; letter-spacing: .06em; }
+.layers .it > span { font-size: 12.5px; line-height: 1.35; text-align: center; opacity: .82; text-wrap: balance; }
+/* The cube icons (engine.js, CUBE). Each rule below is one icon's single moving part; with reduced motion every icon rests in its finished state. */
+.si { overflow: visible; color: var(--cube); }
+.si .sh { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; opacity: .85; } .si .sp { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-dasharray: 2 3; opacity: .4; }
+.si .wg { fill: var(--fig); fill-opacity: .14; } .si .co { fill: var(--fig); }                                                                             /* shape: rays reach out from the core, one after another */
+.si .ry { fill: none; stroke: var(--fig); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; animation: si-ray 5.5s cubic-bezier(.22,1,.36,1) calc(var(--i) * .45s) infinite backwards; }
+.si .tr { fill: var(--fig); fill-opacity: .12; stroke: var(--fig); stroke-width: 1.4; stroke-linejoin: round; opacity: .65; } .si .ed { fill: none; stroke: var(--fig); stroke-width: 1.3; stroke-linecap: round; opacity: .65; }   /* reason: a pulse goes round the figure */
+.si .pu { fill: none; stroke: var(--fig); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: .16 .84; opacity: 0; animation: si-travel 7s linear infinite; }
+.si .fl { fill: var(--fig); fill-opacity: .18; stroke: var(--fig); stroke-width: 1.4; stroke-linejoin: round; animation: si-floor 4.8s ease-in-out infinite; }   /* ground: a pulse falls from the top and the floor lights where it lands */
+.si .dr { fill: var(--fig); opacity: 0; animation: si-drop 4.8s cubic-bezier(.55,0,.9,.55) infinite; }
+@keyframes si-ray { 0% { stroke-dashoffset: 1; opacity: 0; } 29% { stroke-dashoffset: 0; opacity: 1; } 65% { stroke-dashoffset: 0; opacity: 1; } 84%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes si-travel { from { stroke-dashoffset: 1; opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes si-floor { 0%, 34% { fill-opacity: .12; } 48% { fill-opacity: .55; } 100% { fill-opacity: .12; } }
+@keyframes si-drop { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: 1; } 40% { transform: translateY(31px); opacity: 1; } 48%, 100% { transform: translateY(31px); opacity: 0; } }
+.layer:not(.on) .si * { animation-play-state: paused; }   /* only the step on screen moves */
+/* Paper: the pane behind is light, so the quote sits on a pale veil in ink */
+[data-theme="paper"] .pane .pull { background: rgba(255,255,255,.5); color: var(--ink); } [data-theme="paper"] .pull p { color: var(--ink); }
 .pad { padding: 34px; min-height: 100%; display: flex; flex-direction: column; }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 24px; flex: 1; }
 .pcard { background: var(--tile-2); border-radius: 16px; padding: 7px; display: flex; flex-direction: column; transition: transform .4s var(--out); }
