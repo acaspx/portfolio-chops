@@ -186,7 +186,7 @@ const Shell = memo(function Shell({ activity }: { activity: Activity | null }) {
       </button>
 
       <div className="scrim" id="scrim" />
-      <div className="sheet" id="sheet" role="dialog" aria-modal="true">
+      <div className="sheet" id="sheet" role="dialog" aria-modal="true" tabIndex={-1}>
         <button className="close" id="close" aria-label="Close">✕</button>
         <div className="inner" id="inner" />
         <div className="hud" id="hud" />
