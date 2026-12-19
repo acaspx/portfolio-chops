@@ -409,12 +409,12 @@ a { color: inherit; text-decoration: none; }
 @media (hover: none) { .pane a.shot i { opacity: 1; transform: none; } }
 .seglink { display: inline-block; width: fit-content; justify-self: start; margin-top: 18px; font-size: 13.5px; color: var(--ink); background: linear-gradient(var(--line), var(--line)) 0 100% / 100% 1px no-repeat; padding-bottom: 1px; }
 .seglink span { display: inline-block; transition: transform .35s var(--out); } .seglink:hover span { transform: translate(2px, -2px); }
-/* A step's one action, as a filled pill: a mark, the words, an arrow that nudges out on hover */
-.cta { display: inline-flex; align-items: center; gap: 9px; width: fit-content; justify-self: start; margin-top: 26px; height: 44px; padding: 0 18px 0 16px; border-radius: 99px;
+/* A step's one action, as a filled pill: a mark, the words, an arrow that nudges out on hover. Its own class: `.cta` is the About view's Résumé pill. */
+.stepcta { display: inline-flex; align-items: center; gap: 9px; width: fit-content; justify-self: start; margin-top: 26px; height: 44px; padding: 0 18px 0 16px; border-radius: 99px;
        background: var(--pill); color: var(--pill-ink); font-size: 13.5px; font-weight: 500; letter-spacing: -.005em; transition: transform .16s var(--out), box-shadow .3s var(--out); }
-.cta svg { width: 17px; height: 17px; flex: none; fill: currentColor; } .cta i { font-style: normal; display: inline-block; transition: transform .35s var(--out); }
-.cta:active { transform: scale(.97); }
-@media (hover: hover) { .cta:hover { box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--pill) 70%, transparent); } .cta:hover i { transform: translate(2px, -2px); } }
+.stepcta svg { width: 17px; height: 17px; flex: none; fill: currentColor; } .stepcta i { font-style: normal; display: inline-block; transition: transform .35s var(--out); }
+.stepcta:active { transform: scale(.97); }
+@media (hover: hover) { .stepcta:hover { box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--pill) 70%, transparent); } .stepcta:hover i { transform: translate(2px, -2px); } }
 .pane .pull { position: absolute; inset: 0; display: grid; align-content: center; padding: 0 12%; color: #fff; }
 .pull p { font: italic 400 34px/1.14 "Fraunces Variable", Georgia, serif; color: #fff; max-width: none; text-wrap: balance; }
 .pull cite { display: block; margin-top: 18px; font: 400 10.5px/1 var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase; letter-spacing: .045em; opacity: .7; }
