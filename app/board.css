@@ -387,8 +387,6 @@ a { color: inherit; text-decoration: none; }
 .sheet p { font-size: 14px; line-height: 1.5; color: var(--muted); max-width: 38ch; }
 .stat { margin-top: 26px; font-family: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace; }
 .stat b { display: block; font-size: 46px; font-weight: 500; letter-spacing: -.04em; line-height: 1; margin-bottom: 6px; }
-.cta { height: 42px; padding: 0 20px; border-radius: 99px; background: var(--pill); color: var(--pill-ink); display: inline-flex; align-items: center; font-size: 11px; transition: letter-spacing .5s var(--out), transform .16s var(--out); }
-.cta:hover { letter-spacing: .1em; } .cta:active, .ghost:active { transform: scale(.96); }
 .hud .count, .hud .arrow { position: static; height: 42px; font-size: 11px; } .hud .arrow { width: 42px; } .hud .sp { flex: 1; }
 .pane .phone { width: min(34%, 190px); margin-left: 0; translate: -50% 0; top: 13%; }
 .pane .phone.n2.p1 { left: 32%; } .pane .phone.n2.p2 { left: 68%; top: 21%; }
@@ -409,7 +407,7 @@ a { color: inherit; text-decoration: none; }
 @media (hover: none) { .pane a.shot i { opacity: 1; transform: none; } }
 .seglink { display: inline-block; width: fit-content; justify-self: start; margin-top: 18px; font-size: 13.5px; color: var(--ink); background: linear-gradient(var(--line), var(--line)) 0 100% / 100% 1px no-repeat; padding-bottom: 1px; }
 .seglink span { display: inline-block; transition: transform .35s var(--out); } .seglink:hover span { transform: translate(2px, -2px); }
-/* A step's one action, as a filled pill: a mark, the words, an arrow that nudges out on hover. Its own class: `.cta` is the About view's Résumé pill. */
+/* A step's one action, as a filled pill: a mark, the words, an arrow that nudges out on hover. */
 .stepcta { display: inline-flex; align-items: center; gap: 9px; width: fit-content; justify-self: start; margin-top: 26px; height: 44px; padding: 0 18px 0 16px; border-radius: 99px;
        background: var(--pill); color: var(--pill-ink); font-size: 13.5px; font-weight: 500; letter-spacing: -.005em; transition: transform .16s var(--out), box-shadow .3s var(--out); }
 .stepcta svg { width: 17px; height: 17px; flex: none; fill: currentColor; } .stepcta i { font-style: normal; display: inline-block; transition: transform .35s var(--out); }
@@ -470,7 +468,7 @@ a { color: inherit; text-decoration: none; }
 .proc-open .procbtn b { transform: rotate(180deg); }
 /* About: one line opens the bio. Closed it takes no room; open it is the part of the card that scrolls. */
 .aboutv { height: 100%; min-height: 0; } .aboutv .procbtn { margin-top: 18px; flex: none; align-self: flex-start; width: auto; height: 38px; padding: 0 16px 0 13px; gap: 8px; justify-content: flex-start; }
-.aboutv .procbtn b { font-size: 15px; line-height: 1; margin-top: -1px; } .bio-open .aboutv .procbtn b { transform: rotate(45deg); }
+.aboutv .procbtn b { font-size: 15px; line-height: 1; margin-top: -1px; }
 .bio { flex: 0 1 0px; min-height: 0; overflow: hidden; opacity: 0; transform: translateY(10px); transition: opacity .25s var(--out), transform .4s var(--out); }
 .bio-open .bio { flex-grow: 1; overflow-y: auto; opacity: 1; transform: none; margin-top: 16px; transition: opacity .5s var(--out) .18s, transform .6s var(--out) .18s;
                  -webkit-mask-image: linear-gradient(#000 calc(100% - 34px), transparent); mask-image: linear-gradient(#000 calc(100% - 34px), transparent); scrollbar-width: thin; scrollbar-color: var(--tile-2) transparent; }
@@ -513,9 +511,19 @@ a { color: inherit; text-decoration: none; }
 .roles li:hover { padding-left: 14px; background: var(--tile-2); }
 .roles img { width: 26px; height: 26px; border-radius: 7px; }
 .avatar { width: 56px; height: 56px; border-radius: 99px; object-fit: cover; }
-.linkrow { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 24px; }
-.ghost { height: 42px; padding: 0 20px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line); display: inline-flex; align-items: center; font-size: 11px; transition: background-color .3s var(--out), color .3s var(--out), transform .16s var(--out); }
-.ghost:hover { background: var(--pill); color: var(--pill-ink); }
+/* About links: a row of marks. LinkedIn is its official file used as a mask so it takes the text colour; the rest are inline paths. */
+.iconrow { display: flex; align-items: center; gap: 4px; flex: none; margin-top: auto; padding-top: 24px; margin-left: -9px; }
+.iconrow a { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; color: color-mix(in srgb, var(--ink) 78%, transparent); transition: color .2s var(--out), background-color .2s var(--out), transform .16s var(--out); }
+.iconrow svg { width: 20px; height: 20px; fill: currentColor; }
+.iconrow .inbug { width: 20px; height: 20px; background: currentColor; -webkit-mask: url(/board/in-bug.png) center / contain no-repeat; mask: url(/board/in-bug.png) center / contain no-repeat; }
+.iconrow a:hover { color: var(--ink); background: var(--tile-2); } .iconrow a:active { transform: scale(.92); } .iconrow a:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.iconrow .sep { width: 3px; height: 3px; border-radius: 9px; background: var(--muted); margin: 0 10px; }
+@media (max-width: 860px) { .iconrow a { width: 44px; height: 44px; } .iconrow { margin-left: -12px; gap: 0; } }
+/* The colophon closes the bio: what the site is made of, facts from the repo only */
+.colo { max-width: 50ch; padding: 18px 0 34px; margin-top: 14px; background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 38%, transparent) .9px, transparent 1.15px) 0 0 / 7px 2px repeat-x; }
+.colo .meta { margin-top: 12px; padding-top: 0; border-top: 0; grid-template-columns: 84px 1fr; gap: 6px 16px; font-size: 13px; } .sheet .bio p:last-of-type { padding-bottom: 6px; }
+/* The Bio button: + closed, − open */
+.aboutv .procbtn b::before { content: "+"; } .bio-open .aboutv .procbtn b::before { content: "\2212"; }
 
 @media (min-width: 861px) and (max-width: 990px) { :root { --u: 40px; --gap: 7px; } .stage { padding: 96px 16px; }
   .name .txt { justify-content: flex-end; padding-bottom: 12px; font-size: 12.5px; left: 14px; right: 14px; } .name .txt small { font-size: 9px; line-height: 1.35; margin-bottom: 6px; } }
