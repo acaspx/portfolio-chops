@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "@fontsource-variable/fraunces/full.css";
 import "./globals.css";
 import "./board.css";
 import Board from "@/components/Board";

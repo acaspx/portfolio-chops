@@ -18,7 +18,7 @@ Every animation respects `prefers-reduced-motion`.
 - Plain CSS for the board (`app/board.css`); Tailwind CSS 4 remains for the 404 page and tokens in `app/globals.css`
 - A small vanilla engine for the board's behaviour (`lib/board/engine.js`), mounted once from a React component
 - three.js for the bridge, loaded only when the San Francisco tile is about to be used
-- Fonts: Geist and Geist Mono (text and labels), Fraunces (serif accent)
+- Fonts: Geist and Geist Mono (text and labels), Commit Mono (the accent word and pull quotes, self-hosted in `public/fonts`)
 
 ## Run it
 
