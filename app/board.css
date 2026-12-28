@@ -240,8 +240,10 @@ a { color: inherit; text-decoration: none; }
 
 .exp .tri { position: absolute; right: 16px; top: 17px; font-size: 8px; transition: transform var(--t-move) var(--out); }
 .exp ul { list-style: none; position: absolute; left: 6px; right: 6px; top: 44px; }
-.exp li { display: flex; justify-content: space-between; padding: 9px 10px; font-size: 10px; border-top: 1px solid var(--line); opacity: 0; transform: translateY(6px); transition: opacity var(--t-press) var(--out), transform var(--t-press) var(--out); }
-.exp li span:last-child { color: var(--muted); }
+/* Company marks: each is cut from that company's official logo file and flattened to one colour, used as a mask so it takes the text colour. Never redrawn. */
+.mk { flex: none; background: currentColor; -webkit-mask: var(--mk) center / contain no-repeat; mask: var(--mk) center / contain no-repeat; }
+.exp .mk { width: 13px; height: 13px; }
+.exp li { display: flex; align-items: center; gap: 8px; padding: 7.5px 10px; font-size: 10px; border-top: 1px solid var(--line); opacity: 0; transform: translateY(6px); transition: opacity var(--t-press) var(--out), transform var(--t-press) var(--out); }
 
 /* SF: an isometric Bay Bridge in place of a clock face */
 .clock .peek { position: absolute; right: 8px; bottom: 38px; width: 248px; height: 178px; display: grid; place-items: center; }
@@ -513,9 +515,9 @@ a { color: inherit; text-decoration: none; }
 .psteps h3 { font-size: 19px; font-weight: 600; letter-spacing: -.02em; line-height: 1.22; margin: 10px 0 0; max-width: 24ch; text-wrap: balance; }
 .psteps p { max-width: 46ch; } .psteps .stats { margin-top: 14px; } .psteps .stats.two .stat b { font-size: 30px; }
 .roles { margin-top: 22px; list-style: none; }
-.roles li { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: center; padding: 11px 6px; border-top: 1px solid var(--line); font-size: 14px; border-radius: 4px; transition: padding var(--t-move) var(--out), background-color var(--t-hover) var(--out); }
+.roles li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: center; padding: 11px 6px; border-top: 1px solid var(--line); font-size: 14px; border-radius: 4px; transition: padding var(--t-move) var(--out), background-color var(--t-hover) var(--out); }
 .roles li:hover { padding-left: 14px; background: var(--tile-2); }
-.roles img { width: 26px; height: 26px; border-radius: 7px; }
+.roles .mk { width: 22px; height: 22px; justify-self: center; } .roles .role { font-style: normal; color: var(--muted); }
 .avatar { width: 56px; height: 56px; border-radius: 99px; object-fit: cover; }
 /* About links: a row of marks. LinkedIn is its official file used as a mask so it takes the text colour; the rest are inline paths. */
 .iconrow { display: flex; align-items: center; gap: 4px; flex: none; margin-top: auto; padding-top: 24px; margin-left: -9px; }

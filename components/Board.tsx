@@ -33,12 +33,13 @@ const WORK = [
 ] as const;
 
 const EXPERIENCE = [
-  ["Custoria Labs", "2025 –"],
-  ["State Affairs", "2026"],
-  ["Augmedix", "2023 – 24"],
-  ["Rocket", "2022 – 23"],
-  ["ADL", "2021 – 22"],
-  ["Intuit · EA", "2019 – 20"],
+  ["Custoria Labs", "custoria"],
+  ["State Affairs", "state-affairs"],
+  ["Augmedix", "augmedix"],
+  ["Rocket", "rocket"],
+  ["ADL", "adl"],
+  ["Intuit", "intuit"],
+  ["EA", "ea"],
 ] as const;
 
 function WorkMedia({ media, src }: { media: string; src?: string }) {
@@ -137,8 +138,8 @@ const Shell = memo(function Shell({ activity }: { activity: Activity | null }) {
               <span className="lab">Experience</span>
               <span className="tri">▼</span>
               <ul className="peek">
-                {EXPERIENCE.map(([company, years], n) => (
-                  <li key={company} style={{ "--n": n } as CSSProperties}><span>{company}</span><span>{years}</span></li>
+                {EXPERIENCE.map(([company, mark], n) => (
+                  <li key={company} style={{ "--n": n } as CSSProperties}><i className="mk" style={{ "--mk": `url(/board/mk-${mark}.png)` } as CSSProperties} aria-hidden="true" />{company}</li>
                 ))}
               </ul>
             </button>
