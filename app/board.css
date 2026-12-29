@@ -131,7 +131,7 @@ a { color: inherit; text-decoration: none; }
 .screen { position: relative; display: block; width: 100%; height: 100%; border-radius: 15.4cqw; padding: 2.3cqw; background: #030304; box-shadow: inset 0 0 0 .35cqw #1d1d1f; }
 .screen img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 13.1cqw; }
 .screen::after { content: ""; position: absolute; top: 5.1cqw; left: 50%; translate: -50% 0; width: 29.5cqw; height: 8.8cqw; border-radius: 99px; background: #000; }
-.browser { position: absolute; left: 18px; top: 46px; width: 150%; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.1), 0 30px 60px -24px rgba(0,0,0,.5); }
+.browser { position: absolute; left: 18px; top: 46px; width: 150%; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -24px rgba(0,0,0,.5); }
 .browser .bar { height: 18px; display: flex; align-items: center; gap: 4px; padding: 0 8px; background: #f6f5f2; border-bottom: 1px solid #ebe8e2; }
 .browser .bar i { width: 6px; height: 6px; border-radius: 99px; background: #dedad3; }
 .browser img { width: 100%; display: block; }
@@ -243,7 +243,7 @@ a { color: inherit; text-decoration: none; }
 /* Company marks: each is cut from that company's official logo file and flattened to one colour, used as a mask so it takes the text colour. Never redrawn. */
 .mk { flex: none; background: currentColor; -webkit-mask: var(--mk) center / contain no-repeat; mask: var(--mk) center / contain no-repeat; }
 .exp .mk { width: 13px; height: 13px; }
-.exp li { display: flex; align-items: center; gap: 8px; padding: 7.5px 10px; font-size: 10px; border-top: 1px solid var(--line); opacity: 0; transform: translateY(6px); transition: opacity var(--t-press) var(--out), transform var(--t-press) var(--out); }
+.exp li { display: flex; align-items: center; gap: 8px; padding: 7.5px 10px; font-size: 10px; background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 38%, transparent) .9px, transparent 1.15px) 0 0 / 7px 2px repeat-x; opacity: 0; transform: translateY(6px); transition: opacity var(--t-press) var(--out), transform var(--t-press) var(--out); }
 
 /* SF: an isometric Bay Bridge in place of a clock face */
 .clock .peek { position: absolute; right: 8px; bottom: 38px; width: 248px; height: 178px; display: grid; place-items: center; }
@@ -311,9 +311,9 @@ a { color: inherit; text-decoration: none; }
 [data-theme="paper"] .scrim::after { mix-blend-mode: multiply; opacity: .045; }
 .scrim.on { opacity: 1; pointer-events: auto; }
 .sheet { position: fixed; z-index: 50; background: var(--tile); border-radius: var(--r); overflow: hidden; display: none;
-         box-shadow: 0 2px 4px rgba(0,0,0,.18), 0 14px 28px -8px rgba(0,0,0,.28), 0 44px 88px -24px rgba(0,0,0,.42), 0 90px 180px -50px rgba(0,0,0,.34), 0 0 0 1px var(--line);   /* four layers, tight to wide, so it fades with no edge */
+         box-shadow: 0 2px 4px rgba(0,0,0,.18), 0 14px 28px -8px rgba(0,0,0,.28), 0 44px 88px -24px rgba(0,0,0,.42), 0 90px 180px -50px rgba(0,0,0,.34);   /* four layers, tight to wide, so it fades with no edge. No outline: the card is held by its shadow and the grained backdrop */
          transition: left var(--t-move) var(--out), top var(--t-move) var(--out), width var(--t-move) var(--out), height var(--t-move) var(--out), border-radius var(--t-move) var(--out); }
-[data-theme="paper"] .sheet { box-shadow: 0 1px 2px rgba(22,20,15,.04), 0 10px 22px -8px rgba(22,20,15,.07), 0 34px 68px -22px rgba(22,20,15,.12), 0 80px 160px -48px rgba(22,20,15,.10), 0 0 0 1px var(--line); }   /* Paper: ink-tinted and much lighter */
+[data-theme="paper"] .sheet { box-shadow: 0 1px 2px rgba(22,20,15,.04), 0 10px 22px -8px rgba(22,20,15,.07), 0 34px 68px -22px rgba(22,20,15,.12), 0 80px 160px -48px rgba(22,20,15,.10); }   /* Paper: ink-tinted and much lighter */
 .sheet.closing { transition-duration: .36s; }
 .sheet .inner { position: absolute; inset: 0; opacity: 0; transition: opacity var(--t-press) var(--out); overflow: auto; }
 .sheet.on .inner { opacity: 1; transition: opacity var(--t-hover) var(--out) .12s; }
@@ -352,7 +352,8 @@ a { color: inherit; text-decoration: none; }
 .seg.on > * { animation: rise var(--t-enter) var(--out) both; animation-delay: calc(.06s + var(--n, 0) * 45ms); }
 .seg > :nth-child(2) { --n: 1 } .seg > :nth-child(3) { --n: 2 } .seg > :nth-child(4) { --n: 3 } .seg > :nth-child(5) { --n: 4 } .seg > :nth-child(6) { --n: 5 }
 .pts { list-style: none; margin-top: 20px; }
-.pts li { display: grid; gap: 3px; padding: 10px 0; border-top: 1px solid var(--line); }
+/* Rules in a card's text are the dotted line used in the bio and the process steps, never a solid hairline */
+.pts li { display: grid; gap: 3px; padding: 10px 0; background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 38%, transparent) .9px, transparent 1.15px) 0 0 / 7px 2px repeat-x; }
 .pts b { font: 400 10.5px/1.3 var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase; letter-spacing: .045em; }
 .pts span { font-size: 13.5px; line-height: 1.4; color: var(--muted); }
 /* A filled glyph beside each point, in the text colour, the same weight as the labels */
@@ -364,7 +365,7 @@ a { color: inherit; text-decoration: none; }
 .stat .k { display: block; max-width: 24ch; line-height: 1.4; }
 .tagline { margin-top: 20px; }
 /* Overview details: quiet labels on the left, facts on the right */
-.meta { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 88px 1fr; gap: 8px 18px; font-size: 13px; line-height: 1.45; }
+.meta { margin-top: 22px; padding-top: 16px; background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 38%, transparent) .9px, transparent 1.15px) 0 0 / 7px 2px repeat-x; display: grid; grid-template-columns: 88px 1fr; gap: 8px 18px; font-size: 13px; line-height: 1.45; }
 .seg.on > .meta { animation: none; }
 .seg.on .meta > * { animation: rise var(--t-enter) var(--out) both; animation-delay: calc(.28s + var(--r) * 45ms); }
 .meta dt { color: var(--muted); } .meta dd { color: var(--ink); text-wrap: pretty; }
@@ -398,7 +399,7 @@ a { color: inherit; text-decoration: none; }
 .sheet p { font-size: 14px; line-height: 1.5; color: var(--muted); max-width: 38ch; }
 .stat { margin-top: 26px; font-family: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace; }
 .stat b { display: block; font-size: 46px; font-weight: 500; letter-spacing: -.04em; line-height: 1; margin-bottom: 6px; }
-.hud .count, .hud .arrow { position: static; height: 42px; font-size: 11px; } .hud .arrow { width: 42px; } .hud .sp { flex: 1; }
+.hud .count, .hud .arrow { box-shadow: none; background: var(--tile-2); position: static; height: 42px; font-size: 11px; } .hud .arrow:hover { background: var(--pill); } .hud .arrow { width: 42px; } .hud .sp { flex: 1; }
 .pane .phone { width: min(34%, 190px); margin-left: 0; translate: -50% 0; top: 13%; }
 .pane .phone.n2.p1 { left: 32%; } .pane .phone.n2.p2 { left: 68%; top: 21%; }
 .pane .phone.n3 { width: min(27%, 150px); top: 19%; } .pane .phone.n3.p1 { left: 20%; } .pane .phone.n3.p2 { left: 50%; top: 12%; } .pane .phone.n3.p3 { left: 80%; }
@@ -406,16 +407,16 @@ a { color: inherit; text-decoration: none; }
 /* The whole screen, not a corner of it: the frame sits inside the pane, centred, with nothing cut off */
 .pane .browser.whole { left: 50%; top: 50%; translate: -50% -50%; width: 90%; }
 /* right and bottom are cleared one by one, never with `inset: auto`: the build merges this rule with `.browser.whole` and would move a shorthand after left and top, undoing them */
-.pane .film { right: auto; bottom: auto; left: 50%; top: 50%; translate: -50% -50%; width: 90%; aspect-ratio: 16 / 9; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 34px 70px -26px rgba(0,0,0,.7); }
+.pane .film { right: auto; bottom: auto; left: 50%; top: 50%; translate: -50% -50%; width: 90%; aspect-ratio: 16 / 9; border-radius: 12px; box-shadow: 0 34px 70px -26px rgba(0,0,0,.7); }
 .pane .shot { position: absolute; left: 50%; top: 50%; translate: -50% -50%; max-width: 86%; max-height: 76%; border-radius: 10px; background: #fff;
-              box-shadow: 0 0 0 1px rgba(0,0,0,.1), 0 30px 60px -24px rgba(0,0,0,.55); }
+              box-shadow: 0 30px 60px -24px rgba(0,0,0,.55); }
 /* A picture that links to its source: the same card, with an arrow that answers the pointer */
 .pane a.shot { display: block; width: 86%; max-height: none; transition: scale var(--t-move) var(--out), box-shadow var(--t-move) var(--out); }
 .pane a.shot img { display: block; width: 100%; border-radius: inherit; }
 .pane a.shot i { position: absolute; right: -9px; top: -9px; box-shadow: 0 0 0 2px rgba(255,255,255,.9); width: 22px; height: 22px; border-radius: 99px; background: #000; color: #fff; display: grid; place-items: center; font: 400 10px/1 var(--font-geist-mono), ui-monospace, monospace; opacity: 0; transform: scale(.6) rotate(-45deg); transition: opacity var(--t-hover) var(--out), transform var(--t-move) var(--out); }
 .layer.on a.shot { pointer-events: auto; }
 .pane a.shot:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-@media (hover: hover) { .pane a.shot:hover { scale: 1.02; box-shadow: 0 0 0 1px rgba(0,0,0,.1), 0 36px 70px -24px rgba(0,0,0,.65); } .pane a.shot:hover i { opacity: 1; transform: none; } }
+@media (hover: hover) { .pane a.shot:hover { scale: 1.02; box-shadow: 0 36px 70px -24px rgba(0,0,0,.65); } .pane a.shot:hover i { opacity: 1; transform: none; } }
 @media (hover: none) { .pane a.shot i { opacity: 1; transform: none; } }
 .seglink { display: inline-block; width: fit-content; justify-self: start; margin-top: 18px; font-size: 13.5px; color: var(--ink); background: linear-gradient(var(--line), var(--line)) 0 100% / 100% 1px no-repeat; padding-bottom: 1px; }
 .seglink span { display: inline-block; transition: transform var(--t-hover) var(--out); } .seglink:hover span { transform: translate(2px, -2px); }
@@ -519,7 +520,7 @@ a { color: inherit; text-decoration: none; }
 .psteps h3 { font-size: 19px; font-weight: 600; letter-spacing: -.02em; line-height: 1.22; margin: 10px 0 0; max-width: 24ch; text-wrap: balance; }
 .psteps p { max-width: 46ch; } .psteps .stats { margin-top: 14px; } .psteps .stats.two .stat b { font-size: 30px; }
 .roles { margin-top: 22px; list-style: none; }
-.roles li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: center; padding: 11px 6px; border-top: 1px solid var(--line); font-size: 14px; border-radius: 4px; transition: padding var(--t-move) var(--out), background-color var(--t-hover) var(--out); }
+.roles li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: center; padding: 11px 6px; background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 38%, transparent) .9px, transparent 1.15px) 0 0 / 7px 2px repeat-x; font-size: 14px; border-radius: 4px; transition: padding var(--t-move) var(--out), background-color var(--t-hover) var(--out); }
 .roles li:hover { padding-left: 14px; background: var(--tile-2); }
 .roles .mk { width: 22px; height: 22px; justify-self: center; } .roles .role { font-style: normal; color: var(--muted); }
 .avatar { width: 56px; height: 56px; border-radius: 99px; object-fit: cover; }
@@ -534,7 +535,7 @@ a { color: inherit; text-decoration: none; }
 /* The colophon: what the site is made of. Facts from the repo only; names link out. */
 .colo { padding: 18px 0 26px; background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 38%, transparent) .9px, transparent 1.15px) 0 0 / 7px 2px repeat-x; }
 .colo > .k { display: block; }
-.colo .meta { margin-top: 10px; padding: 0; border-top: 0; grid-template-columns: 96px 1fr; gap: 6px 16px; font-size: 13px; max-width: 50ch; }
+.colo .meta { margin-top: 10px; padding: 0; background: none; grid-template-columns: 96px 1fr; gap: 6px 16px; font-size: 13px; max-width: 50ch; }
 .colo a { background: linear-gradient(var(--line), var(--line)) 0 100% / 100% 1px no-repeat; padding-bottom: 1px; } .colo a:hover { background-image: linear-gradient(var(--ink), var(--ink)); }
 /* The Bio button: + closed, − open */
 .aboutv .procbtn b::before { content: "+"; } .bio-open .aboutv .procbtn b::before { content: "\2212"; }
